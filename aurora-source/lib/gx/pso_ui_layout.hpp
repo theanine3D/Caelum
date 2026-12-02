@@ -429,7 +429,9 @@ inline bool adjacent(Rect a,Rect b){
   // Only shared edges, never touching corners or overlapping overlays. A small
   // horizontal kerning gap lets ordinary font quads remain a single word.
   const float oy=std::min(a.y1,b.y1)-std::max(a.y0,b.y0),ox=std::min(a.x1,b.x1)-std::max(a.x0,b.x0);
-  const float gap=std::max(0.75f,std::min(2.f,std::min(height(a),height(b))*0.15f));
+  // (+.01: float rounding; play_1202_162414.q1's GAME CERTIFICATE / CONFIRMATION header images sit 2.000001 apart, and
+  // CONFIRMATION went Right while the other two went Left, 2026-12-02)
+  const float gap=std::max(0.75f,std::min(2.f,std::min(height(a),height(b))*0.15f))+.01f;
   return (oy>0.75f&&(std::fabs(a.x1-b.x0)<=gap||std::fabs(b.x1-a.x0)<=gap))||
          (ox>0.75f&&(std::fabs(a.y1-b.y0)<=0.75f||std::fabs(b.y1-a.y0)<=0.75f));
 }
