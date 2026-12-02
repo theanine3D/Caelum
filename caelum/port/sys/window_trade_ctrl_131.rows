@@ -1,0 +1,7 @@
+{ 0x8023AD94u, port_Player_CommitAction, "PSO3_Player_CommitAction", 0 },
+{ 0x8029FEC8u, port_TWindowTradeCtrl_Dtor, "PSO3_TWindowTradeCtrl_Dtor", 0 },
+{ 0x802A0010u, port_TWindowTradeCtrl_Ctor, "PSO3_TWindowTradeCtrl_Ctor", 0 },
+{ 0x802A0DF4u, port_Table9_GetThresholdValue, "PSO3_Table9_GetThresholdValue", 0 },
+{ 0x802A291Cu, port_TCCAdBattleResult_Team_CreatePlayerPanel, "PSO3_TCCAdBattleResult_Team_CreatePlayerPanel", 0 },
+{ 0x802A4258u, port_h131_802A4258, "FUN_802a4258", 0 },
+{ 0x802A62B8u, port_Object_Set110AndNotify, "PSO3_Object_Set110AndNotify", 0 },

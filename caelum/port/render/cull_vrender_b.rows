@@ -1,0 +1,8 @@
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x800BE578u, port_TObjQuestColALock2_DrawDebugCircle, "PSO3_TObjQuestColALock2_DrawDebugCircle", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x800BF158u, port_TObjQuestColALock_DrawDebugCircle, "PSO3_TObjQuestColALock_DrawDebugCircle", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x800BF844u, port_TObjQuestColBase_DrawDebugCircle, "PSO3_TObjQuestColBase_DrawDebugCircle", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x80146DCCu, port_TTecSlicer_Render, "PSO3_TTecSlicer_Render", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x80190AC0u, port_TObjFish_Render_cull_vrender_b, "PSO3_TObjFish_Render", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x8019C664u, port_TObjPathObj_Render_cull_vrender_b, "PSO3_TObjPathObj_Render", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x801A53BCu, port_TObjNpcEnemy_Render_cull_vrender_b, "PSO3_TObjNpcEnemy_Render", 0 },
+{ 0x801CF988u, port_TObjButterflyLobby_Render, "PSO3_TObjButterflyLobby_Render", 0 },

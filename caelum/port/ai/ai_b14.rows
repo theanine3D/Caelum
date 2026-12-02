@@ -1,0 +1,5 @@
+{ 0x8026EDC4u, port_AI_ScoreHunter_Target_1f_26, "PSO3_AI_ScoreHunter_Target_1f_26", 0 },
+{ 0x8026EFFCu, port_AI_ScoreHunter_12_1e, "PSO3_AI_ScoreHunter_12_1e", 0 },
+{ 0x8026F314u, port_AI_ScoreHunter_0a_11, "PSO3_AI_ScoreHunter_0a_11", 0 },
+{ 0x8026F54Cu, port_AI_ScoreHunter_SelfState_00_09, "PSO3_AI_ScoreHunter_SelfState_00_09", 0 },
+{ 0x8026F71Cu, port_AI_ScoreArkz_TargetPriority_2a_39, "PSO3_AI_ScoreArkz_TargetPriority_2a_39", 0 },

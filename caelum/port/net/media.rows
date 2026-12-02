@@ -1,0 +1,3 @@
+// lobby media (B9) with the GameCube size limits raised (2026-10-21): synthetic B9 test (PSO_MEDIA_TEST), see pso_ep3_lobby_media.md
+{ 0x800F09D4u, port_NetRcv_B9_LobbyMedia, "PSO3_NetRcv_B9_LobbyMedia", 0 },
+{ 0x80309A6Cu, port_DlAsset_LoadSlot, "PSO3_DlAsset_LoadSlot", 0 },

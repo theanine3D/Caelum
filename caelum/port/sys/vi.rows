@@ -1,0 +1,7 @@
+{ 0x80324144u, port_VISetPreRetraceCallback, "VISetPreRetraceCallback", 0 },
+{ 0x803241CCu, port_VI_getTiming, "VI_getTiming", 0 },
+{ 0x80324C44u, port_VI_setVerticalRegs, "VI_setVerticalRegs", 0 },
+{ 0x803257A8u, port_VISetBlack, "VISetBlack", 0 },
+{ 0x803264A0u, port_PADInit, "PADInit", 0 },
+{ 0x80326B08u, port_PADSetSpec, "PADSetSpec", 0 },
+{ 0x80329C50u, port_ARQRemoveRequest, "ARQRemoveRequest", 0 },

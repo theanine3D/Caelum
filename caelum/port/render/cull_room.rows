@@ -1,0 +1,4 @@
+{ 0x8011C668u, port_Camera_IsPointVisible, "PSO3_Camera_IsPointVisible", 0 },
+{ 0x8011D1BCu, port_Camera_TestObjectFacingVisible, "PSO3_Camera_TestObjectFacingVisible", 0 },
+{ 0x8011D3C0u, port_RoomCull_UpdateVisibility, "PSO3_RoomCull_UpdateVisibility", 0 },
+{ 0x8011CA10u, port_RoomCull_UpdateAllAndVisibility, "PSO3_RoomCull_UpdateAllAndVisibility", 0 },

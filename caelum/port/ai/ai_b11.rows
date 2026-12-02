@@ -1,0 +1,2 @@
+{ 0x80261028u, port_AI_ScoreHunter_44_4d, "PSO3_AI_ScoreHunter_44_4d", 0 },
+{ 0x80261450u, port_AI_PlanAttackHunter, "PSO3_AI_PlanAttackHunter", 0 },

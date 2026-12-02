@@ -1,0 +1,2 @@
+{ 0x8031C5F0u, port_OSGetResetButtonState, "OSGetResetButtonState", 0 },
+{ 0x803E3EF4u, port_SIDisablePolling, "SIDisablePolling", 0 },

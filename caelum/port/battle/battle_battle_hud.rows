@@ -1,0 +1,2 @@
+{ 0x801EE4E0u, port_Battle_ClientTick, "PSO3_Battle_ClientTick", 0 },
+{ 0x801ED300u, port_BattleHud_Update, "PSO3_BattleHud_Update", 0 },

@@ -1,0 +1,2 @@
+{ 0x800202D0u, port_TCameraCtrl_Render, "PSO3_TCameraCtrl_Render", 0 },
+{ 0x800262E0u, port_TCineCtrl_Render, "PSO3_TCineCtrl_Render", 0 },

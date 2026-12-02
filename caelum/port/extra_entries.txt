@@ -1,0 +1,28 @@
+# extra_entries.txt - entry checks tools/port_entries.py adds besides the registered ports (builder step 2c, 2026-11-23).
+# These addresses had ports or drafts once (later dropped or excluded: e.g. 801EB3D0 / 80289F88 by the 1110 audit, the
+# DVD pair by step hw1); port_entries never removes a check, so the generated chunks still carry them. Listed here so
+# a freshly generated tree (the builder) gets exactly the same chunks. A check with no port behind it only costs a
+# lookup (pso_port_entry returns false).
+8006A430 PSO3_TCardTexLoadTask_Update
+8009AA2C PSO3_TMainCursor_Init
+8009AD2C PSO3_TMainCursor_Ctor
+8009E1B0 PSO3_Scene_PrepareCardBattleOrCity
+800C6AA8 PSO3_BattleScene_ReloadFieldBlocking
+800C7084 PSO3_Scene14_Offline_Enter
+800C7B50 PSO3_Scene_ReloadFieldBlocking
+800D2018 PSO3_Sub6x2C_TalkToNpc
+800EE050 PSO3_TPlyPKEditor_ActionPalette_FindSlotDefault
+800EE0A8 PSO3_TPlyPKEditor_ActionPalette_FindSlot
+8011958C PSO3_MemCard_SaveCharacter
+80139C3C PSO3_TTecFoie_SpawnEffects
+801EB3D0 PSO3_Battle_IsPlayerActionPhaseOpen
+801F6090 PSO3_TCFigureBoma_LoadModels
+801F62E8 PSO3_TCFigureBoma_Ctor
+801F9F8C PSO3_TCFigureDarkGunner_MotionTick
+801FA158 PSO3_TCFigureDarkGunner_UpdateBonePoints
+80200FA8 PSO3_TCFigureHumor_Ctor
+80289F88 PSO3_TObjLocalPlayer_GetU16_1C
+802C77DC PSO3_TCCTitleSelPlayerSide_State2_HandleInput
+802C7990 PSO3_TCCTitleSelPlayerSide_State1_BuildLayout
+803231A8 DVDGetDriveStatus
+80323608 DVDCheckDisk

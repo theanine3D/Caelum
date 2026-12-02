@@ -1,0 +1,3 @@
+{ 0x801CB2B8u, port_TYesNoDialog_Update, "PSO3_TYesNoDialog_Update", 0 },
+{ 0x801FA970u, port_TCFigureDarthBeruraPunch_StateReturn, "PSO3_TCFigureDarthBeruraPunch_StateReturn", 0 },
+{ 0x801FAA1Cu, port_TCFigureDarthBeruraPunch_Create, "PSO3_TCFigureDarthBeruraPunch_Create", 0 },

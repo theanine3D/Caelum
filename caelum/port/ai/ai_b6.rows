@@ -1,0 +1,7 @@
+{ 0x8025CC90u, port_AI_ChooseStrategyArkz_3a_43, "PSO3_AI_ChooseStrategyArkz_3a_43", 0 },
+{ 0x8025CF0Cu, port_AI_SelectPlanModeArkz, "PSO3_AI_SelectPlanModeArkz", 0 },
+{ 0x8025CFD4u, port_AI_PlanStep_ModeB, "PSO3_AI_PlanStep_ModeB", 0 },
+{ 0x8025D078u, port_AI_ResetStateAlt, "PSO3_AI_ResetStateAlt", 0 },
+{ 0x8025D0B8u, port_AI_EnumerateAttackCombos, "PSO3_AI_EnumerateAttackCombos", 0 },
+{ 0x8025D37Cu, port_AI_CheckAnyFlag, "PSO3_AI_CheckAnyFlag", 0 },
+{ 0x8025D3BCu, port_AI_PlanGuardArkz, "PSO3_AI_PlanGuardArkz", 0 },

@@ -1,0 +1,3 @@
+{ 0x8030DDD8u, port_TObjJukeBox_CreateSongMenu, "PSO3_TObjJukeBox_CreateSongMenu", 0 },
+{ 0x8030DD78u, port_TObjJukeBox_CreateHelpWindow, "PSO3_TObjJukeBox_CreateHelpWindow", 0 },
+{ 0x8030DCF4u, port_JukeBox_PlayTrack, "PSO3_JukeBox_PlayTrack", 0 },

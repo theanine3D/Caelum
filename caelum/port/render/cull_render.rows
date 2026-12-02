@@ -1,0 +1,2 @@
+{ 0x802D04CCu, port_TDrawCallbackHolder_Render, "PSO3_TDrawCallbackHolder_Render", 0 },
+{ 0x802D2184u, port_TCFigureEffect_Render, "PSO3_TCFigureEffect_Render", 0 },

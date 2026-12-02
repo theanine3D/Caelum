@@ -1,0 +1,49 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5064u, port_NetRcv_91_Cmd91, "PSO3_NetRcv_91_Cmd91", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5190u, port_NetRcv_69_PlayerLeftLobby, "PSO3_NetRcv_69_PlayerLeftLobby", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F51F8u, port_NetRcv_68_AddPlayerToLobby, "PSO3_NetRcv_68_AddPlayerToLobby", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F53D8u, port_NetRcv_66_PlayerLeftGame, "PSO3_NetRcv_66_PlayerLeftGame", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5468u, port_NetRcv_65_AddPlayerToGame, "PSO3_NetRcv_65_AddPlayerToGame", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F65D0u, port_NetRcv_B0_TextMessage, "PSO3_NetRcv_B0_TextMessage", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6680u, port_NetRcv_A5_DownloadQuestInfo, "PSO3_NetRcv_A5_DownloadQuestInfo", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F6718u, port_NetRcv_A4_DownloadQuestMenu, "PSO3_NetRcv_A4_DownloadQuestMenu", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6964u, port_NetRcv_A3_QuestInfo, "PSO3_NetRcv_A3_QuestInfo", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F69DCu, port_NetRcv_A2_QuestMenu, "PSO3_NetRcv_A2_QuestMenu", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6A30u, port_NetRcv_81_SimpleMail, "PSO3_NetRcv_81_SimpleMail", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F6B14u, port_NetRcv_1D_Ping, "PSO3_NetRcv_1D_Ping", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6B78u, port_NetRcv_41_GuildCardSearchResult_nkrcv2, "PSO3_NetRcv_41_GuildCardSearchResult", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F6CF0u, port_NetRcv_83_LobbyList, "PSO3_NetRcv_83_LobbyList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6EE0u, port_NetRcv_80_Ignored, "PSO3_NetRcv_80_Ignored", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F6FC4u, port_NetRcv_6C_6D_LargeGameCommand, "PSO3_NetRcv_6C_6D_LargeGameCommand", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F7004u, port_NetRcv_60_62_C9_GameCommand, "PSO3_NetRcv_60_62_C9_GameCommand", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7068u, port_NetRcv_1B_Cmd1B, "PSO3_NetRcv_1B_Cmd1B", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F713Cu, port_NetRcv_19_Redirect, "PSO3_NetRcv_19_Redirect", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F71D4u, port_NetRcv_11_InfoMessage, "PSO3_NetRcv_11_InfoMessage", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7230u, port_NetRcv_13_WriteQuestFile, "PSO3_NetRcv_13_WriteQuestFile", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F7320u, port_NetRcv_A7_WriteDownloadFile, "PSO3_NetRcv_A7_WriteDownloadFile", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F73DCu, port_NetRcv_A6_OpenDownloadFile, "PSO3_NetRcv_A6_OpenDownloadFile", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F74D4u, port_NetRcv_44_OpenQuestFile, "PSO3_NetRcv_44_OpenQuestFile", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F75A0u, port_NetRcv_67_JoinLobby, "PSO3_NetRcv_67_JoinLobby", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7B8Cu, port_NetRcv_1F_InformationMenu, "PSO3_NetRcv_1F_InformationMenu", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7C24u, port_NetRcv_08_GameList, "PSO3_NetRcv_08_GameList", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F7CBCu, port_NetRcv_07_A0_A1_MenuList, "PSO3_NetRcv_07_A0_A1_MenuList", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F7D54u, port_NetRcv_06_Chat, "PSO3_NetRcv_06_Chat", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7DACu, port_NetRcv_05_CloseSession, "PSO3_NetRcv_05_CloseSession", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F7E10u, port_NetRcv_04_SetGuildCardSecurity, "PSO3_NetRcv_04_SetGuildCardSecurity", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F7F5Cu, port_NetRcv_03_SetFlag, "PSO3_NetRcv_03_SetFlag", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F7FB8u, port_NetRcv_1A_LargeMessageBox, "PSO3_NetRcv_1A_LargeMessageBox", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F801Cu, port_NetRcv_01_MessageBox, "PSO3_NetRcv_01_MessageBox", 0 },

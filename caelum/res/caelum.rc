@@ -1,0 +1,29 @@
+// caelum.rc - Windows resources of the player executable (Caelum.exe): icon and version info.
+// Icon id 1 is also the window icon (pso_gfx.c sets SDL_HINT_WINDOWS_INTRESOURCE_ICON).
+#include <winver.h>
+
+1 ICON "caelum.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Caelum"
+      VALUE "ProductName", "Caelum"
+      VALUE "InternalName", "Caelum"
+      VALUE "OriginalFilename", "Caelum.exe"
+      VALUE "FileVersion", "1.0.0.0"
+      VALUE "ProductVersion", "1.0.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

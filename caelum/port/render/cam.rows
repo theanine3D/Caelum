@@ -1,0 +1,5 @@
+{ 0x80267BD4u, port_TBattleCamera_UpdateOrbitCamera, "PSO3_TBattleCamera_UpdateOrbitCamera", 0 },
+{ 0x8004E6C0u, port_TFogCtrl_EOR_UpdateAll, "PSO3_TFogCtrl_EOR_UpdateAll", 0 },
+{ 0x80252AD0u, port_CamCard_SetMoveTarget, "PSO3_CamCard_SetMoveTarget", 0 },
+{ 0x802681C4u, port_TBattleCamera_Update, "PSO3_TBattleCamera_Update", 0 },
+{ 0x8004E05Cu, port_TFogCtrl_EOR_Update, "PSO3_TFogCtrl_EOR_Update", 0 },

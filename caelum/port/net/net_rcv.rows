@@ -1,0 +1,50 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800932E4u, port_Net_RcvSetFlag, "PSO3_Net_RcvSetFlag", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80093408u, port_Net_RcvItemCondition, "PSO3_Net_RcvItemCondition", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800934B4u, port_Net_RcvObjectCondition, "PSO3_Net_RcvObjectCondition", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800935A4u, port_Net_RcvEnemyCondition, "PSO3_Net_RcvEnemyCondition", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0768u, port_Net_RcvPsoDataBuf_Thunk, "PSO3_Net_RcvPsoDataBuf_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F15C8u, port_NetRcv_E7_InfoCounterListPlain, "PSO3_NetRcv_E7_InfoCounterListPlain", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2500u, port_NetRcv_E2_InfoCounterList, "PSO3_NetRcv_E2_InfoCounterList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F1EC8u, port_NetRcv_E6_TeamSelectList, "PSO3_NetRcv_E6_TeamSelectList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2834u, port_NetRcv_E0_SpectatorList, "PSO3_NetRcv_E0_SpectatorList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F17B0u, port_NetRcv_EA_PhaseEndData, "PSO3_NetRcv_EA_PhaseEndData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2418u, port_NetRcv_E3_CardGameInit, "PSO3_NetRcv_E3_CardGameInit", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F27A4u, port_NetRcv_E1_BattleFullState, "PSO3_NetRcv_E1_BattleFullState", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3330u, port_NetRcv_D8_MiscTrigger4, "PSO3_NetRcv_D8_MiscTrigger4", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4694u, port_NetRcv_C0_MiscTrigger3, "PSO3_NetRcv_C0_MiscTrigger3", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F40DCu, port_NetRcv_88_KickPlayersByRoom, "PSO3_NetRcv_88_KickPlayersByRoom", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F424Cu, port_NetRcv_C4_RankingEntries, "PSO3_NetRcv_C4_RankingEntries", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F2F0Cu, port_NetRcv_D5_LargeInfoText, "PSO3_NetRcv_D5_LargeInfoText", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3634u, port_NetRcv_C5_RankingEntries2, "PSO3_NetRcv_C5_RankingEntries2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F3FE4u, port_NetRcv_8A_Cmd8A, "PSO3_NetRcv_8A_Cmd8A", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F3028u, port_Net_RcvTradeList, "PSO3_Net_RcvTradeList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F1AF8u, port_NetRcv_E8_BattleStartConfig, "PSO3_NetRcv_E8_BattleStartConfig", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F1A70u, port_NetRcv_E9_UpdateRosterSlot, "PSO3_NetRcv_E9_UpdateRosterSlot", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2B04u, port_NetRcv_AB_LoadPlayerExtraData, "PSO3_NetRcv_AB_LoadPlayerExtraData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2A68u, port_NetRcv_AC_CmdAC, "PSO3_NetRcv_AC_CmdAC", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2DC0u, port_NetRcv_D7_CmdD7, "PSO3_NetRcv_D7_CmdD7", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2D6Cu, port_NetRcv_DA_LobbySessionState, "PSO3_NetRcv_DA_LobbySessionState", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2FD4u, port_NetRcv_D4_MatchResultResponse, "PSO3_NetRcv_D4_MatchResultResponse", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F3178u, port_NetRcv_D1_TradeStateUpdate, "PSO3_NetRcv_D1_TradeStateUpdate", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4A90u, port_NetRcv_97_SaveEnableCharSelect, "PSO3_NetRcv_97_SaveEnableCharSelect", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4E2Cu, port_NetRcv_95_RequestCharData, "PSO3_NetRcv_95_RequestCharData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F397Cu, port_NetRcv_9C_RegisterResult, "PSO3_NetRcv_9C_RegisterResult", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3C80u, port_NetRcv_9A_LicenseVerifyResult, "PSO3_NetRcv_9A_LicenseVerifyResult", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4E7Cu, port_NetRcv_92_NameCheckResult2, "PSO3_NetRcv_92_NameCheckResult2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5008u, port_NetRcv_18_90_LicenseResult, "PSO3_NetRcv_18_90_LicenseResult", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F480Cu, port_NetRcv_B1_ServerTime, "PSO3_NetRcv_B1_ServerTime", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2CACu, port_NetRcv_9F_Cmd9F, "PSO3_NetRcv_9F_Cmd9F", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F39D8u, port_NetRcv_02_ServerInitAndLogin, "PSO3_NetRcv_02_ServerInitAndLogin", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3CDCu, port_NetRcv_17_9B_ServerInitGC, "PSO3_NetRcv_17_9B_ServerInitGC", 0 },

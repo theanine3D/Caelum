@@ -1,0 +1,3 @@
+{ 0x8025D89Cu, port_AI_PlanApproachArkz, "PSO3_AI_PlanApproachArkz", 0 },
+{ 0x8025DC30u, port_AI_ScoreMove, "PSO3_AI_ScoreMove", 0 },
+{ 0x8025E138u, port_AI_PlanAttackArkz, "PSO3_AI_PlanAttackArkz", 0 },

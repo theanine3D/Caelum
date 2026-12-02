@@ -1,0 +1,28 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8002A014u, port_Net_SndC6_BlockedSenders_Thunk_nksnd1, "PSO3_Net_SndC6_BlockedSenders_Thunk", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x80098958u, port_Net_Snd05_Disconnect_Thunk, "PSO3_Net_Snd05_Disconnect_Thunk", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F07E8u, port_Net_SndKansenPsoData, "PSO3_Net_SndKansenPsoData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0970u, port_Net_SndB9_RelayAck, "PSO3_Net_SndB9_RelayAck", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0B68u, port_Net_SndEF_AuctionRequest, "PSO3_Net_SndEF_AuctionRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0CC8u, port_Net_SndEE_D4_CardTradeCancel, "PSO3_Net_SndEE_D4_CardTradeCancel", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0D2Cu, port_Net_SndEE_D2_CardTradeCommitted, "PSO3_Net_SndEE_D2_CardTradeCommitted", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2AA0u, port_Net_SndAC_QuestReady, "PSO3_Net_SndAC_QuestReady", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F2EA8u, port_Net_SndD6_MessageBoxClosed, "PSO3_Net_SndD6_MessageBoxClosed", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F22B4u, port_Net_SndE6_00_RequestList, "PSO3_Net_SndE6_00_RequestList", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F25D4u, port_Net_SndE2_02_CancelTournamentEntry, "PSO3_Net_SndE2_02_CancelTournamentEntry", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2648u, port_Net_SndE2_01_TournamentEntryCheck, "PSO3_Net_SndE2_01_TournamentEntryCheck", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F26BCu, port_Net_SndE2_TeamList03_04, "PSO3_Net_SndE2_TeamList03_04", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2730u, port_Net_SndE2_00_TournamentList, "PSO3_Net_SndE2_00_TournamentList", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F108Cu, port_Net_SndB8_RoomDataAck, "PSO3_Net_SndB8_RoomDataAck", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F11B8u, port_Net_SndB7_TurnStartAck, "PSO3_Net_SndB7_TurnStartAck", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F0D90u, port_Net_SndCardTradeList, "PSO3_Net_SndCardTradeList", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F125Cu, port_Net_SndEC_TeamNames, "PSO3_Net_SndEC_TeamNames", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F211Cu, port_Net_SndE7_EntryNames, "PSO3_Net_SndE7_EntryNames", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F21D0u, port_Net_SndE6_01_SelectEntry, "PSO3_Net_SndE6_01_SelectEntry", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2B88u, port_Net_SndAA_UpdateQuestStats, "PSO3_Net_SndAA_UpdateQuestStats", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2DECu, port_Net_SndD7_GbaFileRequest, "PSO3_Net_SndD7_GbaFileRequest", 0 },

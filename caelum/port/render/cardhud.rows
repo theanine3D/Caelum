@@ -1,0 +1,3 @@
+{ 0x8022588Cu, port_TCardModTex_Update, "PSO3_TCardModTex_Update", 0 },
+{ 0x80227458u, port_TCardModTex_Ctor, "PSO3_TCardModTex_Ctor", 0 },
+{ 0x802277BCu, port_TCardModTex_AllocTables, "PSO3_TCardModTex_AllocTables", 0 },

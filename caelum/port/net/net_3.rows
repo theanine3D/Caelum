@@ -1,0 +1,28 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F54D8u, port_Net_Snd40_GuildCardSearch_nksnd3, "PSO3_Net_Snd40_GuildCardSearch", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F55E0u, port_Net_Snd84_ChangeLobby, "PSO3_Net_Snd84_ChangeLobby", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F574Cu, port_Net_SndCardServerData, "PSO3_Net_SndCardServerData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F58ACu, port_Net_Snd6D_LargeGameCommand, "PSO3_Net_Snd6D_LargeGameCommand", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F59DCu, port_Net_SndPsoData2_nksnd3, "PSO3_Net_SndPsoData2", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F5A8Cu, port_Net_SndPsoData, "PSO3_Net_SndPsoData", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5B3Cu, port_Net_Snd1F_InfoMenuRequest, "PSO3_Net_Snd1F_InfoMenuRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5BACu, port_Net_Snd08_GameListRequest, "PSO3_Net_Snd08_GameListRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5C1Cu, port_Net_Snd09_MenuItemInfoRequest, "PSO3_Net_Snd09_MenuItemInfoRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F5CA4u, port_Net_Snd10_MenuSelectionEx, "PSO3_Net_Snd10_MenuSelectionEx", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F5FD8u, port_Net_SndMenuSelection, "PSO3_Net_SndMenuSelection", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F61D4u, port_Net_Snd06_Chat, "PSO3_Net_Snd06_Chat", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x800F631Cu, port_Net_Snd05_Disconnect, "PSO3_Net_Snd05_Disconnect", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F63F0u, port_Net_Snd04_LoginShort, "PSO3_Net_Snd04_LoginShort", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F6520u, port_Net_Snd03_LoginLegacy, "PSO3_Net_Snd03_LoginLegacy", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8012F6ECu, port_Net_Snd81_SimpleMailWithCopy_nksnd3, "PSO3_Net_Snd81_SimpleMailWithCopy", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8014D30Cu, port_Net_Snd40AndSomething_nksnd3, "PSO3_Net_Snd40AndSomething", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80174F34u, port_Net_SndC6_BlockedSenders_Thunk2, "PSO3_Net_SndC6_BlockedSenders_Thunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801A11A8u, port_Net_SndD4_TradeCancel_Thunk, "PSO3_Net_SndD4_TradeCancel_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801A15E0u, port_Net_SndD4_TradeCancel_Thunk2, "PSO3_Net_SndD4_TradeCancel_Thunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8029AB08u, port_Net_SndEE_D4_TradeCancel_Thunk, "PSO3_Net_SndEE_D4_TradeCancel_Thunk", 0 },

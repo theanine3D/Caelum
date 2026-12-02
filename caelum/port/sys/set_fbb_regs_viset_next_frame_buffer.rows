@@ -1,0 +1,3 @@
+{ 0x80324970u, port_setFbbRegs, "setFbbRegs", 0 },
+{ 0x8032573Cu, port_VISetNextFrameBuffer, "VISetNextFrameBuffer", 0 },
+{ 0x8032560Cu, port_VIFlush, "VIFlush", 0 },

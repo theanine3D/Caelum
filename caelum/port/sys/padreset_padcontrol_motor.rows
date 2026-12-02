@@ -1,0 +1,2 @@
+{ 0x8032629Cu, port_PADReset, "PADReset", 0 },
+{ 0x80326A64u, port_PADControlMotor, "PADControlMotor", 0 },

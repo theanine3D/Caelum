@@ -1,0 +1,2 @@
+{ 0x8014A09Cu, port_TexList_LoadPvmInto, "PSO3_TexList_LoadPvmInto", 0 },
+{ 0x80030E48u, port_TexList_LoadPvmFromEntry, "PSO3_TexList_LoadPvmFromEntry", 0 },

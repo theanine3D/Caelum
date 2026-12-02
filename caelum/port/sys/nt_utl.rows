@@ -1,0 +1,6 @@
+{ 0x803E0AA4u, port_ntUtl_SetString, "ntUtl_SetString", 0 },
+{ 0x803E10D0u, port_SetExiInterruptMask, "SetExiInterruptMask", 0 },
+{ 0x803E26FCu, port_EXIGetID, "EXIGetID", 0 },
+{ 0x803E4184u, port_SITransferDelayed, "SITransferDelayed", 0 },
+{ 0x803E4588u, port_SIGetType, "SIGetType", 0 },
+{ 0x803E474Cu, port_SIGetTypeAsync, "SIGetTypeAsync", 0 },

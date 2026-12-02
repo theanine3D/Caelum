@@ -1,0 +1,2 @@
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x800AFB84u, port_TObjFogCollision_DrawDebugVolume, "PSO3_TObjFogCollision_DrawDebugVolume", 0 },
+{ 0x800B9174u, port_TObjCardCityDoor_CheckRangeViaSlot10, "PSO3_TObjCardCityDoor_CheckRangeViaSlot10", 0 },

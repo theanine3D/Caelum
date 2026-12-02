@@ -1,0 +1,54 @@
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8009E3A4u, port_Packet_Send_Thunk2, "PSO3_Packet_Send_Thunk2", 0 },
+{ 0x801EFFF4u, port_Packet_Send_Thunk6, "PSO3_Packet_Send_Thunk6", 0 },
+{ 0x8022DE04u, port_Packet_Send_Thunk5, "PSO3_Packet_Send_Thunk5", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022E064u, port_Packet_Send_Thunk4, "PSO3_Packet_Send_Thunk4", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022E1F8u, port_Packet_Send_Thunk3, "PSO3_Packet_Send_Thunk3", 0 },
+{ 0x8022E2DCu, port_Packet_Send_Thunk7, "PSO3_Packet_Send_Thunk7", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022E528u, port_Packet_Send_Thunk8, "PSO3_Packet_Send_Thunk8", 0 },
+{ 0x8022E758u, port_Packet_Send_Thunk9, "PSO3_Packet_Send_Thunk9", 0 },
+{ 0x8022EB00u, port_Packet_Finalize_And_Send, "PSO3_Packet_Finalize_And_Send", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022EBA8u, port_Packet_Send_Thunk10, "PSO3_Packet_Send_Thunk10", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x80260214u, port_Packet_Send_Thunk11, "PSO3_Packet_Send_Thunk11", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802860D4u, port_Packet_Send_Thunk12, "PSO3_Packet_Send_Thunk12", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802BC9B8u, port_Packet_Send_Thunk, "PSO3_Packet_Send_Thunk", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8009E400u, port_Packet_InitViaThunk, "PSO3_Packet_InitViaThunk", 0 },
+{ 0x801F0048u, port_Packet_Init_Thunk17, "PSO3_Packet_Init_Thunk17", 0 },
+{ 0x8022DE58u, port_Packet_Init_Thunk16, "PSO3_Packet_Init_Thunk16", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022E0CCu, port_Packet_Init_Thunk15, "PSO3_Packet_Init_Thunk15", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022E260u, port_Packet_Init_Thunk3, "PSO3_Packet_Init_Thunk3", 0 },
+{ 0x8022E330u, port_Packet_Init_Thunk14, "PSO3_Packet_Init_Thunk14", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022E590u, port_Packet_Init_Thunk13, "PSO3_Packet_Init_Thunk13", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022E640u, port_Packet_Init_Thunk2, "PSO3_Packet_Init_Thunk2", 0 },
+// port_fuzz 2026-10-20: r31 differs from the original on fuzzed input - fix before enabling: { 0x8022E718u, port_Packet_Init_Thunk12_nkpkt, "PSO3_Packet_Init_Thunk12", 0 },
+{ 0x8022E7C0u, port_Packet_Init_Thunk11, "PSO3_Packet_Init_Thunk11", 0 },
+{ 0x8022E930u, port_Packet_Init_Thunk10, "PSO3_Packet_Init_Thunk10", 0 },
+{ 0x8022EAC0u, port_Packet_Init_Thunk9, "PSO3_Packet_Init_Thunk9", 0 },
+{ 0x8022EB68u, port_Packet_StartGame_Init, "PSO3_Packet_StartGame_Init", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022EC10u, port_Packet_Init_Thunk8, "PSO3_Packet_Init_Thunk8", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8026027Cu, port_Packet_Init_Thunk6, "PSO3_Packet_Init_Thunk6", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8028613Cu, port_Packet_Init_Thunk5, "PSO3_Packet_Init_Thunk5", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802BCA0Cu, port_Packet_Init_Thunk4, "PSO3_Packet_Init_Thunk4", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022E3E4u, port_Packet_Send_Thunk13, "PSO3_Packet_Send_Thunk13", 0 },
+{ 0x8022E870u, port_Packet_InitAndPrepareExec, "PSO3_Packet_InitAndPrepareExec", 0 },
+{ 0x8022E9F8u, port_Packet_Init_Thunk, "PSO3_Packet_Init_Thunk", 0 },
+{ 0x802589ACu, port_Packet_Init, "PSO3_Packet_Init", 0 },
+{ 0x8029555Cu, port_Packet_Descramble, "PSO3_Packet_Descramble", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4200u, port_Packet_SetLocalPlayerSlotAndSwap_nkpkt, "PSO3_Packet_SetLocalPlayerSlotAndSwap", 0 },
+{ 0x802588FCu, port_Packet_Send, "PSO3_Packet_Send", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022C070u, port_Packet_Init_Thunk13_Thunk, "PSO3_Packet_Init_Thunk13_Thunk", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x80285774u, port_Packet_Init_Thunk7, "PSO3_Packet_Init_Thunk7", 0 },

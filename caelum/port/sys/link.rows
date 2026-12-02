@@ -1,0 +1,4 @@
+{ 0x803A02B0u, port_Link_GetStatusAsync, "Link_GetStatusAsync", 0 },
+{ 0x803A05BCu, port_Link_Transfer, "Link_Transfer", 0 },
+{ 0x803A074Cu, port_Link_UpdateKeys, "Link_UpdateKeys", 0 },
+{ 0x803A0A24u, port_Link_Poll, "Link_Poll", 0 },

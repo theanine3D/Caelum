@@ -1,0 +1,212 @@
+<rml>
+<head>
+    <title>Phantasy Star Online Episode III</title>
+    <link type="text/rcss" href="launcher.rcss"/>
+</head>
+<body>
+    <img id="bg" src="bg.png"/>
+
+    <div id="page-main">
+        <div id="header">
+            <img id="logo" src="logo_caelum.png"/>
+        </div>
+        <div id="menu">
+            <button class="menu" id="btn-start">Start Game</button>
+            <button class="menu" id="btn-servers">Servers</button>
+            <button class="menu" id="btn-mods">Mods</button>
+            <button class="menu" id="btn-options">Options</button>
+            <button class="menu" id="btn-controls">Controller Setup</button>
+            <button class="menu" id="btn-quit">Quit</button>
+        </div>
+        <button class="menu" id="btn-change-disc">Change Disc Image</button>
+        <div id="disc-label">Disc image</div>
+        <div id="disc-path"></div>
+        <button class="menu" id="btn-source">Get Source Code</button>
+        <!-- the self-updater (pso_ep3_updater_plan.md): shown when GitHub has a newer release -->
+        <div id="update-banner" class="hidden">
+            <div id="update-text" class="notr"></div>
+            <button class="menu" id="btn-update">Update</button>
+        </div>
+    </div>
+
+    <div id="page-options" class="hidden">
+        <div id="options-panel" class="submenu-panel"></div>
+        <div id="options-box">
+            <div id="options-title">Options</div>
+            <div id="options-tabs">
+                <button class="tab" id="tab-btn-enhance">Enhance</button><button class="tab" id="tab-btn-video">Video</button><button class="tab" id="tab-btn-audio">Audio</button><button class="tab" id="tab-btn-misc">Misc</button>
+            </div>
+            <div id="options-hint"></div>
+            <div id="opt-scroll">
+                <div id="tab-enhance"></div>
+                <div id="tab-video" class="hidden"></div>
+                <div id="tab-audio" class="hidden"></div>
+                <div id="tab-misc" class="hidden"></div>
+
+            </div>
+            <div id="options-buttons">
+                <button class="menu" id="btn-options-back">Save and Return</button>
+                <button class="menu" id="btn-options-reset">Reset to Defaults</button>
+                <button class="menu" id="btn-options-cancel">Cancel</button>
+            </div>
+        </div>
+        <div id="voice-modal" class="hidden">
+            <div id="voice-box">
+                <div id="voice-title">Voice Chat</div>
+                <div id="voice-panel"></div>
+                <div id="voice-buttons"><button class="menu" id="btn-voice-close">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-servers" class="hidden">
+        <div class="submenu-panel"></div>
+        <div id="servers-box">
+            <div id="servers-title">Servers</div>
+            <div id="servers-hint"></div>
+            <div class="osub">Online play - private server</div>
+            <div class="opt-note">Server address: an IPv4 address or a domain name (blank uses the default).</div>
+            <input type="text" id="opt-dns" class="field" maxlength="253"/>
+            <div class="osub">Favorites</div>
+            <div id="favorites-head"><span class="favorite-name">Nickname</span><span class="favorite-address">Address</span></div>
+            <div id="favorites-list"></div>
+            <div id="favorite-editor">
+                <div class="favorite-labels"><span>Address (IPv4 or domain name)</span><span>Nickname (optional)</span></div>
+                <input type="text" id="favorite-address" class="field" maxlength="253"/><input type="text" id="favorite-name" class="field" maxlength="80"/>
+                <button class="obtn" id="btn-favorite-add">Add favorite</button><button class="obtn" id="btn-favorite-clear">Clear</button>
+            </div>
+            <div id="servers-buttons">
+                <button class="menu" id="btn-servers-back">Save and Return</button><button class="menu" id="btn-servers-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-mods" class="hidden">
+        <div class="submenu-panel"></div>
+        <div id="mods-box">
+            <div id="mods-title">Mods</div>
+            <div class="opt-note">Local file overrides are disabled online. Texture packs remain active.</div>
+            <div id="mods-install"><button class="menu" id="btn-mods-install">Install New...</button><button class="menu" id="btn-mods-testing">Testing...</button></div>
+            <div id="mods-hint"></div>
+            <div id="mods-list"></div>
+            <div id="mods-buttons"><button class="menu" id="btn-mods-back">Back</button></div>
+        </div>
+    </div>
+
+    <div id="page-testing" class="hidden">
+        <div class="submenu-panel"></div>
+        <div id="testing-box">
+            <div id="testing-title">Mod Testing</div>
+            <div class="opt-note">For mod creators: try new cards and other card changes made with the Caelum Modkit, without risking your save or online play.</div>
+            <div id="testing-toggle"><button class="menu" id="btn-testing-toggle">Mod Testing mode: Off</button></div>
+            <div id="testing-state"></div>
+            <div class="osub">While Mod Testing mode is on, the next time you start the game:</div>
+            <div class="testing-point">The memory cards are not written. The game saves as usual and sees its saves while it runs, but everything saved is gone when the game is closed. Your real saves stay as they were.</div>
+            <div class="testing-point">Online play is off: the game does not connect to any server or network.</div>
+            <div class="testing-point">Every card is added to your collection, as many copies as the game allows, the next time you are in the city in offline story mode. That includes new cards from your modpacks, so you can put them in decks right away.</div>
+            <div class="opt-note">Turn it off again to save normally and play online.</div>
+            <div id="testing-buttons"><button class="menu" id="btn-testing-back">Back</button></div>
+        </div>
+    </div>
+
+    <div id="page-controls" class="hidden">
+        <div id="controls-panel" class="submenu-panel"></div>
+        <div id="controls-box">
+            <button class="tab" id="btn-controls-profiles">Saved Profiles...</button>
+            <div id="controls-title">Controller Setup</div>
+            <div id="controls-hint"></div>
+            <div id="controls-columns">
+                <div id="controls-left">
+                    <div id="controls-tabs">
+                        <button class="tab sel" id="tab-player1">Player 1</button>
+                        <button class="tab" id="tab-player2">Player 2</button>
+                    </div>
+                    <div id="control-head"><span class="in">GameCube input</span><span class="bind">Keyboard</span><span class="bind">Gamepad</span></div>
+                    <div id="control-list"></div>
+                </div>
+                <div id="controls-right">
+                    <div class="cset-head first">Gamepad</div>
+                    <button class="tab" id="btn-controls-device">Gamepad</button>
+                    <div class="cset-note">Click to switch between the connected gamepads.</div>
+                    <div class="cset-head">C-stick camera</div>
+                    <button class="tab" id="btn-cstick-camera">C-stick camera: On</button>
+                    <div class="cset-note">On: the C-stick turns and zooms the field camera. Off: the C-stick only works in menus, as in the original game.</div>
+                    <div class="cset-head">Mouse Sensitivity</div>
+                    <div id="mouse-sens-row"><button class="ostep short-button" id="btn-mouse-less">-</button><span id="mouse-sens-value">100%</span><button class="ostep short-button" id="btn-mouse-more">+</button></div>
+                    <div class="cset-note">Mouse movement controls menus. 0% disables movement; 100% is the default. Clicks and scrolling still work.</div>
+                    <div class="cset-head">Controller Rumble</div>
+                    <button class="tab" id="btn-rumble">Controller Rumble: On</button>
+                </div>
+            </div>
+            <div id="controls-buttons">
+                <button class="menu" id="btn-controls-reset">Reset to defaults</button>
+                <button class="menu" id="btn-controls-clear">Clear</button>
+                <button class="menu" id="btn-controls-back">Back</button>
+            </div>
+        </div>
+        <div id="profiles-modal" class="hidden">
+            <div id="profiles-box">
+                <div id="profiles-title">Saved Profiles</div>
+                <div id="profiles-note">Each profile keeps both players' bindings, Gamepad choices and the C-stick camera setting.</div>
+                <div id="profiles-hint"></div>
+                <div id="profiles-list"></div>
+                <div id="profiles-buttons"><button class="menu" id="btn-profiles-close">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-loading" class="hidden">
+        <div id="loading-text">Now loading...</div>
+        <div id="loading-sub">Starting Phantasy Star Online Episode III</div>
+    </div>
+
+    <!-- the builder: the game is made from the player's own disc (pso_launcher_build, pso_ep3_launcher_builder_plan.md) -->
+    <div id="page-build" class="hidden">
+        <div id="build-box">
+            <div id="build-title">Building the game from your disc</div>
+            <div id="build-sub">This happens once and takes a few minutes. Later updates only take seconds.</div>
+            <div id="build-stages">
+                <div class="bstage" id="bs-identify">Checking the disc</div>
+                <div class="bstage" id="bs-layout">Preparing the code</div>
+                <div class="bstage" id="bs-recompile">Recompiling</div>
+                <div class="bstage" id="bs-entries">Connecting the readable code</div>
+                <div class="bstage" id="bs-leaves">Translating small functions</div>
+                <div class="bstage" id="bs-compile">Compiling</div>
+                <div class="bstage" id="bs-check">Checking the result</div>
+            </div>
+            <div id="build-bar"><div id="build-fill"></div></div>
+            <div id="build-status">Starting...</div>
+            <div id="build-time"></div>
+            <div id="build-log" class="notr"></div>
+            <div id="build-buttons">
+                <button class="menu" id="btn-build-cancel">Cancel</button>
+                <button class="menu hidden" id="btn-build-retry">Retry</button>
+                <button class="menu hidden" id="btn-build-back">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- the self-updater's download (pso_launcher_update): the new release is fetched and unpacked, then the launcher
+         closes so the files can be replaced, and starts again -->
+    <div id="page-update" class="hidden">
+        <div id="update-box">
+            <div id="update-title">Updating Caelum</div>
+            <div id="update-sub" class="notr"></div>
+            <div id="update-bar"><div id="update-fill"></div></div>
+            <div id="update-status">Starting...</div>
+            <div id="update-log" class="notr"></div>
+            <div id="update-buttons">
+                <button class="menu" id="btn-update-cancel">Cancel</button>
+                <button class="menu hidden" id="btn-update-back">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reserved-modal" class="hidden">
+        <div id="reserved-box">
+            <div id="reserved-title">Reserved key</div>
+            <div id="reserved-text"></div>
+        </div>
+    </div>
+</body>
+</rml>

@@ -1,0 +1,4 @@
+{ 0x802945C4u, port_TMessageText_Render, "PSO3_TMessageText_Render", 0 },
+{ 0x80295080u, port_TWaitThenFlag_Render, "PSO3_TWaitThenFlag_Render", 0 },
+{ 0x80295B98u, port_SetCharDataReady, "PSO3_SetCharDataReady", 0 },
+{ 0x80296A4Cu, port_TMessageText_DrawSelectionBar, "PSO3_TMessageText_DrawSelectionBar", 0 },

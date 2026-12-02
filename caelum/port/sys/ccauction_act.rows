@@ -1,0 +1,7 @@
+{ 0x802EE240u, port_TCCAuctionAct_State3_RunLot, "PSO3_TCCAuctionAct_State3_RunLot", 0 },
+{ 0x802EE7ECu, port_EntryCounter_RecvBracketTable, "PSO3_EntryCounter_RecvBracketTable", 0 },
+{ 0x802EFCF8u, port_TCardMapDataDL_ScanMemoryCards, "PSO3_TCardMapDataDL_ScanMemoryCards", 0 },
+{ 0x802F21BCu, port_TAeLayer_Create_Thunk, "PSO3_TAeLayer_Create_Thunk", 0 },
+{ 0x802F25E8u, port_TCCAuctionActDisp_State_Build, "PSO3_TCCAuctionActDisp_State_Build", 0 },
+{ 0x802F35ECu, port_TCCAuctionRsltDisp_State_Build, "PSO3_TCCAuctionRsltDisp_State_Build", 0 },
+{ 0x802F814Cu, port_TAdMcSelectMcCard_Ctor, "PSO3_TAdMcSelectMcCard_Ctor", 0 },

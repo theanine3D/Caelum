@@ -1,0 +1,4 @@
+{ 0x8032426Cu, port_VIInit_8032426C, "__VIInit", 0 },
+{ 0x8032446Cu, port_VIInit_8032446C, "VIInit", 0 },
+{ 0x803E11C4u, port_EXIImm, "EXIImm", 0 },
+{ 0x803E14C0u, port_EXIDma, "EXIDma", 0 },

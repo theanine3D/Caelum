@@ -1,0 +1,7 @@
+{ 0x8002ABD0u, port_MemCardError_ShowBlocking, "PSO3_MemCardError_ShowBlocking", 0 },
+{ 0x8002D358u, port_OpenSystemManual, "PSO3_OpenSystemManual", 0 },
+{ 0x8002D398u, port_BootSwitcher_OpenConfigPage, "PSO3_BootSwitcher_OpenConfigPage", 0 },
+{ 0x8002D520u, port_BootSwitcherDol, "PSO3_BootSwitcherDol", 0 },
+{ 0x8002D5D4u, port_BootSwitcherDol_Thunk, "PSO3_BootSwitcherDol_Thunk", 0 },
+{ 0x8004C468u, port_Global_Set4fe8, "PSO3_Global_Set4fe8", 0 },
+{ 0x8009404Cu, port_Net_Cmd_BurstOverwritePlayer_rp1a, "PSO3_Net_Cmd_BurstOverwritePlayer", 0 },

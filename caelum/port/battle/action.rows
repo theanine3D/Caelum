@@ -1,0 +1,2 @@
+{ 0x80217754u, port_Action_ExecAndNotifyFigures, "PSO3_Action_ExecAndNotifyFigures", 0 },
+{ 0x8023F150u, port_Action_ResolveTargets, "PSO3_Action_ResolveTargets", 0 },

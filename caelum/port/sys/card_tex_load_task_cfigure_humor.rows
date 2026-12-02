@@ -1,0 +1,4 @@
+{ 0x8006A430u, port_TCardTexLoadTask_Update, "PSO3_TCardTexLoadTask_Update", 0 },
+{ 0x80200FA8u, port_TCFigureHumor_Ctor, "PSO3_TCFigureHumor_Ctor", 0 },
+{ 0x8021DFF4u, port_TCAeFrm_RebuildSprite, "PSO3_TCAeFrm_RebuildSprite", 0 },
+{ 0x80278D10u, port_Pathfind_FloodStep, "PSO3_Pathfind_FloodStep", 0 },

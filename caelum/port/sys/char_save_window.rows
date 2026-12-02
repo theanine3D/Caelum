@@ -1,0 +1,2 @@
+{ 0x80116FDCu, port_CharSave_RunBlocking, "PSO3_CharSave_RunBlocking", 0 },
+{ 0x8030BA88u, port_TWindow_ResetAndAddTextLine, "PSO3_TWindow_ResetAndAddTextLine", 0 },

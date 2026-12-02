@@ -1,0 +1,20 @@
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80026DA4u, port_Net_Connect, "PSO3_Net_Connect", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80027070u, port_Net_ResolveHost, "PSO3_Net_ResolveHost", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3C90u, port_Net_ConfigPppoe, "PSO3_Net_ConfigPppoe", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4078u, port_Net_MapResult, "PSO3_Net_MapResult", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4328u, port_Net_StackShutdown_Thunk, "PSO3_Net_StackShutdown_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4348u, port_Net_StackShutdown, "PSO3_Net_StackShutdown", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A44CCu, port_Net_BringUpBroadband, "PSO3_Net_BringUpBroadband", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4B38u, port_Net_ShutdownStack, "PSO3_Net_ShutdownStack", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4B70u, port_Net_ConfigureDns, "PSO3_Net_ConfigureDns", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4C54u, port_Net_CloseConnection, "PSO3_Net_CloseConnection", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4CC8u, port_Net_GetSocketAddrs, "PSO3_Net_GetSocketAddrs", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4D1Cu, port_Net_BuildModemInit, "PSO3_Net_BuildModemInit", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A52A0u, port_Net_BuildModemInitWithCopy, "PSO3_Net_BuildModemInitWithCopy", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800C744Cu, port_Net_UdpSendTest, "PSO3_Net_UdpSendTest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800C8E6Cu, port_Net_FlushSendBuf, "PSO3_Net_FlushSendBuf", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800C8EC8u, port_Net_AppendToRecvBuf, "PSO3_Net_AppendToRecvBuf", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3EC4u, port_Net_ConnectWithCredentials, "PSO3_Net_ConnectWithCredentials", 0 },

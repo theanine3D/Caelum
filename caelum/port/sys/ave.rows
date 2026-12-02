@@ -1,0 +1,3 @@
+{ 0x803A31C4u, port_Ave_BuildProviderList, "Ave_BuildProviderList", 0 },
+{ 0x803A5AECu, port_Ave_GetProfileString_E3C, "Ave_GetProfileString_E3C", 0 },
+{ 0x803E0C54u, port_MZ_SetDiscErrorMessages, "MZ_SetDiscErrorMessages", 0 },

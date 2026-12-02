@@ -1,0 +1,35 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F2F70u, port_Net_SndD4_TradeCancel, "PSO3_Net_SndD4_TradeCancel", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F3114u, port_Net_SndD2_TradeConfirm, "PSO3_Net_SndD2_TradeConfirm", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F31CCu, port_Net_SndTradeList, "PSO3_Net_SndTradeList", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3274u, port_Net_SndD9_InfoBoardWrite, "PSO3_Net_SndD9_InfoBoardWrite", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F33C8u, port_Net_SndD8_InfoBoardRequest, "PSO3_Net_SndD8_InfoBoardRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F343Cu, port_Net_SndC8_DisableAutoReply, "PSO3_Net_SndC8_DisableAutoReply", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F34A0u, port_Net_SndC7_AutoReplyText, "PSO3_Net_SndC7_AutoReplyText", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F3568u, port_Net_SndC6_BlockedSenders_nksnd2, "PSO3_Net_SndC6_BlockedSenders", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F3700u, port_Net_Snd9E_LoginWithName, "PSO3_Net_Snd9E_LoginWithName", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F407Cu, port_Net_Snd89_ArrowColor, "PSO3_Net_Snd89_ArrowColor", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4540u, port_Net_SndC3_ChoiceSearchQueryB, "PSO3_Net_SndC3_ChoiceSearchQueryB", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4604u, port_Net_SndC2_ChoiceSearchQuery, "PSO3_Net_SndC2_ChoiceSearchQuery", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F478Cu, port_Net_SndC0_ChoiceSearchOptionsReq, "PSO3_Net_SndC0_ChoiceSearchOptionsReq", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F48D4u, port_Net_SndB1_ServerTimeRequest, "PSO3_Net_SndB1_ServerTimeRequest", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4944u, port_Net_Snd99_ServerTimeAck, "PSO3_Net_Snd99_ServerTimeAck", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F49B4u, port_Net_Snd6F_DoneLoading, "PSO3_Net_Snd6F_DoneLoading", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4A24u, port_Net_SndA9_QuestListCancel, "PSO3_Net_SndA9_QuestListCancel", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F4AE4u, port_Net_Snd96_CharSaveInfo, "PSO3_Net_Snd96_CharSaveInfo", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4B8Cu, port_Net_SndA2_QuestListRequest, "PSO3_Net_SndA2_QuestListRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4BFCu, port_Net_SndA1_BlockListRequest, "PSO3_Net_SndA1_BlockListRequest", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F4CF0u, port_Net_SndA0_ShipListRequest, "PSO3_Net_SndA0_ShipListRequest", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4D7Cu, port_Net_Snd81_SimpleMail_nksnd2, "PSO3_Net_Snd81_SimpleMail", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800F4ED8u, port_Net_Snd9C_Register, "PSO3_Net_Snd9C_Register", 0 },

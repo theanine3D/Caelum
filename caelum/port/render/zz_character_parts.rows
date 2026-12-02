@@ -1,0 +1,4 @@
+{ 0x80183FCCu, port_ChrPartLoader_Ctor, "PSO3_ChrPartLoader_Ctor", 0 },
+{ 0x80185564u, port_TChCrLoad_RequestModel, "PSO3_TChCrLoad_RequestModel", 0 },
+{ 0x80186B40u, port_ChrCreate_GetPartTextureSets, "PSO3_ChrCreate_GetPartTextureSets", 0 },
+{ 0x80186D74u, port_ChrCreate_BuildPartTextureNames, "PSO3_ChrCreate_BuildPartTextureNames", 0 },

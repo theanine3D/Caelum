@@ -1,0 +1,7 @@
+{ 0x802E8008u, port_TCardRuler_PartialStateUpdate, "PSO3_TCardRuler_PartialStateUpdate", 0 },
+{ 0x802E9F5Cu, port_TMap_CardWatchPreWindow_Ctor, "PSO3_TMap_CardWatchPreWindow_Ctor", 0 },
+{ 0x802ED7A0u, port_TCCAuctionRslt_State_FadeOut, "PSO3_TCCAuctionRslt_State_FadeOut", 0 },
+{ 0x802ED8B4u, port_TCCAuctionRslt_State_AnnounceWinner, "PSO3_TCCAuctionRslt_State_AnnounceWinner", 0 },
+{ 0x802EDA50u, port_TCCAuctionRslt_State_Reveal, "PSO3_TCCAuctionRslt_State_Reveal", 0 },
+{ 0x802EDF6Cu, port_TCCAuctionAct_UpdateBidInput, "PSO3_TCCAuctionAct_UpdateBidInput", 0 },
+{ 0x802EE190u, port_TCCAuctionAct_State4_FadeOut, "PSO3_TCCAuctionAct_State4_FadeOut", 0 },

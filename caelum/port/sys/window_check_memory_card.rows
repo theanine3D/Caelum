@@ -1,0 +1,7 @@
+{ 0x801BE908u, port_MemCard_LoadSlotWithVerify, "PSO3_MemCard_LoadSlotWithVerify", 0 },
+{ 0x801BEB84u, port_TCheckMemoryCard_HandleFormatPrompt, "PSO3_TCheckMemoryCard_HandleFormatPrompt", 0 },
+{ 0x801BEFA4u, port_Window_CloseIfAliveChainB, "PSO3_Window_CloseIfAliveChainB", 0 },
+{ 0x801BEFF4u, port_Window_BuildQuestList, "PSO3_Window_BuildQuestList", 0 },
+{ 0x801BF4A4u, port_Global_Store2, "PSO3_Global_Store2", 0 },
+{ 0x801BF7CCu, port_Window_ShowSceneMessage, "PSO3_Window_ShowSceneMessage", 0 },
+{ 0x801BFD0Cu, port_TCheckMemoryCard_ShowPromptForScene, "PSO3_TCheckMemoryCard_ShowPromptForScene", 0 },

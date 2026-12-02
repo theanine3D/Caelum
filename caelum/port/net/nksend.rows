@@ -1,0 +1,68 @@
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800259C4u, port_Net_SendSmallPacket_nksend, "PSO3_Net_SendSmallPacket", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x8002693Cu, port_Net_Send, "PSO3_Net_Send", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8002933Cu, port_Net_SendToPlayerOrLoopback_Thunk5_nksend, "PSO3_Net_SendToPlayerOrLoopback_Thunk5", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091488u, port_Net_SendPacketTraced_Thunk4, "PSO3_Net_SendPacketTraced_Thunk4", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x80092B68u, port_Net_SendToPlayerOrLoopbackWithSwap, "PSO3_Net_SendToPlayerOrLoopbackWithSwap", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800944C8u, port_Net_PrepareAndSend, "PSO3_Net_PrepareAndSend", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x800F0BCCu, port_Net_SendReadyFlagOff, "PSO3_Net_SendReadyFlagOff", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800F0C64u, port_Net_SendReadyFlagOn, "PSO3_Net_SendReadyFlagOn", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800F57FCu, port_Net_SendCardClientData, "PSO3_Net_SendCardClientData", 0 },
+{ 0x800FCF28u, port_Net_SendPacket, "PSO3_Net_SendPacket", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800FCF88u, port_Net_SendPsoDataToScene, "PSO3_Net_SendPsoDataToScene", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x800FCFFCu, port_Net_SendToPlayerOrLoopback, "PSO3_Net_SendToPlayerOrLoopback", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8012415Cu, port_Net_SendSwappedViaDispatch, "PSO3_Net_SendSwappedViaDispatch", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8013F640u, port_Net_SendViaDispatch_Thunk3, "PSO3_Net_SendViaDispatch_Thunk3", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x801CA3F4u, port_Net_SendViaDispatchWithSwap, "PSO3_Net_SendViaDispatchWithSwap", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801CD9E8u, port_Net_PrepareAndSendDispatch_Thunk3, "PSO3_Net_PrepareAndSendDispatch_Thunk3", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801CDA2Cu, port_Net_PrepareAndSendDispatch, "PSO3_Net_PrepareAndSendDispatch", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801CDA74u, port_Net_PrepareAndSendDispatch_Thunk2, "PSO3_Net_PrepareAndSendDispatch_Thunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x801CDD08u, port_Net_PrepareAndSendDispatch_Thunk, "PSO3_Net_PrepareAndSendDispatch_Thunk", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x801E8038u, port_Net_SendPacketTraced_Thunk6, "PSO3_Net_SendPacketTraced_Thunk6", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8021D490u, port_Net_SendTracedSwapped51, "PSO3_Net_SendTracedSwapped51", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8022BD50u, port_Net_SendBattleKind1D, "PSO3_Net_SendBattleKind1D", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022C024u, port_Net_SendTracedWithGlobalByte, "PSO3_Net_SendTracedWithGlobalByte", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8022DECCu, port_Net_SendPacketTraced_Thunk5, "PSO3_Net_SendPacketTraced_Thunk5", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8022E4B4u, port_Net_SendPacketTraced_Thunk7, "PSO3_Net_SendPacketTraced_Thunk7", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802307C4u, port_Net_SendPacketTraced_Thunk8, "PSO3_Net_SendPacketTraced_Thunk8", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80258890u, port_Net_SendPacketTraced, "PSO3_Net_SendPacketTraced", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8028F9A4u, port_Net_SendPacketTraced_Thunk9, "PSO3_Net_SendPacketTraced_Thunk9", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802955B4u, port_Net_SendBattleKind1D_Thunk, "PSO3_Net_SendBattleKind1D_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8029A6ECu, port_Net_SendToPlayerOrLoopbackThunk2_nksend, "PSO3_Net_SendToPlayerOrLoopbackThunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8029AAA8u, port_Net_SendToPlayerOrLoopbackThunk_nksend, "PSO3_Net_SendToPlayerOrLoopbackThunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8029B048u, port_Net_SendToPlayerOrLoopback_Thunk2, "PSO3_Net_SendToPlayerOrLoopback_Thunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A26B0u, port_Net_SendPacketTraced_Thunk3, "PSO3_Net_SendPacketTraced_Thunk3", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4384u, port_Net_SendToPlayerOrLoopback_Thunk4_nksend, "PSO3_Net_SendToPlayerOrLoopback_Thunk4", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4560u, port_Net_SendViaDispatch_Thunk17_nksend, "PSO3_Net_SendViaDispatch_Thunk17", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A45A8u, port_Net_SendViaDispatch_Thunk15, "PSO3_Net_SendViaDispatch_Thunk15", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4614u, port_Net_SendToPlayerOrLoopback_Thunk3, "PSO3_Net_SendToPlayerOrLoopback_Thunk3", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4694u, port_Net_SendViaDispatch_Thunk16_nksend, "PSO3_Net_SendViaDispatch_Thunk16", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4D28u, port_Net_SendViaDispatch_Thunk2_nksend, "PSO3_Net_SendViaDispatch_Thunk2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802A4D70u, port_Net_SendToPlayerOrLoopback_Thunk, "PSO3_Net_SendToPlayerOrLoopback_Thunk", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802AAF2Cu, port_Net_SendPacketTraced_Thunk2, "PSO3_Net_SendPacketTraced_Thunk2", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x802AAFC0u, port_Net_SendPacketSwapped, "PSO3_Net_SendPacketSwapped", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x802EE728u, port_Net_SendPacketTraced_Thunk, "PSO3_Net_SendPacketTraced_Thunk", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8030C17Cu, port_Net_SendKansenAndDispatch_Thunk2, "PSO3_Net_SendKansenAndDispatch_Thunk2", 0 },
+// recorded online session netrec_193050, replay A/B IDENTICAL over 32,199 frames, 776 sends as recorded (2026-10-21):
+{ 0x8030C458u, port_Net_SendKansenAndDispatch_Thunk, "PSO3_Net_SendKansenAndDispatch_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8030DCB0u, port_Net_SendViaDispatchViaThunk2_Thunk, "PSO3_Net_SendViaDispatchViaThunk2_Thunk", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8030E614u, port_Net_SendViaDispatchViaThunk2, "PSO3_Net_SendViaDispatchViaThunk2", 0 },

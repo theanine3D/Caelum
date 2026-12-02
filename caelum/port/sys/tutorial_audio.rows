@@ -1,0 +1,5 @@
+{ 0x80131F40u, port_SE_UpdateVoicesWithRng_Thunk, "PSO3_SE_UpdateVoicesWithRng_Thunk", 0 },
+{ 0x80130CF8u, port_BGM_AfsSegmentSequencer, "PSO3_BGM_AfsSegmentSequencer", 0 },
+{ 0x8014B858u, port_SoundBank_PollLoad, "PSO3_SoundBank_PollLoad", 0 },
+{ 0x8014BD68u, port_SE_UpdateVoicesWithRng, "PSO3_SE_UpdateVoicesWithRng", 0 },
+{ 0x8014C71Cu, port_SE_VoiceUpdate, "PSO3_SE_VoiceUpdate", 0 },

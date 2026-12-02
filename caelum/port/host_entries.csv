@@ -1,0 +1,114 @@
+address,name,file,kind,condition,note
+80317034,PSO3_Nj_DrawModelAtTransform_Thunk,caelum/runtime/host.c,replace,stage scenery draw callback when the near-model hiding fix applies,near_model_draw (widescreen)
+803186CC,OSAllocFromHeap,caelum/runtime/asset_memory.h,replace,"asset arena on, and only for the arena's own requests (owner = the arena heap)",asset_memory.h
+803187C8,OSFreeToHeap,caelum/runtime/asset_memory.h,replace,"asset arena on, and only for the arena's own requests (pointer inside the arena)",asset_memory.h
+80318D80,,caelum/runtime/host.c,replace,always,"DEAD: not a function start (inside __OSInitAudioSystem 0x80318CB0, which hw2 ported) - never fires"
+80319D1C,OSReport,caelum/runtime/host.c,replace,always,OSReport to stdout
+8031C244,OSResetSystem,caelum/runtime/host.c,replace,always,OSResetSystem ends the run
+8031CF4C,,caelum/runtime/host.c,observe,always,"sets the SRAM sound flag once, then the original runs"
+8031E718,OSGetTime,caelum/runtime/host.c,replace,always,host clock
+8031E730,OSGetTick,caelum/runtime/host.c,replace,always,host clock
+8031EDF4,MTXInverse,caelum/runtime/host.c,observe,PSO_MTXINV_ZEROFILL (debug aid),the original body runs
+803231A8,DVDGetDriveStatus,caelum/runtime/host.c,replace,PSO_DVD_READY (launcher default: on),idle drive
+80323608,DVDCheckDisk,caelum/runtime/host.c,replace,PSO_DVD_READY (launcher default: on),disc present
+8032491C,VIWaitForRetrace,caelum/runtime/host.c,replace,always,host 59.94 Hz pacing
+80324DE4,VIConfigure,caelum/runtime/host.c,replace,always,accepts the mode
+80325824,VIGetRetraceCount,caelum/runtime/host.c,replace,always,host retrace count
+803266B8,PADRead,caelum/runtime/host.c,replace,"window, pad script or replay active (player mode: always)",per-frame host work + PADStatus
+80327908,AIInit,caelum/runtime/host.c,replace,always,AIInit
+80329AF4,ARQPostRequest,caelum/runtime/host.c,replace,always,16 MB host ARAM
+80329D84,DSPInit,caelum/runtime/host.c,replace,always,DSPInit -> TRUE
+80329E48,DSPAddTask,caelum/runtime/host.c,replace,always,DSPAddTask no-op
+8032B600,CARDInit,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032B898,CARDGetResultCode,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032B8C8,CARDFreeBlocks,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032BA18,CARDGetSectorSize,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032E050,CARDCheckExAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032E5E0,CARDCheckAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032E608,CARDCheckEx,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032E664,CARDCheck,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032E784,CARDProbe,caelum/runtime/host.c caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on); also PSO_NO_CARD in host.c,host_card.c + host.c
+8032E7BC,CARDProbeEx,caelum/runtime/host.c caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on); also PSO_NO_CARD in host.c,host.c (PSO_NO_CARD)
+8032EE80,CARDMountAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032F0BC,CARDUnmount,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032F904,CARDFormatAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032FBCC,CARDOpen,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032FD44,CARDClose,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8032FED0,CARDCreateAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+803300F0,CARDCreate,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330420,CARDReadAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330788,CARDWriteAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330940,CARDDeleteAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330A50,CARDDelete,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330C90,CARDGetStatus,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330DBC,CARDSetStatusAsync,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80330F30,CARDSetStatus,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+80331484,CARDGetSerialNo,caelum/runtime/host_card.c,replace,PSO_HOST_CARD (player mode: on),GCI files
+8033445C,GXDrawDone,caelum/runtime/host.c,replace,always,GXDrawDone immediate
+803348F4,GXBegin,caelum/runtime/host.c,observe,always,UI draw tagging / debug Inspect
+80335064,GXGetYScaleFactor,caelum/runtime/host.c,replace,"PSO_GX_YSCALE_STUB, or degenerate EFB / XFB heights",otherwise the original runs
+803367A4,GXInitTlutObj,caelum/runtime/asset_memory.h,replace,asset arena on,asset_memory.h: 24 live BP address bits
+80338378,GXCallDisplayList,caelum/runtime/host.c,observe,debug Inspect on,tags the next draw
+80344114,memcpy,caelum/runtime/host.c,observe,PSO_MEMCPY_DST (debug aid),logs copies into an address
+8034791C,strncpy,caelum/runtime/enhance_ar_hooks.h,replace,"Enhance AR option, called from 0x800F009C / 0x800F06B8 only",enhance_ar_hooks.h
+80347A18,strlen,caelum/runtime/enhance_ar_hooks.h,observe,"Enhance AR option, called from 0x800F32C8 only",enhance_ar_hooks.h
+803549CC,sndFXCtrl,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354A2C,sndFXCtrl14,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354A8C,sndFXKeyOff,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354ACC,sndFXStartParaInfo,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354BAC,sndFXCheck,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354BEC,sndFXStart,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354C4C,sndOutputMode,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80354D38,sndSetAuxProcessingCallbacks,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+8035656C,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80362234,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80362560,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+8036BEB4,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+8036D1BC,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80373160,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80373550,ADXT_GetNumFiles,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80373590,ADXT_EntryAfs,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80376D38,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80377120,ADXT_Pause,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+803773A0,ADXT_SetOutVol,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+8037753C,ADXT_GetNumSmpl,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80377AA4,ADXT_GetStat,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80377AE4,ADXT_Stop,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80378034,ADXT_Destroy,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+803786A0,ADXT_StartMemIdx,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80378774,ADXT_StartFname,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80379914,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80379950,ADXM_Init,caelum/runtime/host.c,replace,always,ADXM_Init
+80379ED8,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+80379F5C,,caelum/runtime/host_audio.c,replace,host audio on (player mode: on),host ADX / MusyX
+8037AE84,ADXF_GetStat,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037AEC4,ADXF_GetFsizeByte,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037AF00,ADXF_GetFsizeSct,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037AF3C,ADXF_Seek,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037B3D0,ADXF_StopNw,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037B540,ADXF_Stop,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037B71C,ADXF_ReadNw,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037B758,ADXF_ReadNw32,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037BA70,ADXF_Close,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037BD40,ADXF_OpenAfs,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037BF80,ADXF_Open,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037C1A0,ADXF_GetPtStat,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+8037C41C,adxf_ChkPrmPt,caelum/runtime/host.c,replace,PSO_HOST_DISC / PSO_HOST_FILES (player mode: on),host ADXF
+803873A0,PSO3_Nj_ProjectToScreen,caelum/runtime/host.c,replace,when the widescreen cull projection applies (widescreen_cull_project),PSO3_Nj_ProjectToScreen
+8038CF94,PSO3_SysHeap_Alloc,caelum/runtime/asset_memory.h,replace,"asset arena on, and only for the arena's own requests (requests >= 128 KiB)",asset_memory.h
+8038CFEC,PSO3_SysHeap_Free,caelum/runtime/asset_loaders.h caelum/runtime/asset_memory.h,replace,"asset arena on, and only for the arena's own requests (pointer inside the arena)",asset_memory.h; asset_loaders.h only releases
+803BAB30,AVE_DnsQueryRelease,caelum/port/net/net_ave.c,replace,always,host sockets
+803BAB98,AVE_DnsQueryPoll,caelum/port/net/net_ave.c,replace,always,host sockets
+803BADB0,AVE_DnsQueryStart,caelum/port/net/net_ave.c,replace,always,host sockets
+803D1E8C,AVE_Init,caelum/port/net/net_ave.c,replace,always,host sockets
+803D2954,AVE_SetRecvCallback,caelum/port/net/net_ave.c,replace,always,host sockets
+803D2C94,AVE_Send,caelum/port/net/net_ave.c,replace,always,host sockets
+803D30CC,AVE_SetSockOpt,caelum/port/net/net_ave.c,replace,always,host sockets
+803D3168,AVE_GetStatus,caelum/port/net/net_ave.c,replace,always,host sockets
+803D320C,,caelum/port/net/net_ave.c,replace,always,host sockets
+803D3278,,caelum/port/net/net_ave.c,replace,always,host sockets
+803D340C,AVE_Connect,caelum/port/net/net_ave.c,replace,always,host sockets
+803D357C,AVE_Bind,caelum/port/net/net_ave.c,replace,always,host sockets
+803D3664,AVE_SocketCreate,caelum/port/net/net_ave.c,replace,always,host sockets
+803D38E4,AVE_Close,caelum/port/net/net_ave.c,replace,always,host sockets
+803E0B58,,caelum/port/net/net_ave.c caelum/runtime/host.c,replace,always,host sockets

@@ -1,0 +1,54 @@
+# Documentation is published separately (uploaded by hand), not tracked here.
+/docs/
+*.md
+# ...except licence notices, which must ship with the source (GPL v3)
+!/caelum/licenses/**
+!/caelum/licenses_linux/**
+!**/LICENSE*
+!**/LICENCE*
+!**/COPYING*
+# ...and the player-facing launcher files that tools/stage_release.py copies into every release
+!/caelum/launcher/README.md
+!/caelum/launcher/MODPACKS.md
+
+# Build output
+build/
+build_*/
+/caelum/build*/
+/DolRecomp/build/
+/caelum/stripped_chunks/
+
+# Machine output made from the player's own disc - never commit game code
+/DolRecomp/pso_output*/
+/caelum/port/generated/leaves_gen.c
+/caelum/port/generated/leaves_gen.h
+*.dol
+*.gcm
+*.iso
+*.rvz
+*.gci
+*.raw
+
+# Local runtime data
+/caelum/player/
+savestates/
+pso_states/
+saves/
+snapshots/
+recordings/
+*.q[0-9]
+caelum.ini
+
+# Editor / OS / Python leftovers
+__pycache__/
+*.pyc
+*.bak*
+*.orig
+*.swp
+.vs/
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

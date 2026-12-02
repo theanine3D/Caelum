@@ -1,0 +1,36 @@
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091140u, port_Net_Cmd_TriggerEvent20, "PSO3_Net_Cmd_TriggerEvent20", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091174u, port_Net_Cmd45_GameReady, "PSO3_Net_Cmd45_GameReady", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8009119Cu, port_Net_Cmd_BurstJoinIdentity, "PSO3_Net_Cmd_BurstJoinIdentity", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800911ECu, port_Net_Cmd42_TeamSelect, "PSO3_Net_Cmd42_TeamSelect", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091314u, port_Net_Cmd_UpdateRosterSlot, "PSO3_Net_Cmd_UpdateRosterSlot", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800915ACu, port_Net_Cmd41_BattleStart, "PSO3_Net_Cmd41_BattleStart", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091850u, port_Net_Cmd37_PhaseEnd, "PSO3_Net_Cmd37_PhaseEnd", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800918F4u, port_Net_Cmd35_BattleFieldUpdate, "PSO3_Net_Cmd35_BattleFieldUpdate", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091914u, port_Net_Cmd3d_CardGameInit, "PSO3_Net_Cmd3d_CardGameInit", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091980u, port_Net_CmdInfoCounter, "PSO3_Net_CmdInfoCounter", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091B34u, port_Net_Cmd32_BattleFullState, "PSO3_Net_Cmd32_BattleFullState", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091C9Cu, port_Net_Cmd_LoadPlayerExtraData_Wrapper, "PSO3_Net_Cmd_LoadPlayerExtraData_Wrapper", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091D34u, port_Net_Cmd_ReceiveInfoText, "PSO3_Net_Cmd_ReceiveInfoText", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091DD4u, port_Net_Cmd_MergeRankingEntries_dcc8, "PSO3_Net_Cmd_MergeRankingEntries_dcc8", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091EC0u, port_Net_Cmd_KickPlayersByRoom, "PSO3_Net_Cmd_KickPlayersByRoom", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80092024u, port_Net_Cmd_MiscTrigger_4, "PSO3_Net_Cmd_MiscTrigger_4", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80092044u, port_Net_Cmd34_PartialState, "PSO3_Net_Cmd34_PartialState", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800920B0u, port_Net_Cmd_MiscTrigger_2_nkcmd1, "PSO3_Net_Cmd_MiscTrigger_2", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800920D0u, port_Net_Cmd_RelayPacket, "PSO3_Net_Cmd_RelayPacket", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80092148u, port_Net_Cmd3a_SetCard, "PSO3_Net_Cmd3a_SetCard", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80092168u, port_Net_Cmd_StoreRoomData, "PSO3_Net_Cmd_StoreRoomData", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800921A4u, port_Net_Cmd38_TurnStart, "PSO3_Net_Cmd38_TurnStart", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800921ECu, port_Net_Cmd_MergeRankingEntries, "PSO3_Net_Cmd_MergeRankingEntries", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8009220Cu, port_Net_Cmd_MiscTrigger_3, "PSO3_Net_Cmd_MiscTrigger_3", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8009222Cu, port_Net_Cmd_MiscTrigger_1, "PSO3_Net_Cmd_MiscTrigger_1", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800938BCu, port_Net_Cmd_PlayerExitSimple, "PSO3_Net_Cmd_PlayerExitSimple", 0 },

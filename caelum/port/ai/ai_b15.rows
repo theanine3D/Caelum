@@ -1,0 +1,5 @@
+{ 0x8026FA44u, port_AI_ScoreArkz_Target_22_29, "PSO3_AI_ScoreArkz_Target_22_29", 0 },
+{ 0x8026FC7Cu, port_AI_ScoreArkz_CardStats_15_21, "PSO3_AI_ScoreArkz_CardStats_15_21", 0 },
+{ 0x8026FF94u, port_AI_ScoreArkz_Target_0d_14, "PSO3_AI_ScoreArkz_Target_0d_14", 0 },
+{ 0x802701CCu, port_AI_ScoreArkz_SelfState_00_0c, "PSO3_AI_ScoreArkz_SelfState_00_0c", 0 },
+{ 0x8027041Cu, port_AI_ApplyRepeatTargetPenalty_53_5a, "PSO3_AI_ApplyRepeatTargetPenalty_53_5a", 0 },

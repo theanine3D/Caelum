@@ -1,0 +1,7 @@
+{ 0x802F8800u, port_TCCWindowSelSortBase_CreateSortMenu, "PSO3_TCCWindowSelSortBase_CreateSortMenu", 0 },
+{ 0x802F8AF8u, port_TCCWindowSelSortBase_CreateScrollMenu, "PSO3_TCCWindowSelSortBase_CreateScrollMenu", 0 },
+{ 0x80305DD8u, port_Text_FormatFrameStepString, "PSO3_Text_FormatFrameStepString", 0 },
+{ 0x8030662Cu, port_TCCAeTournamentResult_Dtor, "PSO3_TCCAeTournamentResult_Dtor", 0 },
+{ 0x80306684u, port_TCCAeTournamentResult_Ctor, "PSO3_TCCAeTournamentResult_Ctor", 0 },
+{ 0x80306978u, port_IsCardId2beOr2bf, "PSO3_IsCardId2beOr2bf", 0 },
+{ 0x8030B890u, port_TWindow_AddCardTextLine, "PSO3_TWindow_AddCardTextLine", 0 },

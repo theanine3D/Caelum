@@ -1,0 +1,3 @@
+{ 0x80113ACCu, port_CharFile_OpenAndQueue, "PSO3_CharFile_OpenAndQueue", 0 },
+{ 0x802DEDF0u, port_TCCAdAeMultiPlyMoveFile_Ctor, "PSO3_TCCAdAeMultiPlyMoveFile_Ctor", 0 },
+{ 0x802B27D0u, port_TCCAdAeMultiPlyFileSelect_Ctor, "PSO3_TCCAdAeMultiPlyFileSelect_Ctor", 0 },

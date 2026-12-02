@@ -1,0 +1,2 @@
+{ 0x80346674u, port_sformatter, "__sformatter", 0 },
+{ 0x80347020u, port_sformatter_parse_format, "__sformatter_parse_format", 0 },

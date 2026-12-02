@@ -1,0 +1,7 @@
+{ 0x8033F444u, port_TRK_ValidMemory32, "TRK_ValidMemory32", 0 },
+{ 0x803A25F8u, port_mcFs_Init, "mcFs_Init", 0 },
+{ 0x803A26C4u, port_Ave_DetectModule, "Ave_DetectModule", 0 },
+{ 0x803A3058u, port_ntInf_Init, "ntInf_Init", 0 },
+{ 0x803A3148u, port_ntInf_SetRegion, "ntInf_SetRegion", 0 },
+{ 0x803A36CCu, port_ntInf_ResetProviderNames, "ntInf_ResetProviderNames", 0 },
+{ 0x803A4700u, port_ntInf_Crc32, "ntInf_Crc32", 0 },

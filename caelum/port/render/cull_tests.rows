@@ -1,0 +1,6 @@
+{ 0x8005C1E8u, port_TItem_IsSphereOnScreen, "PSO3_TItem_IsSphereOnScreen", 0 },
+{ 0x8005C334u, port_TItem_IsOnScreen, "PSO3_TItem_IsOnScreen", 0 },
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x800B869Cu, port_TObjChip_IsPointOnScreen, "PSO3_TObjChip_IsPointOnScreen", 0 },
+{ 0x800C5C8Cu, port_TItemDualTrail_GetVisibilityLOD, "PSO3_TItemDualTrail_GetVisibilityLOD", 0 },
+{ 0x800C5EA0u, port_TCFigureCreatureBase_IsOnScreen, "PSO3_TCFigureCreatureBase_IsOnScreen", 0 },
+{ 0x801D7F0Cu, port_TObjLaboDesignBase_IsOnScreen, "PSO3_TObjLaboDesignBase_IsOnScreen", 0 },

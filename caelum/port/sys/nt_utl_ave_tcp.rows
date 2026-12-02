@@ -1,0 +1,5 @@
+{ 0x803A4498u, port_AveTcp_SettingsSize, "AveTcp_SettingsSize", 0 },
+{ 0x803E0920u, port_ntUtl_Init, "ntUtl_Init", 0 },
+{ 0x803E0EECu, port_ntUtl_SetByte0, "ntUtl_SetByte0", 0 },
+{ 0x803E24ECu, port_EXILock, "EXILock", 0 },
+{ 0x803E4ADCu, port_SIRefreshSamplingRate, "SIRefreshSamplingRate", 0 },

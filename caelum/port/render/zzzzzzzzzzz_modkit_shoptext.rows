@@ -1,0 +1,2 @@
+{ 0x8012E8F8u, port_TextShop_GetStringForVariant, "PSO3_TextShop_GetStringForVariant", 0 },
+{ 0x8012E9FCu, port_SysInit_TextShopRel_Init, "PSO3_SysInit_TextShopRel_Init", 0 },

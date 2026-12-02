@@ -1,0 +1,7 @@
+{ 0x8019665Cu, port_TEffIndirectCtrl_UploadAndUpdate, "PSO3_TEffIndirectCtrl_UploadAndUpdate", 0 },
+{ 0x801967E4u, port_TEffIndirectCtrl_Update, "PSO3_TEffIndirectCtrl_Update", 0 },
+{ 0x80196A3Cu, port_TEffIndirectCtrl_UploadTexture, "PSO3_TEffIndirectCtrl_UploadTexture", 0 },
+{ 0x80030684u, port_TEffClitical_Render, "PSO3_TEffClitical_Render", 0 },
+{ 0x80032C04u, port_TEffStarLight2D_DrawRay, "PSO3_TEffStarLight2D_DrawRay", 0 },
+{ 0x80032E14u, port_TEffStarLight2D_Render, "PSO3_TEffStarLight2D_Render", 0 },
+{ 0x800BDDD0u, port_TObjParticle_Render, "PSO3_TObjParticle_Render", 0 },

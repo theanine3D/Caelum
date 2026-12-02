@@ -1,0 +1,6 @@
+{ 0x8002A3ECu, port_LFG_DecryptInPlace, "PSO3_LFG_DecryptInPlace", 0 },
+{ 0x8002A454u, port_LFG_DecryptBuffer, "PSO3_LFG_DecryptBuffer", 0 },
+{ 0x8002A584u, port_LFG_Init, "PSO3_LFG_Init", 0 },
+{ 0x8002A61Cu, port_V2Crypt_Next_Thunk, "PSO3_V2Crypt_Next_Thunk", 0 },
+{ 0x8002A8ACu, port_V2Crypt_InitZero, "PSO3_V2Crypt_InitZero", 0 },
+{ 0x80119BD4u, port_CRC32, "PSO3_CRC32", 0 },

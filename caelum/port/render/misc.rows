@@ -1,0 +1,3 @@
+{ 0x8003D330u, port_TRecordBuffer_Render, "PSO3_TRecordBuffer_Render", 0 },
+{ 0x8004838Cu, port_TActiveSlotHost_Render, "PSO3_TActiveSlotHost_Render", 0 },
+{ 0x800DDD0Cu, port_TPlyOnCountOver_Marker_Draw, "PSO3_TPlyOnCountOver_Marker_Draw", 0 },

@@ -1,0 +1,5 @@
+{ 0x801339E0u, port_TAdDrawLineTask_RenderWithControl3D, "PSO3_TAdDrawLineTask_RenderWithControl3D", 0 },
+{ 0x80133A4Cu, port_TObject_RenderChildrenWithState, "PSO3_TObject_RenderChildrenWithState", 0 },
+{ 0x80133A8Cu, port_TAdDrawLineTask_RenderWithZState, "PSO3_TAdDrawLineTask_RenderWithZState", 0 },
+{ 0x80133AF8u, port_Scene_Draw3D, "PSO3_Scene_Draw3D", 0 },
+{ 0x80133DD8u, port_Scene_DrawOverlay, "PSO3_Scene_DrawOverlay", 0 },

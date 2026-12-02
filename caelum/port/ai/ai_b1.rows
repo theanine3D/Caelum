@@ -1,0 +1,8 @@
+{ 0x801E2570u, port_AI_ChooseBestTargetSide, "PSO3_AI_ChooseBestTargetSide", 0 },
+{ 0x801E310Cu, port_AI_CanAffordAction, "PSO3_AI_CanAffordAction", 0 },
+{ 0x802552A0u, port_AI_SetPlayerTarget, "PSO3_AI_SetPlayerTarget", 0 },
+{ 0x80256B84u, port_AI_ComboRecipe_IsSatisfied, "PSO3_AI_ComboRecipe_IsSatisfied", 0 },
+{ 0x80257280u, port_AI_Sim_GetCardGridPos, "PSO3_AI_Sim_GetCardGridPos", 0 },
+{ 0x80257BF4u, port_AI_Sim_SnapshotBattleState, "PSO3_AI_Sim_SnapshotBattleState", 0 },
+{ 0x80257F8Cu, port_AI_Sim_ResetPlayers, "PSO3_AI_Sim_ResetPlayers", 0 },
+{ 0x802580B8u, port_AI_CopyPlayerBlock, "PSO3_AI_CopyPlayerBlock", 0 },

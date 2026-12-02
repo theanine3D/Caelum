@@ -1,0 +1,5 @@
+{ 0x80342B70u, port_two_exp, "__two_exp", 0 },
+{ 0x80342EB0u, port_str2dec, "__str2dec", 0 },
+{ 0x80342F9Cu, port_timesdec, "__timesdec", 0 },
+{ 0x80343228u, port_ull2dec, "__ull2dec", 0 },
+{ 0x80343338u, port_count_trailing_zerox, "__count_trailing_zerox", 0 },

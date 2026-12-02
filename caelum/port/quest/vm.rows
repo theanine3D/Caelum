@@ -1,0 +1,3 @@
+{ 0x8010A0F4u, port_QOp_DispatchHandler, "PSO3_QOp_DispatchHandler", 0 },
+{ 0x8010B378u, port_TQuestScriptChecker_DrawTitle, "PSO3_TQuestScriptChecker_DrawTitle", 0 },
+{ 0x80110BFCu, port_TSeqVarsEdit_DrawGrid, "PSO3_TSeqVarsEdit_DrawGrid", 0 },

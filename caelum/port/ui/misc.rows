@@ -1,0 +1,4 @@
+{ 0x801B0DB4u, port_Rel_LoadAndLink, "PSO3_Rel_LoadAndLink", 0 },
+{ 0x802708F4u, port_TCardCityCtrl_Update, "PSO3_TCardCityCtrl_Update", 0 },
+{ 0x802A5C40u, port_TMenuCharModel_Update, "PSO3_TMenuCharModel_Update", 0 },
+{ 0x802AA7ECu, port_TCCMenuSeqBase_Update, "PSO3_TCCMenuSeqBase_Update", 0 },

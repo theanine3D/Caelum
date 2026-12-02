@@ -1,0 +1,4 @@
+{ 0x802C7FDCu, port_TutorialWindow_DrawTooltip, "PSO3_TutorialWindow_DrawTooltip", 0 },
+{ 0x802C8230u, port_TNumericListSelector_UpdateListSelect, "PSO3_TNumericListSelector_UpdateListSelect", 0 },
+{ 0x802C8550u, port_TNumericListSelector_Render, "PSO3_TNumericListSelector_Render", 0 },
+{ 0x802C858Cu, port_TNumericListSelector_Update, "PSO3_TNumericListSelector_Update", 0 },

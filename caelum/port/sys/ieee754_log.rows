@@ -1,0 +1,4 @@
+{ 0x80349DECu, port_ieee754_log, "__ieee754_log", 0 },
+{ 0x8034A068u, port_ieee754_pow, "__ieee754_pow", 0 },
+{ 0x8034CA98u, port_log, "log", 0 },
+{ 0x8034CAB8u, port_pow, "pow", 0 },

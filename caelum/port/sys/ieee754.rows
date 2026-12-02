@@ -1,0 +1,7 @@
+{ 0x8034BE90u, port_atan, "atan", 0 },
+{ 0x80349820u, port_ieee754_atan2, "__ieee754_atan2", 0 },
+{ 0x80349510u, port_ieee754_acos, "__ieee754_acos", 0 },
+{ 0x8034C2D0u, port_floor, "floor", 0 },
+{ 0x8034C090u, port_ceil, "ceil", 0 },
+{ 0x8034CA38u, port_acos, "acos", 0 },
+{ 0x8034CA58u, port_atan2, "atan2", 0 },

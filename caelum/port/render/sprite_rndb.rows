@@ -1,0 +1,2 @@
+{ 0x800A2FECu, port_Sprite2D_InitFont, "PSO3_Sprite2D_InitFont", 0 },
+{ 0x800C1E68u, port_Sprite_DrawBillboardedFogged, "PSO3_Sprite_DrawBillboardedFogged", 0 },

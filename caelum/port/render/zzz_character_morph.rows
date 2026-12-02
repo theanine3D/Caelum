@@ -1,0 +1,6 @@
+{ 0x80186C48u, port_Vec2_ClampCheck, "PSO3_Vec2_ClampCheck", 0 },
+{ 0x801884B8u, port_Angle_GetSector8, "PSO3_Angle_GetSector8", 0 },
+{ 0x8018831Cu, port_Angle_ComputeSectorOffset, "PSO3_Angle_ComputeSectorOffset", 0 },
+{ 0x801882C8u, port_Matrix_MulAccum3, "PSO3_Matrix_MulAccum3", 0 },
+{ 0x80187B8Cu, port_ChrCreate_BlendProportionMorph, "PSO3_ChrCreate_BlendProportionMorph", 0 },
+{ 0x80187F8Cu, port_ChrModel_TransformVertexBuffers, "PSO3_ChrModel_TransformVertexBuffers", 0 },

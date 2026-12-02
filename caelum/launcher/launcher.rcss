@@ -1,0 +1,453 @@
+/* launcher.rcss - css-like styling of the launcher window. Edit freely; graphics are the PNGs next to this file. */
+body {
+    font-family: "Caelum";   /* every UI font is registered under this name (load_font, pso_launcher.cpp) */
+    font-size: 20dp;
+    color: #e8eefc;
+    width: 100%;
+    height: 100%;
+    background-color: #0a0f26;
+    word-break: break-word;   /* a word longer than its line is split (RmlUi wraps only at spaces otherwise) */
+}
+body.lang-ja { word-break: break-all; }   /* Japanese has no spaces: any character may end a line (i18n::translate_tree sets lang-ja) */
+div, p, img#bg { display: block; }
+span { display: inline; }
+/* Default for every launcher/submenu text input, including future fields. */
+input, textarea { text-align: center; }
+
+#bg {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+}
+.hidden { display: none; }
+/* Options inside the game: the game shows through only 10% (user 2026-11-17: bright scenes made the text hard to read) */
+body.ingame-options { background-color: #0a0f26e6; }
+body.ingame-options #bg { display: none; }
+
+#page-main, #page-controls, #page-options, #page-servers, #page-mods, #page-testing {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+#header {
+    position: absolute;
+    left: 0; right: 0; top: 9%;
+    text-align: center;
+}
+#title {
+    font-size: 46dp;
+    font-weight: bold;
+    color: #ffffff;
+}
+/* Main-page logo (logo_cardinal.png, 2100x811): one third of the window width, aspect kept. */
+#logo {
+    display: inline-block;
+    width: 33.33vw;
+    height: 12.87vw;
+}
+#subtitle {
+    margin-top: 8dp;
+    font-size: 22dp;
+    color: #b8c8f0;
+}
+#menu {
+    position: absolute;
+    right: 10vh;
+    top: 20%;
+    width: 26vh;
+}
+
+/* sizes in vh (percent of the window height): the column grows with the window (windowed or fullscreen) */
+#menu button.menu {
+    width: 26vh;
+    height: 4.8vh;
+    margin-bottom: 1.2vh;
+    padding-top: 1.1vh;
+    font-size: 2.3vh;
+}
+#menu button.menu .soon { font-size: 1.4vh; }
+button.menu {
+    display: block;
+    width: 380dp;
+    height: 66dp;
+    margin-bottom: 16dp;
+    padding-top: 18dp;
+    text-align: center;
+    font-size: 24dp;
+    color: #ffffff;
+    decorator: image(btn.png);
+}
+button.menu:hover { decorator: image(btn_hover.png); }
+button.menu:active { decorator: image(btn_active.png); }
+button.menu:disabled { decorator: image(btn_disabled.png); color: #8a8d99; }
+button.menu .soon { font-size: 14dp; color: #8a8d99; }
+
+#btn-options-back {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+#btn-change-disc {
+    position: absolute;
+    left: 2vh; bottom: 8vh;
+    width: 26vh; height: 4.8vh;
+    margin-bottom: 0;
+    padding-top: 1.1vh;
+    font-size: 2.3vh;
+}
+#disc-label {
+    position: absolute;
+    left: 2vh; bottom: 4.6vh;
+    text-align: left;
+    font-size: 1.9vh;
+    color: #8fa0cc;
+}
+#disc-path, #port-credit {
+    position: absolute;
+    bottom: 1.6vh;
+    font-size: 1.9vh;
+    color: #c9d6ff;
+}
+#disc-path {
+    left: 2vh; right: 28vh;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#port-credit { right: 2vh; text-align: right; }
+/* lower right: opens the GitHub repository (the GPL source) */
+#btn-source { position: absolute; right: 2vh; bottom: 1vh; width: 24vh; height: 4.6vh; padding-top: 0.9vh; font-size: 2vh; }
+
+/* Only the panel is translucent; text and controls retain their full opacity. */
+.submenu-panel {
+    position: absolute;
+    left: 50%; margin-left: -50vh;
+    top: 1vh; width: 100vh; height: 98vh;
+    decorator: bevel-panel();
+    pointer-events: none;
+}
+
+/* Controller setup and Options: every size is in vh (percent of the window height), so the pages keep their proportions
+ * and fit from a small window to fullscreen: title + hint + list + buttons add up to about 90vh. */
+/* Two columns since 2026-11-20: the inputs on the left (70%), the input settings on the right (30%). 128vh across:
+ * it still fits a 4:3 window (133vh wide). The panel behind is widened to match. */
+#controls-panel { margin-left: -66vh; width: 132vh; }
+#controls-box {
+    position: absolute;
+    left: 50%; margin-left: -64vh;
+    top: 2.5vh;
+    width: 128vh;
+}
+#controls-columns { position: relative; width: 128vh; height: 70.5vh; }
+#controls-left { position: absolute; left: 0; top: 0; width: 89vh; }
+#controls-right { position: absolute; left: 91vh; top: 0; width: 37vh; height: 70.5vh; overflow-y: auto; }
+.cset-head { font-size: 2.3vh; color: #ffe9a8; margin: 2.2vh 0 0.7vh 0; }
+.cset-head.first { margin-top: 0.6vh; }
+.cset-note { width: 34.5vh; font-size: 1.7vh; color: #b8c8f0; margin: 0.6vh 0 0 0.3vh; }
+#mouse-sens-row { height: 4.8vh; }
+#mouse-sens-value { display: inline-block; width: 12vh; padding-top: 1.3vh; text-align: center; font-size: 2.3vh; color: #ffe9a8; }
+#controls-title { font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 0.5vh; }
+#controls-hint { text-align: center; font-size: 1.9vh; color: #b8c8f0; margin-bottom: 1vh; height: 2.6vh;}
+#control-head { width: 82vh; height: 3vh; padding: 0 2vh; font-size: 1.8vh; color: #8fa0cc; }
+#control-head span { display: inline-block; }
+#control-head .in { width: 34vh; }
+#control-head .bind { width: 23vh; }
+#controls-tabs { text-align: center; height: 5.5vh; }
+#btn-controls-device, #btn-cstick-camera, #btn-rumble {
+    display: block; width: 35vh; height: 4.8vh; margin: 0; font-size: 1.9vh;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#control-list { width: 89vh; height: 61.5vh; overflow-y: scroll; }
+.row {
+    display: block;
+    width: 82vh;
+    height: 4.8vh;
+    margin-bottom: 0.5vh;
+    padding: 1.1vh 2vh 0 2vh;
+    font-size: 2.3vh;
+    decorator: image(row.png);
+}
+.row:hover { decorator: image(row_hover.png); }
+.row span { display: inline-block; }
+.row .in { width: 34vh; }
+.row .bind { width: 23vh; color: #ffe9a8; }
+#controls-buttons { margin-top: 1.5vh; text-align: center; }
+#controls-buttons button { display: inline-block; width: 27vh; height: 5.4vh; margin: 0 1vh; padding-top: 1.2vh; font-size: 2.4vh; }
+/* Saved Profiles: the button in the top-left corner and its window (four slots, pso_launcher.cpp refresh_profiles) */
+#btn-controls-profiles { position: absolute; left: 0; top: 0.4vh; width: 24vh; margin: 0; font-size: 2vh; }
+#profiles-modal { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: #000000aa; }
+#profiles-box {
+    position: absolute; left: 50%; margin-left: -46vh; top: 2.5vh;
+    width: 88vh; padding: 2vh 2vh;
+    background-color: #1c2442; border-width: 0.4vh; border-color: #e8c35a; }
+#profiles-title { font-size: 3.6vh; font-weight: bold; text-align: center; color: #e8c35a; margin-bottom: 0.8vh; }
+#profiles-note { font-size: 1.8vh; color: #b8c8f0; text-align: center; margin-bottom: 0.4vh; }
+#profiles-hint { font-size: 1.9vh; color: #ffe9a8; text-align: center; height: 2.6vh; }
+.profile-row { display: block; width: 84vh; height: 13vh; margin-bottom: 0.8vh; padding: 1vh; background-color: #263058; border-width: 0.2vh; border-color: #536489; }
+.profile-text { display: inline-block; vertical-align: top; width: 52vh; }
+.profile-name { font-size: 2.4vh; font-weight: bold; color: #ffffff; margin-bottom: 0.3vh; }
+.profile-detail { font-size: 1.8vh; color: #ffe9a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-detail span.profile-device { margin-left: 0.8vh; }
+.profile-actions { display: inline-block; vertical-align: top; width: 32vh; text-align: right; }
+.profile-actions button.obtn { display: block; width: 30vh; height: 3.6vh; padding-top: 0.5vh; margin: 0 0 0.5vh 2vh; font-size: 2vh; }
+.profile-actions button.obtn.off { decorator: image(btn_disabled.png); color: #8a8d99; }
+.profile-ask { font-size: 1.9vh; color: #ffb4a0; text-align: center; margin: 0.3vh 0 0.5vh 2vh; }
+#profiles-buttons { margin-top: 1vh; text-align: center; }
+#profiles-buttons button { display: inline-block; width: 27vh; height: 5.4vh; margin: 0 1vh; padding-top: 1.2vh; font-size: 2.4vh; }
+
+/* options */
+#options-box {
+    position: absolute;
+    left: 50%; margin-left: -45vh;
+    top: 2.5vh;
+    width: 90vh;
+}
+#options-title { display:block; font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 2vh; }
+#options-tabs { text-align: center; height: 6.5vh; margin-top:0.5vh; }
+button.tab {
+    display: inline-block;
+    width: 18vh;
+    height: 4.8vh;
+    margin: 0 0.8vh;
+    padding-top: 1vh;
+    text-align: center;
+    font-size: 2.3vh;
+    color: #b8c8f0;
+    decorator: image(row.png);
+}
+button.tab:hover { decorator: image(row_hover.png); color: #ffffff; }
+button.tab.sel { decorator: image(row_hover.png); color: #ffe9a8; }
+/* the Enhance tab's sections: a row of smaller tabs above the section on show */
+.orow.esubs { text-align: center; margin-bottom: 1.4vh; }
+button.tab.subtab { width: 19.5vh; height: 4.3vh; margin: 0 0.6vh; padding-top: 0.9vh; font-size: 2.05vh; }
+#options-hint { text-align: center; font-size: 1.9vh; color: #ffb4a0; height: 2.8vh; margin-bottom: 0.5vh; }
+#opt-scroll { width: 90vh; height: 70vh; overflow-y: auto; }
+#opt-scroll scrollbarvertical { width: 1.8vh; }
+#opt-scroll scrollbarvertical slidertrack { background-color: #1a2347; width: 1.8vh; }
+#opt-scroll scrollbarvertical sliderbar { background-color: #5a78d6; width: 1.8vh; min-height: 5vh; }
+#opt-scroll scrollbarvertical sliderarrowdec { width: 0dp; height: 0dp; }
+#opt-scroll scrollbarvertical sliderarrowinc { width: 0dp; height: 0dp; }
+.orow { display: block; width: 86vh; height: 5.6vh; margin-bottom: 0.5vh; }
+.orow span.olabel { display: inline-block; width: 46vh; padding-top: 1.3vh; font-size: 2.3vh; color: #e8eefc; }
+.orow span.olabel.soon { color: #8a8d99; }
+.orow.hidden { display: none; }
+.orow.opanel span.olabel { padding-left: 3vh; width: 43vh; font-size: 2.1vh; }
+.orow span.oval { display: inline-block; width: 12vh; padding-top: 1.3vh; text-align: center; font-size: 2.3vh; color: #ffe9a8; }
+button.obtn {
+    display: inline-block;
+    width: 38vh;
+    height: 4.8vh;
+    padding-top: 1vh;
+    text-align: center;
+    font-size: 2.2vh;
+    color: #ffe9a8;
+    decorator: image(row.png);
+}
+button.obtn:hover { decorator: image(row_hover.png); color: #ffffff; }
+button.ostep {
+    display: inline-block;
+    width: 7vh;
+    height: 4.8vh;
+    padding-top: 0.6vh;
+    text-align: center;
+    font-size: 2.8vh;
+    color: #ffffff;
+    decorator: image(row.png);
+}
+button.ostep:hover { decorator: image(row_hover.png); }
+.osub { font-size: 2.4vh; color: #ffe9a8; margin: 1.5vh 0 0.8vh 0; }
+.onote { font-size: 1.7vh; color: #b8c8f0; margin: 0 0 1vh 0.5vh; }
+.opt-note { font-size: 1.7vh; color: #b8c8f0; margin-bottom: 0.5vh; }
+input.field {
+    display: block;
+    width: 70vh;
+    height: 3.2vh;
+    margin-bottom: 1.2vh;
+    padding: 1.1vh 1.7vh;
+    font-size: 2.3vh;
+    color: #ffffff;
+    caret-color: #ffe9a8;
+    decorator: image(row.png);
+    cursor: text;
+}
+input.field:focus { decorator: image(row_hover.png); }
+#options-buttons { margin-top: 1.5vh; text-align: center; }
+#options-buttons button { margin: 0 1vh; }
+/* shown after Start Game until the game's first frame replaces it */
+#page-loading { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: #050a1ccc; }
+#loading-text { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-size: 5vh; color: #ffe9a8; }
+#loading-sub { position: absolute; left: 0; right: 0; top: 53%; text-align: center; font-size: 2.2vh; color: #b8c2e0; }
+#options-buttons button { display: inline-block; width: 26vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; }
+
+/* "reserved key" notice over the Controller Setup page (timed, see pso_launcher.cpp) */
+#reserved-modal { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: #00000099; }
+#reserved-box {
+    position: absolute; left: 50%; margin-left: -30vh; top: 38%;
+    width: 60vh; padding: 3vh 3vh; text-align: center;
+    background-color: #1c2442; border-width: 0.4vh; border-color: #e8c35a; }
+#reserved-title { font-size: 3.4vh; font-weight: bold; color: #e8c35a; margin-bottom: 1.6vh; }
+#reserved-text { font-size: 2.2vh; color: #f0f4ff; }
+
+/* gamepad navigation highlight (pso_launcher.cpp nav_*): the same look as the mouse hover */
+button.menu.focus { decorator: image(btn_hover.png); }
+.row.focus { decorator: image(row_hover.png); }
+button.tab.focus { decorator: image(row_hover.png); color: #ffffff; }
+/* user 2026-11-17: these two used btn_hover.png, so a gamepad / arrow-key highlight showed another picture than the
+   mouse hover (On/Off values, Dump Textures, Open Snapshots Folder, Servers...) */
+button.obtn.focus { decorator: image(row_hover.png); color: #ffffff; }
+button.ostep.focus { decorator: image(row_hover.png); }
+.orow.option-disabled span.olabel, .orow.option-disabled span.oval { color: #8a8d99; }
+button.obtn:disabled, button.ostep:disabled { decorator: image(btn_disabled.png); color: #8a8d99; }
+input.field.focus { decorator: image(row_hover.png); }   /* as input.field:focus (typing) */
+
+/* Checked state stays visible without depending on platform checkbox artwork. */
+input.ocheck { display: inline-block; width: 3vh; height: 3vh; margin-top: 0.8vh; background-color: #182438; border: 0.3vh #8da6c8; }
+input.ocheck:checked { background-color: #ffd66b; border-color: #ffffff; }
+input.ocheck:hover, input.ocheck.focus { border-color: #ffd66b; }
+
+/* Servers: fixed editor/footer, independently scrolling favorites. */
+#servers-box { position: absolute; left: 50%; margin-left: -45vh; top: 2.5vh; width: 90vh; }
+#servers-title { font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 1vh; }
+#servers-hint { font-size: 1.8vh; color: #ffb4a0; height: 4.5vh; text-align: center; }
+/* Half the former 73.4vh total width, retaining the field's 1.7vh side padding. */
+#opt-dns { width: 60vh; }   /* an IPv4 address or a domain name (2026-11-24) */
+#favorites-head { font-size: 1.8vh; color: #8fa0cc; height: 3vh; }
+#favorites-head span, .favorite-row span { display: inline-block; }
+.favorite-name { width: 29vh; }
+.favorite-address { width: 22vh; margin-right: 1vh; }
+#favorites-list { height: 29vh; width: 90vh; overflow-y: auto; }
+.favorite-row { height: 5.6vh; width: 87vh; font-size: 1.9vh; }
+.favorite-row span { padding-top: 1.3vh; white-space: nowrap; overflow: hidden; }
+button.favorite-action { width: 10vh; margin-right: 0.7vh; font-size: 1.9vh; }
+#favorite-editor { margin-top: 2vh; }
+.favorite-labels { font-size: 1.8vh; color: #b8c8f0; margin-bottom: 0.6vh; }
+.favorite-labels span { display: inline-block; width: 44vh; }
+#favorite-editor input.field { display: inline-block; width: 39vh; margin-right: 1vh; }
+#favorite-editor button { width: 30vh; margin-right: 2vh; }
+#servers-buttons { margin-top: 3vh; text-align: center; }
+#servers-buttons button { display: inline-block; width: 30vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; margin: 0 1vh; }
+
+#favorites-list scrollbarvertical { width: 1.8vh; }
+#favorites-list scrollbarvertical slidertrack { background-color: #1a2347; width: 1.8vh; }
+#favorites-list scrollbarvertical sliderbar { background-color: #5a78d6; width: 1.8vh; min-height: 5vh; }
+#favorites-list scrollbarvertical sliderarrowdec, #favorites-list scrollbarvertical sliderarrowinc { width: 0dp; height: 0dp; }
+.favorite-row .favorite-name, .favorite-row .favorite-address { text-overflow: ellipsis; }
+
+/* ZIP modpack manager */
+#mods-box { position: absolute; left: 50%; margin-left: -45vh; top: 3vh; width: 90vh; }
+#mods-title { font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 1vh; }
+#mods-hint { height: 6vh; overflow: hidden; font-size: 1.8vh; color: #ffb4a0; }   /* one or two lines; longer text goes to a window */
+#mods-box .opt-note, #mods-hint { text-align: center; }
+#mods-list { width: 90vh; height: 54vh; overflow-y: auto; }
+#mods-install { margin-top: 1vh; text-align: center; }
+#mods-install button { display: inline-block; width: 30vh; height: 5.4vh; }
+.mod-row .obtn { display: inline-block; margin-left: 1vh; }
+.mod-head { display: block; }
+.mod-status { float: right; font-size: 2vh; color: #e8c35a; margin-left: 2vh; margin-top: 0.5vh; }
+.mod-status.mod-on { color: #8fe08a; }
+.mod-buttons { text-align: right; margin-top: 0.5vh; }
+.mod-label { color: #aab3cc; }
+.mod-detail .mod-label { margin-right: 0.8vh; }   /* RmlUi drops the space between two spans */
+.mod-link { color: #7fb8ff; text-decoration: underline; }   /* a modpack's website: click opens the browser */
+.mod-link:hover { color: #b8d8ff; }
+.mod-confirm { font-size: 1.9vh; color: #ffb4a0; margin: 0.5vh 0; }
+.mod-row { padding: 1vh; border-bottom: 0.1vh #536489; }
+.mods-section { font-size: 2.8vh; font-weight: bold; text-align: center; margin: 2.5vh 0 0.5vh 0; color: #e8eefc; }
+.mod-name { display: inline-block; font-size: 2.6vh; color: #ffffff; }
+.mod-detail { font-size: 1.8vh; margin: 0.3vh 0; }
+.mod-invalid, .mod-invalid .mod-name, .mod-invalid .mod-status { color: #888b98; }
+#mods-buttons { margin-top: 2vh; text-align: center; }
+#mods-buttons button { display: inline-block; width: 30vh; height: 5.4vh; margin: 0 1vh; }
+#mods-install button + button { margin-left: 2vh; }
+#testing-box { position: absolute; left: 50%; margin-left: -45vh; top: 3vh; width: 90vh; }
+#testing-title { font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 1vh; }
+#testing-box .opt-note { text-align: center; margin: 1vh 0; }
+#testing-toggle { margin-top: 2vh; text-align: center; }
+#testing-toggle button { display: inline-block; width: 46vh; height: 5.4vh; }
+#testing-state { height: 3vh; margin-top: 1vh; font-size: 1.9vh; color: #ffb4a0; text-align: center; }
+.testing-point { font-size: 1.9vh; color: #e8eefc; margin: 0 2vh 1.2vh 2vh; }
+#testing-buttons { margin-top: 3vh; text-align: center; }
+#testing-buttons button { display: inline-block; width: 30vh; height: 5.4vh; }
+
+/* Short-button artwork assignment. These 7-10vh controls are <= half the
+ * regular 26-44vh action-button width. Add this class alongside the button's
+ * functional class; it changes decoration only, never dimensions/navigation.
+ * Replace the four image filenames here with your short-button artwork.
+ * Existing images remain placeholders until that artwork is supplied.
+ * Keep these rules last so hover, gamepad focus and disabled states all use
+ * this artwork rather than the wider menu/row images defined above. */
+button.short-button { decorator: image(btn-short.png); }
+button.short-button:hover, button.short-button.focus, button.short-button.sel { decorator: image(btn_hover-short.png); }
+button.short-button:active { decorator: image(btn_active-short.png); }
+button.short-button:disabled { decorator: image(btn_disabled-short.png); }
+
+/* Default scrollbar for every scrolling box (RmlUi draws none by itself, and an unstyled one takes the box's whole width,
+   so its text wraps one letter per line). Lists with their own rules above keep them. */
+scrollbarvertical { width: 1.8vh; }
+scrollbarvertical slidertrack { background-color: #1a2347; width: 1.8vh; }
+scrollbarvertical sliderbar { background-color: #5a78d6; width: 1.8vh; min-height: 5vh; }
+scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc { width: 0dp; height: 0dp; }
+
+/* Voice Chat window (Options > Audio > Voice Chat Settings..., gfx/voice_panel.cpp; same panel as the in-game menu):
+   nearly the whole screen wide, people on the left, settings on the right, each column scrolling on its own */
+#voice-modal { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: #000000aa; }
+#voice-box { position: absolute; left: 3%; right: 3%; top: 2.5vh; padding: 2vh 2vh;
+    background-color: #1c2442; border-width: 0.4vh; border-color: #e8c35a; }
+#voice-title { font-size: 3.6vh; font-weight: bold; text-align: center; color: #e8c35a; margin-bottom: 0.8vh; }
+#voice-panel { width: 100%; height: 74vh; overflow: hidden; font-size: 2.1vh; color: #e8eefc; }
+#voice-buttons { text-align: center; margin-top: 1vh; }
+.vc-people, .vc-settings { display: inline-block; vertical-align: top; height: 100%; overflow-y: auto; padding-right: 1vh; }
+.vc-people { width: 36%; margin-right: 2%; padding-right: 2%; border-right-width: 0.2vh; border-right-color: #536489; }
+.vc-settings { width: 56%; }
+.vc-head { display: block; font-size: 2.6vh; color: #e8c35a; margin: 0 0 1vh 0; }
+.vc-person { display: block; margin: 0.8vh 0; padding: 0.6vh 1vh; background-color: #263058; }
+.vc-name { display: inline-block; width: 45%; color: #ffffff; }
+.vc-state { display: inline-block; width: 30%; color: #9aa3bd; }
+.vc-state.on { color: #8cff9c; }
+.vc-row { display: block; margin: 0.6vh 0; }
+.vc-label { display: inline-block; width: 38%; }
+.vc-note { display: block; font-size: 1.7vh; color: #b8c8f0; margin: 0 0 0.8vh 0; }
+.vc-status { display: block; color: #ffe9a8; margin-bottom: 1vh; }
+.vc-talking { display: block; color: #8cff9c; margin-bottom: 1vh; }
+.vc-btn, .vc-step { display: inline-block; padding: 0.4vh 1.2vh; margin-left: 0.6vh; border-width: 0.15vh; border-color: #8aa0d8;
+    background-color: #263058; color: #ffffff; text-align: center; }
+.vc-btn { min-width: 11vh; }
+.vc-btn.wide { min-width: 34vh; }
+.vc-btn:hover, .vc-step:hover, .vc-btn.focus, .vc-step.focus { background-color: #3a4a8a; }
+.vc-value { display: inline-block; width: 8vh; text-align: center; }
+.vc-meter { display: inline-block; width: 18vh; height: 1.4vh; margin-left: 1vh; background-color: #222a44; }
+.vc-meter-fill { display: block; height: 100%; background-color: #8cff9c; }
+
+/* the builder page (pso_launcher_build): stages, a bar, status, the log tail */
+#page-build { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: #050a1ce6; }
+#build-box { position: absolute; left: 50%; margin-left: -48vh; width: 96vh; top: 12%; }
+#build-title { text-align: center; font-size: 4vh; color: #ffe9a8; }
+#build-sub { text-align: center; font-size: 2vh; color: #b8c2e0; margin-top: 1vh; }
+#build-stages { margin: 3vh 0 0 18vh; }
+.bstage { font-size: 2.3vh; color: #6c7390; padding: 0.4vh 0; }
+.bstage.active { color: #ffe9a8; }
+.bstage.done { color: #9ee59a; }
+.bstage.skip { color: #9ee59a; }
+.bstage.failed { color: #ff8a80; }
+#build-bar { margin-top: 3vh; height: 2.2vh; background-color: #1b2340; border-width: 1px; border-color: #3d4a7a; }
+#build-fill { height: 100%; width: 0%; background-color: #e0b34a; }
+#build-status { margin-top: 1.6vh; text-align: center; font-size: 2.4vh; color: #ffffff; }
+#build-time { margin-top: 0.6vh; text-align: center; font-size: 1.9vh; color: #b8c2e0; }
+#build-log { margin-top: 1.6vh; height: 9vh; overflow: hidden; font-size: 1.5vh; color: #8a93b5; white-space: pre-wrap; }
+#build-buttons { margin-top: 2vh; text-align: center; }
+#build-buttons button { display: inline-block; width: 24vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; margin: 0 1vh; }
+#build-buttons button.hidden { display: none; }
+
+/* the self-updater: the banner on the main page and the download page */
+#update-banner { position: absolute; right: 2vh; bottom: 5vh; width: 40vh; text-align: right; }
+#update-text { font-size: 2vh; color: #ffe9a8; margin-bottom: 0.8vh; }
+#update-banner button { display: inline-block; width: 18vh; height: 4.6vh; padding-top: 0.9vh; font-size: 2.2vh; }
+#update-box { position: absolute; left: 50%; margin-left: -48vh; width: 96vh; top: 25%; }
+#update-title { text-align: center; font-size: 4vh; color: #ffe9a8; }
+#update-sub { text-align: center; font-size: 2.2vh; color: #b8c2e0; margin-top: 1vh; }
+#update-bar { margin-top: 4vh; height: 2.2vh; background-color: #1b2340; border-width: 1px; border-color: #3d4a7a; }
+#update-fill { height: 100%; width: 0%; background-color: #e0b34a; }
+#update-status { margin-top: 1.6vh; text-align: center; font-size: 2.4vh; color: #ffffff; }
+#update-log { margin-top: 1.6vh; height: 6vh; overflow: hidden; font-size: 1.6vh; color: #8a93b5; text-align: center; }
+#update-buttons { margin-top: 2vh; text-align: center; }
+#update-buttons button { display: inline-block; width: 24vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; margin: 0 1vh; }
+#update-buttons button.hidden { display: none; }

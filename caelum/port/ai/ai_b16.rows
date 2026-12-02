@@ -1,0 +1,8 @@
+{ 0x80270534u, port_AI_ApplyRepeatTargetPenalty_Thunk, "PSO3_AI_ApplyRepeatTargetPenalty_Thunk", 0 },
+{ 0x802705A0u, port_AI_ApplyPlanContinuityBonus_54_5b, "PSO3_AI_ApplyPlanContinuityBonus_54_5b", 0 },
+{ 0x8027066Cu, port_AI_PlanStateMachine, "PSO3_AI_PlanStateMachine", 0 },
+{ 0x802707E0u, port_AI_PlanBegin, "PSO3_AI_PlanBegin", 0 },
+{ 0x80270860u, port_AI_PlanDriver, "PSO3_AI_PlanDriver", 0 },
+{ 0x802ABC04u, port_AI_FindComboSlot, "PSO3_AI_FindComboSlot", 0 },
+{ 0x802AC5D8u, port_AI_DispatchByCardClass, "PSO3_AI_DispatchByCardClass", 0 },
+{ 0x802AC94Cu, port_AI_ChooseActionCard, "PSO3_AI_ChooseActionCard", 0 },

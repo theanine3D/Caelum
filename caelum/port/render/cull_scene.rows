@@ -1,0 +1,2 @@
+// not yet reached by a proof state (gx_ab / port_ab / port_fuzz, 2026-10-20) - enable once proven: { 0x8011CCCCu, port_TScene_CullVisibleObjects_cull_scene, "PSO3_TScene_CullVisibleObjects", 0 },
+{ 0x8011DF64u, port_TScene_Render, "PSO3_TScene_Render", 0 },

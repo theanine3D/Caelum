@@ -1,0 +1,5 @@
+{ 0x800A13A0u, port_TMovie_Init, "PSO3_TMovie_Init", 0 },
+{ 0x800A1674u, port_TMovie_DecodeNextFrame, "PSO3_TMovie_DecodeNextFrame", 0 },
+{ 0x800A1488u, port_TMovie_IsPlaybackFinished, "PSO3_TMovie_IsPlaybackFinished", 0 },
+{ 0x800A134Cu, port_TMovie_StopAndFree, "PSO3_TMovie_StopAndFree", 0 },
+{ 0x801B0D20u, port_TMovie_CloseStreamAndFree, "PSO3_TMovie_CloseStreamAndFree", 0 },

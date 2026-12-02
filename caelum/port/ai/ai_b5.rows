@@ -1,0 +1,7 @@
+{ 0x8025BEF4u, port_AI_ScoreWeighted_G, "PSO3_AI_ScoreWeighted_G", 0 },
+{ 0x8025C0D4u, port_AI_ScoreWeighted_H, "PSO3_AI_ScoreWeighted_H", 0 },
+{ 0x8025C4F4u, port_AI_ScoreWeighted_FGH, "PSO3_AI_ScoreWeighted_FGH", 0 },
+{ 0x8025C558u, port_AI_ClassifyFieldCards, "PSO3_AI_ClassifyFieldCards", 0 },
+{ 0x8025C7D8u, port_AI_GetWeightBonusFlag, "PSO3_AI_GetWeightBonusFlag", 0 },
+{ 0x8025C914u, port_AI_ScoreArkz_4c_51, "PSO3_AI_ScoreArkz_4c_51", 0 },
+{ 0x8025CAB4u, port_AI_ChooseStrategyArkz_44_49, "PSO3_AI_ChooseStrategyArkz_44_49", 0 },

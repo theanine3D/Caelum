@@ -1,0 +1,7 @@
+{ 0x801921C8u, port_player_shadow_project, "PSO3_TPlayerShadow_ProjectOntoSurface", 0 },
+{ 0x801925E4u, port_player_shadow_render2, "PSO3_TPlayerShadow_Render2", 0 },
+{ 0x80192A2Cu, port_player_shadow_direction, "PSO3_TPlayerShadow_SetProjectionDir", 0 },
+{ 0x80192A70u, port_player_shadow_update, "PSO3_TPlayerShadow_Update", 0 },
+{ 0x80192AB0u, port_player_shadow_dtor, "PSO3_TPlayerShadow_Dtor", 0 },
+{ 0x80192B4Cu, port_player_shadow_ctor, "PSO3_TPlayerShadow_Ctor", 0 },
+{ 0x80192BFCu, port_player_shadow_copy, "PSO3_TPlayerShadow_CopyFramebufferToTexture", 0 },

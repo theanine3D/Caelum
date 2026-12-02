@@ -1,0 +1,7 @@
+{ 0x802417ACu, port_Battle_SendEndPhaseMsg, "PSO3_Battle_SendEndPhaseMsg", 0 },
+{ 0x8028E148u, port_TCardEntryMenu_StateConfirmLeave, "PSO3_TCardEntryMenu_StateConfirmLeave", 0 },
+{ 0x8023FD3Cu, port_Battle_SendStoryCharacterEvent, "PSO3_Battle_SendStoryCharacterEvent", 0 },
+{ 0x802CCC04u, port_TCardAeUnloadA_Update, "PSO3_TCardAeUnloadA_Update", 0 },
+{ 0x802769A0u, port_Card_ComputeEffect, "PSO3_Card_ComputeEffect", 0 },
+{ 0x8020E428u, port_TCFigureCreatureBase_SpawnTechniqueEffect, "PSO3_TCFigureCreatureBase_SpawnTechniqueEffect", 0 },
+{ 0x802C640Cu, port_RuleMenu_RegisterPlayers, "PSO3_RuleMenu_RegisterPlayers", 0 },

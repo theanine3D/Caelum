@@ -1,0 +1,5 @@
+{ 0x802C9484u, port_AllocAndReadFile, "PSO3_AllocAndReadFile", 0 },
+{ 0x802C94E8u, port_Table_ContainsId100, "PSO3_Table_ContainsId100", 0 },
+{ 0x802C9528u, port_TCardPsoTextDice_Update, "PSO3_TCardPsoTextDice_Update", 0 },
+{ 0x802C96A8u, port_TCardPsoTextDice_Ctor, "PSO3_TCardPsoTextDice_Ctor", 0 },
+{ 0x802C979Cu, port_SysInit_TextDice_Init, "PSO3_SysInit_TextDice_Init", 0 },

@@ -1,0 +1,8 @@
+{ 0x8034C418u, port_frexp, "frexp", 0 },
+{ 0x8034C4A4u, port_ldexp, "ldexp", 0 },
+{ 0x8034C668u, port_modf, "modf", 0 },
+{ 0x80394FB4u, port_Ime_ResetAll, "Ime_ResetAll", 0 },
+{ 0x8039531Cu, port_Ime_Open, "Ime_Open", 0 },
+{ 0x80395C28u, port_Ime_Cmd20, "Ime_Cmd20", 0 },
+{ 0x80395C5Cu, port_Ime_Cmd1C, "Ime_Cmd1C", 0 },
+{ 0x80395EECu, port_Ime_ResetState, "Ime_ResetState", 0 },

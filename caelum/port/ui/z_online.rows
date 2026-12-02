@@ -1,0 +1,3 @@
+{ 0x80024EF8u, port_TFollowCamera_GetCameraResetButtonMask, "PSO3_TFollowCamera_GetCameraResetButtonMask", 0 },
+{ 0x80024F28u, port_GameData_TestFlags10_Thunk, "PSO3_GameData_TestFlags10_Thunk", 0 },
+{ 0x8011BA20u, port_Scene_IsSubInList803f02e4, "PSO3_Scene_IsSubInList803f02e4", 0 },

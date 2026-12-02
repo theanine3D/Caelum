@@ -1,0 +1,3 @@
+{ 0x8025E8F0u, port_AI_PlanEscapeArkz, "PSO3_AI_PlanEscapeArkz", 0 },
+{ 0x8025EB60u, port_AI_ScoreArkz_7a, "PSO3_AI_ScoreArkz_7a", 0 },
+{ 0x8025F288u, port_AI_ScoreArkz_5c_65, "PSO3_AI_ScoreArkz_5c_65", 0 },

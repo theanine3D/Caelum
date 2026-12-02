@@ -1,0 +1,7 @@
+{ 0x80095ED4u, port_Lobby_TeamWindowE6Request, "PSO3_Lobby_TeamWindowE6Request", 0 },
+{ 0x80096044u, port_Window_BuildMenuWithItems, "PSO3_Window_BuildMenuWithItems", 0 },
+{ 0x800A14D8u, port_TMovie_PresentFrame, "PSO3_TMovie_PresentFrame", 0 },
+{ 0x800A1828u, port_Str_AllocDup, "PSO3_Str_AllocDup", 0 },
+{ 0x800A1B04u, port_TMovie_PollAbortInput, "PSO3_TMovie_PollAbortInput", 0 },
+{ 0x800A1C90u, port_TMovie_Update, "PSO3_TMovie_Update", 0 },
+{ 0x800A3210u, port_DiscError_ConfigureLanguage, "PSO3_DiscError_ConfigureLanguage", 0 },

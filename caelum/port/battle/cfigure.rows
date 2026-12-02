@@ -1,0 +1,2 @@
+{ 0x8020CB14u, port_CFigure_OnBattleEvent, "PSO3_CFigure_OnBattleEvent", 0 },
+{ 0x8020A500u, port_CFigure_OnBattleEventPhase56, "PSO3_CFigure_OnBattleEventPhase56", 0 },

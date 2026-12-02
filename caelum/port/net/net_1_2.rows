@@ -1,0 +1,34 @@
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80026860u, port_Net_StartReceive, "PSO3_Net_StartReceive", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x800268C4u, port_Net_OnReceive, "PSO3_Net_OnReceive", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x80026CE4u, port_Net_PollState, "PSO3_Net_PollState", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x8002A658u, port_V2Crypt_NextAndByteSwap, "PSO3_V2Crypt_NextAndByteSwap", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x8002A87Cu, port_V2Crypt_Init_Thunk, "PSO3_V2Crypt_Init_Thunk", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80091E40u, port_Net_CopyBlock11c, "PSO3_Net_CopyBlock11c", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091F44u, port_Net_IsConnectionConfigured, "PSO3_Net_IsConnectionConfigured", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x80091FF0u, port_Net_DisconnectIfConnected, "PSO3_Net_DisconnectIfConnected", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x80095D88u, port_Net_NotifyRecordReceived, "PSO3_Net_NotifyRecordReceived", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x80098984u, port_Net_StartConnectFlow, "PSO3_Net_StartConnectFlow", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A1578u, port_Net_SubmitConnectRecord, "PSO3_Net_SubmitConnectRecord", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800A3724u, port_Net_IsLinkStateUsable, "PSO3_Net_IsLinkStateUsable", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A37BCu, port_Net_CheckZero, "PSO3_Net_CheckZero", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3854u, port_Net_CheckByteValue, "PSO3_Net_CheckByteValue", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3AC8u, port_Net_CheckHandshake, "PSO3_Net_CheckHandshake", 0 },
+// recorded online session netrec_1021, replay A/B IDENTICAL over 30,000 frames (2026-10-21):
+{ 0x800A3B5Cu, port_Net_LoadSettingsFromCardWithHeap, "PSO3_Net_LoadSettingsFromCardWithHeap", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3C10u, port_Net_ShutdownIfFlag, "PSO3_Net_ShutdownIfFlag", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3C54u, port_Net_StartConnect, "PSO3_Net_StartConnect", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A3F3Cu, port_Net_ConfigDhcp, "PSO3_Net_ConfigDhcp", 0 },
+// online states play_1021_111735 q1-q9, port_fuzz 0 differed (2026-10-21):
+{ 0x800A40B8u, port_Net_ProcessStack, "PSO3_Net_ProcessStack", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A40ECu, port_Net_IsLinkStateUsable_ThunkB, "PSO3_Net_IsLinkStateUsable_ThunkB", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4110u, port_Net_IsLinkStateUsable_ThunkA, "PSO3_Net_IsLinkStateUsable_ThunkA", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4134u, port_Net_IsLinkUp, "PSO3_Net_IsLinkUp", 0 },
+// not yet reached by a proof state (needs an online save state, 2026-10-20) - enable once proven: { 0x800A4278u, port_Net_StackStartup, "PSO3_Net_StackStartup", 0 },
