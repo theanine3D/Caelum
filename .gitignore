@@ -10,6 +10,8 @@
 # ...and the player-facing launcher files that tools/stage_release.py copies into every release
 !/caelum/launcher/README.md
 !/caelum/launcher/MODPACKS.md
+# ...and the main README (the repository front page; tools/sync_repo.py copies it from the work folder's caelum/README.md)
+!/README.md
 
 # Build output
 build/

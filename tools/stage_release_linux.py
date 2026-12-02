@@ -191,6 +191,9 @@ def main():
             if f.is_file():
                 copy(f, out / 'licenses' / f.name)
     copy(lic / 'GPL-3.0.txt', out / 'COPYING.txt')
+    # the main README (work folder caelum/README.md; the repository keeps it at its root)
+    readme = R / 'caelum' / 'README.md'
+    copy(readme if readme.is_file() else R / 'README.md', out / 'README.md')
     size = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
     print(f'stage_release_linux: {out} - {size / 1e6:.0f} MB, {sum(1 for p in out.rglob("*") if p.is_file())} files')
     if '--zip' in sys.argv:
