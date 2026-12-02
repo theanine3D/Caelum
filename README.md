@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="478" height="283" alt="image" src="https://github.com/user-attachments/assets/4def212e-20e1-45b9-98e5-75363a26af6a" />
+  <img alt="logo_caelum_small" src="https://github.com/user-attachments/assets/39d73476-3c5c-41fc-99b1-12d5d87a6124"/>
 </div>
 
 # Caelum
