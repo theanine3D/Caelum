@@ -1626,7 +1626,20 @@ inline void anchor_stat_panels(const std::vector<Element>& items,Result& result)
 // A chat bubble is one Center unit with its text and its tail. Grouped by geometry the wide bubble crossed into the Right
 // third while the tail's black shadow stayed Center: the text left the bubble, and the pink tail moved under the bubble
 // leaving only the black shadow visible.
+// Chat balloons by their game object (2026-12-02, play_1202_165133.q1 + A: a short battle balloon cropped its tile rows
+// and, opening, its columns; the texcoord test below missed them, the balloon went Left and its name tag Center).
+// Everything a balloon draws - frame tiles (TWindowChatLog_DrawFrame 8015C09C), tail (TChatBalloon_DrawTail 8015BEAC),
+// text and the speaker's name tag (TChatBalloon_DrawNameTag 8015BB8C) - is drawn under PSO3_TChatBalloon_Render
+// (8015C434, port_TChatBalloon_Render), whatever its size or animation step. Those draws are the balloon: Center. The
+// texcoord test stays for draws without a call chain.
+inline constexpr uint32_t kChatBalloonRender=0x8015C434u;
+inline bool chat_balloon_piece(const Element& e){
+  if(!e.tagKind)return false;
+  for(auto f:e.chain)if(f==kChatBalloonRender)return true;
+  return false;
+}
 inline void anchor_chat_bubbles(const std::vector<Element>& items,Result& result){
+  for(size_t i=0;i<items.size()&&i<result.anchors.size();i++)if(items[i].ruleAnchor<0&&chat_balloon_piece(items[i]))result.anchors[i]=Center;
   struct Bubble{Rect box;uint64_t context;size_t first,last;float depth;};std::vector<Bubble> bubbles;
   // A piece touching several partial bubbles merges them (tiles arrive row by row and column by column: joining only
   // the first bubble touched left the lobby bubble of play_1108_025711.q2 in fragments with gaps between them).
