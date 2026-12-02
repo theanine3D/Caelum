@@ -567,11 +567,16 @@ struct Res { int w, h; };
 const Res kRes[] = {{640, 480}, {960, 720}, {1280, 960}, {1600, 1200}, {1280, 720}, {1920, 1080}};
 constexpr int kResCount = static_cast<int>(sizeof kRes / sizeof kRes[0]);
 
+/* the window size when caelum.ini names none (a first launch): 1280x720 while widescreen is on (its default), else
+ * 1280x960 (2026-12-02: a new PC opened a 4:3 window although widescreen is on by default) */
+Res default_res() { return pso_cfg_get_int("video.widescreen", 1) ? Res{1280, 720} : Res{1280, 960}; }
+
 int res_index() {
-  const int w = pso_cfg_get_int("video.width", 0), h = pso_cfg_get_int("video.height", 0);
+  int w = pso_cfg_get_int("video.width", 0), h = pso_cfg_get_int("video.height", 0);
+  if (w <= 0 || h <= 0) { w = default_res().w; h = default_res().h; }
   for (int i = 0; i < kResCount; i++)
     if (kRes[i].w == w && kRes[i].h == h) return i;
-  return 2;                                   /* Aurora's default window is 1280x960 */
+  return 2;
 }
 
 /* a dotted IPv4 address (the game's DNS setting is an address); empty is allowed = not set */
@@ -2543,6 +2548,7 @@ extern "C" PSO_GFX_API void pso_launcher_window_prefs(const char* ini_path) {
   migrate_bloom_hdr();
   const int w = pso_cfg_get_int("video.width", 0), h = pso_cfg_get_int("video.height", 0);
   if (w > 0 && h > 0) pso_gfx_request_window_size(static_cast<unsigned>(w), static_cast<unsigned>(h));
+  else pso_gfx_request_window_size(static_cast<unsigned>(default_res().w), static_cast<unsigned>(default_res().h));
   pso_gfx_request_fullscreen(pso_cfg_get_int("video.fullscreen", 0));
   pso_gfx_request_backend(pso_cfg_get_int("video.backend", 0));
   pso_gfx_request_vsync(pso_cfg_get_int("video.vsync", 0));

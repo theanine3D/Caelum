@@ -1315,8 +1315,9 @@ unsigned cur_session_mode() { return pso_gfx_guest_u32(0x8057A740u); }
  * (0x0A) after boot and scene 9 (0x09) after leaving online play (seen in the debug window, 2026-10-19); both use
  * the 0x0A rules, and rules tagged in either are written as 0x0A. */
 /* Title aliases: 0x02 after Tutorial, 0x09 after online, 0x07 after Free Battle, decimal25 (0x19) after character creation,
- * and decimal23 (0x17: the Japanese disc's title in play_1130_073905.q1, 2026-11-30). */
-unsigned rule_scene(unsigned scene) { return (scene == 0x02u || scene == 0x09u || scene == 0x07u || scene == 25u || scene == 23u) ? 0x0Au : scene; }
+ * decimal23 (0x17: the Japanese disc's title in play_1130_073905.q1, 2026-11-30) and decimal22 (0x16: the title after a
+ * failed online connection, 2026-12-02). Aurora's texture identities keep the same list (pso_ui_texture_identity.hpp). */
+unsigned rule_scene(unsigned scene) { return (scene == 0x02u || scene == 0x09u || scene == 0x07u || scene == 25u || scene == 23u || scene == 22u) ? 0x0Au : scene; }
 unsigned cur_scene() { return rule_scene(pso_gfx_guest_u32(0x80496520u)); }
 /* the story side, as a rule side (1 Hunters, 2 Arkz): the word at r13-0x4408 (0x8057DB18) is set by the side
  * select (TCCTitleSelPlayerSide_State2_HandleInput 0x802C77DC: 0 or 1) and cleared by Title_Setup; read by

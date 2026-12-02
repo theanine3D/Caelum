@@ -706,6 +706,7 @@ void enqueue_pass(FramePacket& frame, uint32_t passIndex) {
         gx::ui_layout::anchor_announcement_text(automaticElements,lay);
         trace("anchor_announcement_text");
         gx::ui_layout::anchor_message_info_text(automaticElements,lay);   // the info message window: one block
+        gx::ui_layout::stretch_edge_frames(automaticElements,lay);   // untextured line + corner frames from a screen edge
         trace("anchor_message_info_text");
         const auto automaticLayout=lay;const auto automaticHidden=hid;
         lay.anchors.resize(els.size());hid.assign(els.size(),false);

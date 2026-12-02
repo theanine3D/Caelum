@@ -26,8 +26,8 @@ public:
     if (!ram || size < 0x57ED64) return;
     uint32_t scene=word(ram,size,0x496520);
     // Same canonical title/menu scene as the overlay (pso_overlay.cpp rule_scene); 23: the Japanese disc's File Select
-    // in play_1130_073905.q1 (2026-11-30)
-    if (scene==2 || scene==7 || scene==9 || scene==25 || scene==23) scene=10;
+    // in play_1130_073905.q1 (2026-11-30); 22: the title after a failed online connection (2026-12-02)
+    if (scene==2 || scene==7 || scene==9 || scene==25 || scene==23 || scene==22) scene=10;
     const uint32_t n=word(ram,size,0x57ED5C), pool=word(ram,size,0x57ED60);
     const size_t at=pool&0x1FFFFFFF;
     if ((pool&0xE0000000)!=0x80000000 || n>8192 || at>size || n>(size-at)/40) return;

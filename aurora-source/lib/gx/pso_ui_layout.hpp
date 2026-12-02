@@ -2144,6 +2144,32 @@ inline uint32_t message_info_window(const Element& e){   // that window's call i
   for(size_t k=0;k<e.chain.size();k++)if(e.chain[k]==kMessageInfoWindowRender)return e.frame[k]?e.frame[k]:1;
   return 0;
 }
+// Edge frames (2026-12-02, play_1202_145013.q1 / play_1202_145905.q1 + A, "Connecting to the DNS server"): the screen
+// is framed by untextured pieces - 2-unit lines and small corner pieces - joined end to end from the left screen edge:
+// corner (-1,312)-(17,341) then a line growing to (16,312)-(640,314); line (0,442)-(73,444), corner (72,416)-(90,444),
+// then a line growing to (89,416)-(640,418). Grouped apart, the corners went Left and the long lines Center (short of
+// the Stretch width) - split, and flipping while the lines grew. Untextured lines (at most 4 high, at least 8 wide) and
+// corner pieces (at most 40 x 40) that touch (3 units) form a chain; a chain with a line that touches a side edge of
+// the 4:3 picture is Stretch as a whole, from its first frame (the bottom line starts growing before its corner shows).
+inline void stretch_edge_frames(const std::vector<Element>& items,Result& result){
+  if(result.anchors.size()!=items.size())return;
+  auto line=[&](const Element& e){return !e.texture&&e.ruleAnchor<0&&height(e.box)>0&&height(e.box)<=4&&width(e.box)>=8;};
+  auto corner=[&](const Element& e){return !e.texture&&e.ruleAnchor<0&&area(e.box)>0&&width(e.box)<=40&&height(e.box)<=40&&!(height(e.box)<=4);};
+  std::vector<size_t> piece;
+  for(size_t i=0;i<items.size();i++)if(line(items[i])||corner(items[i]))piece.push_back(i);
+  if(piece.size()<2||piece.size()>512)return;
+  std::vector<size_t> root(piece.size());for(size_t k=0;k<root.size();k++)root[k]=k;
+  auto find=[&](size_t k){while(root[k]!=k)k=root[k]=root[root[k]];return k;};
+  for(size_t a=0;a<piece.size();a++)for(size_t b=a+1;b<piece.size();b++){
+    const auto& x=items[piece[a]];const auto& y=items[piece[b]];
+    if(x.context!=y.context)continue;
+    if(x.box.x0<=y.box.x1+3&&y.box.x0<=x.box.x1+3&&x.box.y0<=y.box.y1+3&&y.box.y0<=x.box.y1+3)root[find(a)]=find(b);
+  }
+  std::unordered_map<size_t,std::array<bool,3>> chain;   // has a line, has a corner, touches a side edge
+  for(size_t k=0;k<piece.size();k++){const auto& e=items[piece[k]];auto& c=chain[find(k)];
+    c[0]=c[0]||line(e);c[1]=c[1]||corner(e);c[2]=c[2]||e.box.x0<=1.f||e.box.x1>=639.f;}
+  for(size_t k=0;k<piece.size();k++){const auto& c=chain[find(k)];if(c[0]&&c[2])result.anchors[piece[k]]=Stretch;}
+}
 inline void anchor_message_info_text(const std::vector<Element>& items,Result& result){
   std::vector<std::pair<uint64_t,uint32_t>> keys;std::vector<Rect> boxes;
   std::vector<int> block(items.size(),-1);
@@ -2164,7 +2190,9 @@ inline void anchor_message_info_text(const std::vector<Element>& items,Result& r
 // effect is its own render-list object, so with subsystem isolation it was laid out alone and took Left from its
 // position (x 146-176), away from the Center keyboard. After every subsystem is laid out, each light draw takes the
 // anchor of the smallest draw behind it (same screen context) that holds its centre - the key it lights; with nothing
-// under it, it keeps its own. Keyed by that render function only.
+// under it, it keeps its own. Keyed by that render function only. "Behind" is a greater depth or an earlier draw
+// (2026-12-02, play_1202_143107.q1 / play_1202_143827.q2: the name-entry keyboards outside the city draw their keys at
+// depth -0.526 and the light at -0.49998, after them - by depth alone nothing was behind it and it stayed Left).
 inline constexpr uint32_t kWindowEffectLightRender=0x80198F18u;
 inline bool window_effect_light(const Element& e){
   if(!e.tagKind)return false;
@@ -2180,7 +2208,7 @@ inline void anchor_window_effect_lights(const std::vector<Element>& items,Result
     size_t best=items.size();float bestArea=0;
     for(size_t k=0;k<items.size();k++){
       const auto& u=items[k];
-      if(k==i||window_effect_light(u)||u.context!=e.context||!(u.depth>e.depth)||area(u.box)<=0||
+      if(k==i||window_effect_light(u)||u.context!=e.context||!(u.depth>e.depth||k<i)||area(u.box)<=0||
          cx<u.box.x0||cx>u.box.x1||cy<u.box.y0||cy>u.box.y1)continue;
       if(best==items.size()||area(u.box)<bestArea){best=k;bestArea=area(u.box);}
     }
