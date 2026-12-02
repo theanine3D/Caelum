@@ -10,6 +10,8 @@ Rendering goes through a patched copy of [Aurora](https://github.com/encounter/a
 
 **No game files are included. You need your own disc image of the game.** All 3 regional versions (PAL, USA, Japan) of the game will work.
 
+Need help with the game? Or looking for a place to share your Caelum modding projects? Join the Caelum community on [Discord](https://discord.gg/j58wXpf2Ru)!
+
 ## Features
 
 - Plays all three releases of the game from the player's own disc, built once on the player's PC
