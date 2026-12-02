@@ -1,7 +1,7 @@
 /* launcher.rcss - css-like styling of the launcher window. Edit freely; graphics are the PNGs next to this file. */
 body {
     font-family: "Caelum";   /* every UI font is registered under this name (load_font, pso_launcher.cpp) */
-    font-size: 20dp;
+    font-size: 1.85vh;   /* sizes in vh (1080-pixel reference): dp would grow with the Windows display scale */
     color: #e8eefc;
     width: 100%;
     height: 100%;
@@ -34,7 +34,7 @@ body.ingame-options #bg { display: none; }
     text-align: center;
 }
 #title {
-    font-size: 46dp;
+    font-size: 4.26vh;
     font-weight: bold;
     color: #ffffff;
 }
@@ -45,8 +45,8 @@ body.ingame-options #bg { display: none; }
     height: 12.87vw;
 }
 #subtitle {
-    margin-top: 8dp;
-    font-size: 22dp;
+    margin-top: 0.74vh;
+    font-size: 2.04vh;
     color: #b8c8f0;
 }
 #menu {
@@ -67,19 +67,19 @@ body.ingame-options #bg { display: none; }
 #menu button.menu .soon { font-size: 1.4vh; }
 button.menu {
     display: block;
-    width: 380dp;
-    height: 66dp;
-    margin-bottom: 16dp;
-    padding-top: 18dp;
+    width: 35.19vh;
+    height: 6.11vh;
+    margin-bottom: 1.48vh;
+    padding-top: 1.67vh;
     text-align: center;
-    font-size: 24dp;
+    font-size: 2.22vh;
     color: #ffffff;
     decorator: image(btn.png);
 }
 button.menu:hover { decorator: image(btn_hover.png); }
 button.menu:active { decorator: image(btn_active.png); }
 button.menu:disabled { decorator: image(btn_disabled.png); color: #8a8d99; }
-button.menu .soon { font-size: 14dp; color: #8a8d99; }
+button.menu .soon { font-size: 1.3vh; color: #8a8d99; }
 
 #btn-options-back {
     margin-left:auto;

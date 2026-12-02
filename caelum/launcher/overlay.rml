@@ -2,10 +2,12 @@
 <head>
     <title>Menu</title>
     <style>
-        /* overlay.rml - the in-game overlay menu (the game keeps running) (Esc / gamepad Guide). Same button graphics as the launcher. */
+        /* overlay.rml - the in-game overlay menu (the game keeps running) (Esc / gamepad Guide). Same button graphics as the launcher.
+           Sizes in vh (percent of the window height, 1080-pixel reference): the menu keeps its proportions on
+           any screen; dp would grow with the Windows display scale. */
         body {
             font-family: "Caelum";   /* every UI font is registered under this name (load_font, pso_launcher.cpp) */
-            font-size: 20dp;
+            font-size: 1.85vh;
             color: #e8eefc;
             width: 100%;
             height: 100%;
@@ -22,15 +24,15 @@
             left: 0; right: 0; top: 22%;
             text-align: center;
         }
-        #title { font-size: 40dp; color: #ffe9a8; margin-bottom: 28dp; }
+        #title { font-size: 3.7vh; color: #ffe9a8; margin-bottom: 2.59vh; }
         button.menu {
             display: block;
-            width: 380dp;
-            height: 66dp;
-            margin: 0 auto 16dp auto;
-            padding-top: 18dp;
+            width: 35.19vh;
+            height: 6.11vh;
+            margin: 0 auto 1.48vh auto;
+            padding-top: 1.67vh;
             text-align: center;
-            font-size: 24dp;
+            font-size: 2.22vh;
             color: #ffffff;
             decorator: image(btn.png);
         }
@@ -38,13 +40,13 @@
         /* Voice Chat greyed out: offline, or a server without voice chat (pso_overlay.cpp set_items) */
         button.menu.off { decorator: image(btn_disabled.png); color: #8a8d99; }
         button.menu.off.focus { decorator: image(btn_hover.png); color: #b8bcc8; }
-        #ov-voice-hint { width: 760dp; margin: -6dp auto 14dp auto; font-size: 19dp; color: #ffd0a0; text-align: center; }
+        #ov-voice-hint { width: 70.37vh; margin: -0.56vh auto 1.3vh auto; font-size: 1.76vh; color: #ffd0a0; text-align: center; }
         button.menu:hover, button.menu.focus { decorator: image(btn_hover.png); }
         button.menu:active { decorator: image(btn_active.png); }
-        #confirm-text { font-size: 22dp; color: #ffd0a0; margin-bottom: 22dp; }
+        #confirm-text { font-size: 2.04vh; color: #ffd0a0; margin-bottom: 2.04vh; }
         /* also the server modpack dialog (pso_mods.hpp DialogHooks): a long list of packs scrolls inside the box */
-        #notice-text { width: 760dp; max-height: 44vh; overflow-y: auto; margin: 0 auto 24dp auto; font-size: 22dp; color: #ffd0a0; text-align: center; }
-        #hint { margin-top: 18dp; font-size: 16dp; color: #8a8d99; }
+        #notice-text { width: 70.37vh; max-height: 44vh; overflow-y: auto; margin: 0 auto 2.22vh auto; font-size: 2.04vh; color: #ffd0a0; text-align: center; }
+        #hint { margin-top: 1.67vh; font-size: 1.48vh; color: #8a8d99; }
         #snapshot-block { position: absolute; right: 3vh; bottom: 3vh; text-align: center; }
         #snapshot-label { font-size: 2.1vh; color: #ffffff; margin-bottom: 0.8vh; }
         #ov-snapshot { display: block; box-sizing: content-box; height: 18vh; margin: 0 auto; padding: 0; border: 1dp #ffffff; overflow: hidden; }
@@ -52,9 +54,9 @@
         #ov-snapshot:hover, #ov-snapshot.focus { opacity: 0.75; }
         /* Default scrollbar for every scrolling box (RmlUi draws none by itself, and an unstyled one takes the box's whole
            width, so its text wraps one letter per line) */
-        scrollbarvertical { width: 14dp; }
-        scrollbarvertical slidertrack { background-color: #1a2347; width: 14dp; }
-        scrollbarvertical sliderbar { background-color: #5a78d6; width: 14dp; min-height: 40dp; }
+        scrollbarvertical { width: 1.3vh; }
+        scrollbarvertical slidertrack { background-color: #1a2347; width: 1.3vh; }
+        scrollbarvertical sliderbar { background-color: #5a78d6; width: 1.3vh; min-height: 3.7vh; }
         scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc { width: 0dp; height: 0dp; }
         /* Voice Chat (gfx/voice_panel.cpp): the button at the top left and its panel, nearly the whole screen wide:
            people on the left, settings on the right, each column scrolling on its own */
@@ -63,28 +65,28 @@
            fill the screen height at any window size: 3 + 5 + 1.2 + 78 + 1.4 + 6.4 = 95vh */
         #box.voice { top: 3vh; }
         #box.voice #title { font-size: 4.2vh; margin-bottom: 1.2vh; }
-        #ov-voice-panel { width: 100%; height: 78vh; overflow: hidden; font-size: 19dp; }
+        #ov-voice-panel { width: 100%; height: 78vh; overflow: hidden; font-size: 1.76vh; }
         #ov-voice-back { margin-top: 1.4vh; margin-bottom: 0; height: 4.7vh; padding-top: 1.7vh; font-size: 2.6vh; }
-        .vc-people, .vc-settings { display: inline-block; vertical-align: top; height: 100%; overflow-y: auto; padding-right: 10dp; }
+        .vc-people, .vc-settings { display: inline-block; vertical-align: top; height: 100%; overflow-y: auto; padding-right: 0.93vh; }
         .vc-people { width: 36%; margin-right: 2%; padding-right: 2%; border-right-width: 2dp; border-right-color: #536489; }
         .vc-settings { width: 56%; }
-        .vc-head { display: block; font-size: 24dp; color: #ffe9a8; margin: 0 0 10dp 0; }
-        .vc-person { display: block; margin: 8dp 0; padding: 6dp 10dp; background-color: #1a2450; }
+        .vc-head { display: block; font-size: 2.22vh; color: #ffe9a8; margin: 0 0 0.93vh 0; }
+        .vc-person { display: block; margin: 0.74vh 0; padding: 0.56vh 0.93vh; background-color: #1a2450; }
         .vc-name { display: inline-block; width: 45%; color: #ffffff; }
         .vc-state { display: inline-block; width: 30%; color: #9aa3bd; }
         .vc-state.on { color: #8cff9c; }
-        .vc-row { display: block; margin: 6dp 0; }
+        .vc-row { display: block; margin: 0.56vh 0; }
         .vc-label { display: inline-block; width: 38%; }
-        .vc-note { display: block; font-size: 16dp; color: #9aa3bd; margin: 0 0 8dp 0; }
-        .vc-status { display: block; color: #ffe9a8; margin-bottom: 10dp; }
-        .vc-talking { display: block; color: #8cff9c; margin-bottom: 10dp; }
-        .vc-btn, .vc-step { display: inline-block; padding: 4dp 12dp; margin-left: 6dp; border: 1dp #8aa0d8;
+        .vc-note { display: block; font-size: 1.48vh; color: #9aa3bd; margin: 0 0 0.74vh 0; }
+        .vc-status { display: block; color: #ffe9a8; margin-bottom: 0.93vh; }
+        .vc-talking { display: block; color: #8cff9c; margin-bottom: 0.93vh; }
+        .vc-btn, .vc-step { display: inline-block; padding: 0.37vh 1.11vh; margin-left: 0.56vh; border: 1dp #8aa0d8;
                             background-color: #1a2450; color: #ffffff; text-align: center; }
-        .vc-btn { min-width: 110dp; }
-        .vc-btn.wide { min-width: 320dp; }
+        .vc-btn { min-width: 10.19vh; }
+        .vc-btn.wide { min-width: 29.63vh; }
         .vc-btn:hover, .vc-step:hover, .vc-btn.focus, .vc-step.focus { background-color: #34449a; }
-        .vc-value { display: inline-block; width: 80dp; text-align: center; }
-        .vc-meter { display: inline-block; width: 180dp; height: 14dp; margin-left: 10dp; background-color: #222a44; }
+        .vc-value { display: inline-block; width: 7.41vh; text-align: center; }
+        .vc-meter { display: inline-block; width: 16.67vh; height: 1.3vh; margin-left: 0.93vh; background-color: #222a44; }
         .vc-meter-fill { display: block; height: 100%; background-color: #8cff9c; }
     </style>
 </head>
