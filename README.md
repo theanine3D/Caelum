@@ -79,7 +79,7 @@ Caelum is portable: it writes nothing outside of its own folder.
 | `caelum.ini` | All settings; edit only while the game is closed |
 | `saves/card_a`, `saves/card_b` | Memory cards in slots A and B (`saves/mod_testing/` for Mod Testing mode) |
 | `mods/` | Modpack ZIPs and their enable state |
-| `launcher/` | Launcher artwork and layout, see [launcher/README.md](launcher/README.md) |
+| `launcher/` | Launcher artwork and layout, see [launcher/README.md](https://github.com/theanine3D/Caelum/blob/main/caelum/launcher/README.md) |
 | `builder/` | The builder: its own Python, tools, compiler and release information |
 | `build/` | The builder's work folder (generated code and objects, a few hundred MB) |
 | `cache/`, `user/` | GPU pipeline cache; controller mappings and key bindings |
@@ -147,7 +147,7 @@ Caelum also reads its own data files from packs, for content the original game c
 `caelum_com_decks.txt`, `caelum_sc_weapons.txt`), per-card art (`caelum_cardtex_*.gvm`), lobbies and cities
 (`caelum_lobbies.txt`, `caelum_lobby_lights.bin`, `caelum_cities.txt`, `caelum_bookmarks.txt`) and music / the jukebox
 (`caelum_music.txt`). The Modkit writes these for you. The full rules are in
-[launcher/MODPACKS.md](launcher/MODPACKS.md).
+[launcher/MODPACKS.md](https://github.com/theanine3D/Caelum/blob/main/caelum/launcher/MODPACKS.md).
 
 ### Texture packs
 
@@ -174,7 +174,7 @@ that add new cards keep their players apart from players without them in games a
 servers ship encrypted server modpacks that only work on that server; they appear under **Server Modpacks** and can
 only be removed.
 
-The launcher's own artwork (background, buttons, font) can be replaced too: see [launcher/README.md](launcher/README.md).
+The launcher's own artwork (background, buttons, font) can be replaced too: see [launcher/README.md](https://github.com/theanine3D/Caelum/blob/main/caelum/launcher/README.md).
 
 ## Building
 
@@ -356,14 +356,12 @@ port is always included.
 |---|---|
 | `runtime/` | Exe entry, launcher boot, host hooks, memory card and disc access |
 | `core/` | Readable game rules (cards, effects, damage, battle outcome) |
-| `port/` | Readable ports of game functions, on by default; debug builds can switch back to generated code in Options. Each is named after the game function it replaces, and game functions are called by name; see [port/README.md](port/README.md) |
+| `port/` | Readable ports of game functions, on by default; debug builds can switch back to generated code in Options. Each is named after the game function it replaces, and game functions are called by name |
 | `gfx/` | `pso_gfx.dll` sources: render window, launcher, overlay, anchor rules |
 | `launcher/` | Launcher assets |
 | `player_extras/` | Extra launch scripts for testing |
 | `res/` | Exe icon and version resources |
 | `ntsc_src/`, `padscripts/` | Separate NTSC build sources; scripted test input |
-
-Developer notes, including environment variables, are in [README_HISTORY.md](README_HISTORY.md).
 
 ## Acknowledgments
 
