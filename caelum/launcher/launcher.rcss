@@ -339,7 +339,7 @@ button.favorite-action { width: 10vh; margin-right: 0.7vh; font-size: 1.9vh; }
 #mods-box .opt-note, #mods-hint { text-align: center; }
 #mods-list { width: 90vh; height: 54vh; overflow-y: auto; }
 #mods-install { margin-top: 1vh; text-align: center; }
-#mods-install button { display: inline-block; width: 30vh; height: 5.4vh; }
+#mods-install button { display: inline-block; width: 30vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; }
 .mod-row .obtn { display: inline-block; margin-left: 1vh; }
 .mod-head { display: block; }
 .mod-status { float: right; font-size: 2vh; color: #e8c35a; margin-left: 2vh; margin-top: 0.5vh; }
@@ -356,17 +356,17 @@ button.favorite-action { width: 10vh; margin-right: 0.7vh; font-size: 1.9vh; }
 .mod-detail { font-size: 1.8vh; margin: 0.3vh 0; }
 .mod-invalid, .mod-invalid .mod-name, .mod-invalid .mod-status { color: #888b98; }
 #mods-buttons { margin-top: 2vh; text-align: center; }
-#mods-buttons button { display: inline-block; width: 30vh; height: 5.4vh; margin: 0 1vh; }
+#mods-buttons button { display: inline-block; width: 30vh; height: 5.4vh; margin: 0 1vh; padding-top: 1.2vh; font-size: 2.4vh; }
 #mods-install button + button { margin-left: 2vh; }
 #testing-box { position: absolute; left: 50%; margin-left: -45vh; top: 3vh; width: 90vh; }
 #testing-title { font-size: 4.4vh; font-weight: bold; text-align: center; margin-bottom: 1vh; }
 #testing-box .opt-note { text-align: center; margin: 1vh 0; }
 #testing-toggle { margin-top: 2vh; text-align: center; }
-#testing-toggle button { display: inline-block; width: 46vh; height: 5.4vh; }
+#testing-toggle button { display: inline-block; width: 46vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; }
 #testing-state { height: 3vh; margin-top: 1vh; font-size: 1.9vh; color: #ffb4a0; text-align: center; }
 .testing-point { font-size: 1.9vh; color: #e8eefc; margin: 0 2vh 1.2vh 2vh; }
 #testing-buttons { margin-top: 3vh; text-align: center; }
-#testing-buttons button { display: inline-block; width: 30vh; height: 5.4vh; }
+#testing-buttons button { display: inline-block; width: 30vh; height: 5.4vh; padding-top: 1.2vh; font-size: 2.4vh; }
 
 /* Short-button artwork assignment. These 7-10vh controls are <= half the
  * regular 26-44vh action-button width. Add this class alongside the button's
