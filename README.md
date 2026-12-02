@@ -1,3 +1,7 @@
+<div align="center">
+  <img width="478" height="283" alt="image" src="https://github.com/user-attachments/assets/4def212e-20e1-45b9-98e5-75363a26af6a" />
+</div>
+
 # Caelum
 
 Caelum is an unofficial native PC port of **Phantasy Star Online Episode III: C.A.R.D. Revolution** (GameCube), built by static
