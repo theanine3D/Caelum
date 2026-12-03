@@ -10,8 +10,8 @@ Rendering goes through a patched copy of [Aurora](https://github.com/encounter/a
 
 **No game files are included. You need your own disc image of the game.** All 3 regional versions (PAL, USA, Japan) of the game will work.
 
-To create your own mods for Caelum, check out the [Caelum Modkit](https://github.com/theanine3D/Caelum-Modkit)
-.
+To create your own mods for Caelum, check out the [Caelum Modkit](https://github.com/theanine3D/Caelum-Modkit).
+
 Need help with the game? Or looking for a place to share your Caelum modding projects? Join the Caelum community on [Discord](https://discord.gg/j58wXpf2Ru)!
 
 ## Features
