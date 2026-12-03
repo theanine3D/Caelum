@@ -245,7 +245,10 @@ inline bool hp_popup_draw(Rect box,unsigned w,unsigned h,unsigned format,bool uv
   // Two glyph rows: v .4727-.5664 and (2026-11-29, play_1129_154235.q1: "HP" and "5" of a red popup, drawn 35x26 and
   // scaled to 140x104) v .5742-.6680 - unrecognized, those went through the generic layout one by one (Right / Center).
   return (w==256&&h==256&&((near(v0,.4727f)&&near(v1,.5664f))||(near(v0,.5742f)&&near(v1,.6680f)))&&u0>=0&&u1<=1)||
-    (w==256&&h==256&&near(u0,.0020f)&&near(v0,.0020f)&&near(u1,.2500f)&&near(v1,.1016f))||
+    // the popup word: a 64x26 cell of the left column of the 256x256 battle-message atlas - red "HP" (v .002-.1016) and,
+    // the cell below it, blue "AP" (v .1035-.2031; 2026-12-02, play_1202_181415.q1: the AP word went Left while its "+1"
+    // stayed Center). Any cell of that column (one 0.0996 row high) on the popup plane is a popup word.
+    (w==256&&h==256&&near(u0,.0020f)&&near(u1,.2500f)&&std::fabs((v1-v0)-.0996f)<=2.f/512&&v0>=0&&v1<=1)||
     (w==128&&h==128&&near(u0,.0020f)&&near(v0,.0020f)&&near(u1,.7266f)&&near(v1,.2031f));
 }
 // Red card cursor (play_1104_184546.q1): four 20x20 corners, each a quadrant cell of a 64x64 CMPR atlas
@@ -1626,6 +1629,23 @@ inline void anchor_stat_panels(const std::vector<Element>& items,Result& result)
 // A chat bubble is one Center unit with its text and its tail. Grouped by geometry the wide bubble crossed into the Right
 // third while the tail's black shadow stayed Center: the text left the bubble, and the pink tail moved under the bubble
 // leaving only the black shadow visible.
+// The soft keyboard and its input line by their game objects (2026-12-02, play_1202_173310.q1 / q2: typed text with
+// many spaces reached x 486-503; the green text cursor (5x18, untextured) and the last glyphs went Right while the rest
+// of the keyboard stayed Center - fixed before by geometry, back again). Everything the input line draws - typed text
+// (TWindowKeyBoard_DrawWideText 801655AC via TWindowKeyBoardBase_DrawInputLine 80165758), the cursor and the input
+// background (TWindowChat_DrawInputBg 80164E8C) - is drawn under PSO3_TWindowKeyBoardBase_Render (80165930), and every
+// key, glyph and frame line under PSO3_TWindowKeyBoardSoft_Render (80169634); the keyboards of the city, the character
+// creation and the Serial Number screen use the same two. Those draws are Center, wherever they reach.
+inline constexpr uint32_t kKeyboardInputRender=0x80165930u,kKeyboardSoftRender=0x80169634u;
+inline bool keyboard_window_piece(const Element& e){
+  if(!e.tagKind)return false;
+  for(auto f:e.chain)if(f==kKeyboardInputRender||f==kKeyboardSoftRender)return true;
+  return false;
+}
+inline void anchor_keyboard_windows(const std::vector<Element>& items,Result& result){
+  for(size_t i=0;i<items.size()&&i<result.anchors.size();i++)
+    if(items[i].ruleAnchor<0&&keyboard_window_piece(items[i]))result.anchors[i]=Center;
+}
 // Chat balloons by their game object (2026-12-02, play_1202_165133.q1 + A: a short battle balloon cropped its tile rows
 // and, opening, its columns; the texcoord test below missed them, the balloon went Left and its name tag Center).
 // Everything a balloon draws - frame tiles (TWindowChatLog_DrawFrame 8015C09C), tail (TChatBalloon_DrawTail 8015BEAC),

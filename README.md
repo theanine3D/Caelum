@@ -374,3 +374,4 @@ port is always included.
 - [FuzziqerSoftware](https://github.com/fuzziqersoftware) for Newserv which was essential for online mode testing
 - [DolRecomp](https://github.com/ExpansionPak/DolRecomp) for making the static recompile possible
 - [Aurora](https://github.com/encounter/aurora) for the PC compatibility layer
+- Note: AI assistance was used for this project, for decompilation and reverse engineering of the game's functions.
