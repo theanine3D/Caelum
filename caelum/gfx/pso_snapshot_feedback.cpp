@@ -1,5 +1,6 @@
 // Successful saves cross from the PNG worker to the UI thread here. No state is persisted.
 #include "pso_snapshot_feedback.h"
+#include "pso_gfx.h"
 #include <SDL3/SDL.h>
 #include <aurora/rmlui.hpp>
 #include "../../aurora-source/lib/gfx/pso_snapshot.hpp"
@@ -48,8 +49,8 @@ alignas(2) const uint8_t soundPcm[] = {
 std::filesystem::path folder() {
   if (const char* e = std::getenv("PSO_SNAPSHOT_TEST"); e && *e)   // test runs: their own folder (PSO_SNAPSHOT_DIR)
     if (const char* d = std::getenv("PSO_SNAPSHOT_DIR"); d && *d) return std::filesystem::u8path(d);
-  const char* base = SDL_GetBasePath();
-  return (base ? std::filesystem::u8path(base) : std::filesystem::current_path()) / "snapshots";
+  const char* base = pso_gfx_data_dir();   // the exe folder, or the data folder (--data / RecompLauncher)
+  return (base && base[0] ? std::filesystem::u8path(base) : std::filesystem::current_path()) / "snapshots";
 }
 std::string utf8(const std::filesystem::path& p) {
   const auto s = p.u8string(); return {reinterpret_cast<const char*>(s.data()), s.size()};

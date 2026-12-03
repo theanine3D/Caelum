@@ -22,14 +22,14 @@ apply     waits for the launcher (--wait-pid) to exit, then moves every top-leve
           update/update.log, and with --relaunch starts the launcher again (which rebuilds the game when the release
           id changed, usually a relink of seconds).
 
-Assets: a .zip whose name contains "winx64" (Windows x64); on Linux "linux", preferring the one that names this
-machine's architecture (x86_64 / amd64 / x64 or arm64 / aarch64); a Linux zip that names no architecture counts as
-x86_64. Only https URLs on github.com / *.githubusercontent.com (or loopback, for tests) are fetched. Nothing about the
+Assets: a .zip whose name contains "windows-x64" (or the older "winx64") on Windows; on Linux a .tar.xz (or the older
+.zip) whose name contains "linux", preferring the one that names this machine's architecture (x86_64 / amd64 / x64 or
+arm64 / aarch64; a Linux archive that names no architecture counts as x86_64) and a .tar.xz over a .zip. Only https URLs on github.com / *.githubusercontent.com (or loopback, for tests) are fetched. Nothing about the
 player is sent: a plain GET with a generic User-Agent.
 """
 import stat
 import hashlib, json, os, platform, shutil, ssl, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
-import zipfile
+import tarfile, zipfile
 from pathlib import Path
 
 API = 'https://api.github.com/repos/theanine3d/caelum/releases/latest'
@@ -88,17 +88,26 @@ def arch_tokens():
     return (arm, x86) if m in arm else (x86, arm)
 
 
+def is_tar(name):
+    return name.lower().endswith('.tar.xz')
+
+
 def pick_asset(assets):
-    zips = [a for a in assets if a.get('name', '').lower().endswith('.zip')]
+    """the release's archive for this machine (release names: caelum-<v>-windows-x64.zip, caelum-<v>-linux-x86_64.tar.xz,
+    caelum-<v>-linux-arm64.tar.xz; releases before RecompLauncher support: -winx64.zip and -linux-<arch>.zip)"""
+    def low(a):
+        return a.get('name', '').lower()
     if WIN:
-        return next((a for a in zips if 'winx64' in a['name'].lower()), None)
-    linux = [a for a in zips if 'linux' in a['name'].lower()]
+        zips = [a for a in assets if low(a).endswith('.zip')]
+        return next((a for a in zips if 'windows-x64' in low(a) or 'winx64' in low(a)), None)
+    linux = [a for a in assets if 'linux' in low(a) and (low(a).endswith('.zip') or is_tar(low(a)))]
+    linux.sort(key=lambda a: 0 if is_tar(low(a)) else 1)
     mine, other = arch_tokens()
-    named = [a for a in linux if any(t in a['name'].lower() for t in mine)]
+    named = [a for a in linux if any(t in low(a) for t in mine)]
     if named:
         return named[0]
-    if mine[0] == 'x86_64':        # an unmarked Linux zip is the x86_64 one
-        return next((a for a in linux if not any(t in a['name'].lower() for t in other)), None)
+    if mine[0] == 'x86_64':        # an unmarked Linux archive is the x86_64 one
+        return next((a for a in linux if not any(t in low(a) for t in other)), None)
     return None
 
 
@@ -127,7 +136,7 @@ def tidy(d):
         p = u / name
         if p.is_dir() and p.parent == u:
             shutil.rmtree(p, ignore_errors=True)
-    for name in ('download.zip', 'download.zip.part'):
+    for name in ('download.zip', 'download.zip.part', 'download.tar.xz', 'download.tar.xz.part'):
         p = u / name
         if p.is_file():
             try:
@@ -181,6 +190,31 @@ def safe_members(z):
     return names, strip
 
 
+def extract_tar(path, new):
+    """A Linux release tarball into new/: one common top folder stripped, update/ left out. tarfile's 'data' filter
+    refuses absolute paths, '..', links that point out of the release and device files, and keeps the file modes."""
+    with tarfile.open(path, 'r:xz') as t:
+        members = t.getmembers()
+        tops = {m.name.split('/')[0] for m in members if m.name not in ('', '.')}
+        strip = ''
+        if len(tops) == 1 and not any(m.name == LAUNCHER and m.isfile() for m in members):
+            strip = tops.pop() + '/'
+        keep = []
+        for m in members:
+            if not m.name.startswith(strip) or m.name == strip.rstrip('/'):
+                continue
+            m.name = m.name[len(strip):]
+            if not m.name or m.name.split('/')[0] in KEEP_FILES:
+                continue
+            keep.append(m)
+        new.mkdir(parents=True, exist_ok=True)
+        for k, m in enumerate(keep):
+            t.extract(m, new, filter='data')
+            if k % 20 == 0:
+                out('step', 'extract', k, len(keep))
+        out('step', 'extract', len(keep), len(keep))
+
+
 def download(d, api):
     u = d / 'update'
     tidy(d)
@@ -201,7 +235,8 @@ def download(d, api):
                                 f'{(size * 4 + 300_000_000) // 1_000_000} MB needed)')
     want = (a.get('digest') or '')
     want = want[7:].lower() if want.lower().startswith('sha256:') else ''
-    part, zpath = u / 'download.zip.part', u / 'download.zip'
+    ext = '.tar.xz' if is_tar(a.get('name', '')) else '.zip'
+    part, zpath = u / ('download' + ext + '.part'), u / ('download' + ext)
     h, n = hashlib.sha256(), 0
     try:
         with get(a['browser_download_url'], 'application/octet-stream') as r, part.open('wb') as f:
@@ -227,34 +262,40 @@ def download(d, api):
         return fail('download', 'the download is damaged (sha256 does not match the release)')
     os.replace(part, zpath)
     new = u / 'new'
-    try:
-        with zipfile.ZipFile(zpath) as z:
-            names, strip = safe_members(z)
-            for k, i in enumerate(names):
-                rel_name = i.filename.replace('\\', '/')[len(strip):]
-                if not rel_name or rel_name.split('/')[0] in KEEP_FILES:
-                    continue
-                dst = new / rel_name
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                if not WIN and stat.S_ISLNK(i.external_attr >> 16):
-                    # Linux release: a folder symlink of the builder's toolchain (sysroot lib64 -> lib); only a
-                    # relative target that stays inside the release is accepted
-                    target = z.read(i).decode('utf-8')
-                    inside = os.path.normpath(os.path.join(os.path.dirname(rel_name), target))
-                    if os.path.isabs(target) or inside == '..' or inside.startswith('../'):
-                        raise ValueError('unsafe symlink in the zip: ' + i.filename + ' -> ' + target)
-                    os.symlink(target, dst)
-                    continue
-                with z.open(i) as src, dst.open('wb') as f:
-                    shutil.copyfileobj(src, f, 1 << 20)
-                mode = (i.external_attr >> 16) & 0o777
-                if mode and not WIN:
-                    os.chmod(dst, mode)
-                if k % 20 == 0:
-                    out('step', 'extract', k, len(names))
-            out('step', 'extract', len(names), len(names))
-    except Exception as e:
-        return fail('extract', 'the download cannot be unpacked: ' + str(e))
+    if ext == '.tar.xz':
+        try:
+            extract_tar(zpath, new)
+        except Exception as e:
+            return fail('extract', 'the download cannot be unpacked: ' + str(e))
+    else:
+        try:
+            with zipfile.ZipFile(zpath) as z:
+                names, strip = safe_members(z)
+                for k, i in enumerate(names):
+                    rel_name = i.filename.replace('\\', '/')[len(strip):]
+                    if not rel_name or rel_name.split('/')[0] in KEEP_FILES:
+                        continue
+                    dst = new / rel_name
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    if not WIN and stat.S_ISLNK(i.external_attr >> 16):
+                        # Linux release: a folder symlink of the builder's toolchain (sysroot lib64 -> lib); only a
+                        # relative target that stays inside the release is accepted
+                        target = z.read(i).decode('utf-8')
+                        inside = os.path.normpath(os.path.join(os.path.dirname(rel_name), target))
+                        if os.path.isabs(target) or inside == '..' or inside.startswith('../'):
+                            raise ValueError('unsafe symlink in the zip: ' + i.filename + ' -> ' + target)
+                        os.symlink(target, dst)
+                        continue
+                    with z.open(i) as src, dst.open('wb') as f:
+                        shutil.copyfileobj(src, f, 1 << 20)
+                    mode = (i.external_attr >> 16) & 0o777
+                    if mode and not WIN:
+                        os.chmod(dst, mode)
+                    if k % 20 == 0:
+                        out('step', 'extract', k, len(names))
+                out('step', 'extract', len(names), len(names))
+        except Exception as e:
+            return fail('extract', 'the download cannot be unpacked: ' + str(e))
     if not (new / LAUNCHER).is_file():
         return fail('extract', 'the download holds no ' + LAUNCHER)
     ver = installed_version(new)

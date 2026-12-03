@@ -861,6 +861,14 @@ void build_opt_table() {
       {3, OK::OpenSnapshots, nullptr, "Open Snapshots Folder", 0, 0, 0, 0, {}, false},
       {3, OK::Servers, nullptr, "Servers...", 0, 0, 0, 0, {}, false},
   };
+  /* RecompLauncher installs and updates Caelum itself (it sets RECOMPLAUNCHER=1): no update option, a line instead */
+  if (const char* rl = std::getenv("RECOMPLAUNCHER"); rl && rl[0] && std::strcmp(rl, "0") != 0)
+    for (auto& o : g_opts)
+      if (o.key && !std::strcmp(o.key, "update.check")) {
+        o.kind = OK::Note;
+        o.key = nullptr;
+        o.label = "RecompLauncher keeps Caelum up to date.";
+      }
   int section = -1;
   for (auto& o : g_opts) {
     if (o.tab != 0) continue;
@@ -2549,7 +2557,11 @@ extern "C" PSO_GFX_API void pso_launcher_window_prefs(const char* ini_path) {
   const int w = pso_cfg_get_int("video.width", 0), h = pso_cfg_get_int("video.height", 0);
   if (w > 0 && h > 0) pso_gfx_request_window_size(static_cast<unsigned>(w), static_cast<unsigned>(h));
   else pso_gfx_request_window_size(static_cast<unsigned>(default_res().w), static_cast<unsigned>(default_res().h));
-  pso_gfx_request_fullscreen(pso_cfg_get_int("video.fullscreen", 0));
+  {  /* Play pressed in RecompLauncher's Big Picture mode: full screen for this run (the setting is not changed) */
+    const char* mode = std::getenv("RECOMPLAUNCHER_MODE");
+    const bool big_picture = mode && !std::strcmp(mode, "bigpicture");
+    pso_gfx_request_fullscreen(big_picture ? 1 : pso_cfg_get_int("video.fullscreen", 0));
+  }
   pso_gfx_request_backend(pso_cfg_get_int("video.backend", 0));
   pso_gfx_request_vsync(pso_cfg_get_int("video.vsync", 0));
   const int msaa = pso_cfg_get_int("video.msaa", 0);  /* row index: 0 off, 1 2x, 2 4x, 3 8x, 4 FXAA, 5 SMAA */
@@ -2753,6 +2765,88 @@ extern "C" int pso_launcher_build(const char* launcher_dir, const char* ini_path
   }
   std::fprintf(stderr, "launcher: build page result %d%s%s\n", result, fail_text.empty() ? "" : " - ", fail_text.c_str());
   return result == -2 ? 0 : result;
+}
+
+/* The build without a window (Caelum --prepare, RecompLauncher's setup step; pso_ep3_recomplauncher_plan.md): runs the
+ * same builder command as the build page and turns its machine lines into "progress <0..1> <text>" lines on stdout,
+ * with the build page's stage weights. Other builder lines are passed through. A line at least every 2 minutes (an
+ * arm64 compile can be quiet for long). Returns the builder's exit code (0 only after its @done line); the builder's
+ * @error text is printed last. */
+extern "C" int pso_launcher_build_cli(const char* command, const char* cwd) {
+  static const char* const kLabels[] = {"Checking your disc", "Laying out the game data", "Recompiling the game code",
+                                        "Finding the entry points", "Preparing the code", "Compiling", "Checking the build"};
+  std::string error;
+  if (!builder_runner::start(command ? command : "", cwd ? cwd : "", error)) {
+    std::printf("%s\n", error.c_str());
+    std::fflush(stdout);
+    return 1;
+  }
+  std::vector<std::string> stage_state(sizeof kBuildStages / sizeof kBuildStages[0]);
+  std::string label = "Starting the build", fail_text;
+  int step_n = 0, step_total = 0, exit_code = 0;
+  bool done_line = false;
+  double last_shown = -1;
+  Uint64 last_print = SDL_GetTicks();
+  auto progress = [&]() {
+    double p = 0;
+    for (size_t i = 0; i < stage_state.size(); i++) {
+      const std::string& st = stage_state[i];
+      if (st == "done" || st == "skip") p += kBuildStages[i].weight;
+      else if (st == "start" && !std::strcmp(kBuildStages[i].name, "compile") && step_total > 0)
+        p += kBuildStages[i].weight * static_cast<double>(step_n) / step_total;
+    }
+    return p / 100.0;
+  };
+  auto show = [&](bool force) {
+    const double p = progress();
+    if (!force && p - last_shown < 0.005) return;
+    std::string text = label;
+    if (label == "Compiling" && step_total > 0) text += " " + std::to_string(step_n) + " of " + std::to_string(step_total);
+    std::printf("progress %.3f %s\n", p > 0.999 ? 0.999 : p, text.c_str());
+    std::fflush(stdout);
+    last_shown = p;
+    last_print = SDL_GetTicks();
+  };
+  show(true);
+  for (;;) {
+    bool any = false;
+    for (std::string& line : builder_runner::take_lines()) {
+      any = true;
+      if (line.rfind("@stage ", 0) == 0) {
+        char name[32] = {}, what[16] = {};
+        if (std::sscanf(line.c_str() + 7, "%31s %15s", name, what) == 2) {
+          for (size_t i = 0; i < stage_state.size(); i++)
+            if (!std::strcmp(kBuildStages[i].name, name)) {
+              stage_state[i] = what;
+              if (!std::strcmp(what, "start")) label = kLabels[i];
+            }
+          show(!std::strcmp(what, "start"));
+        }
+      } else if (line.rfind("@step compile ", 0) == 0) {
+        std::sscanf(line.c_str() + 14, "%d %d", &step_n, &step_total);
+        show(false);
+      } else if (line.rfind("@error ", 0) == 0) {
+        const size_t sp = line.find(' ', 7);
+        fail_text = sp == std::string::npos ? line : line.substr(sp + 1);
+      } else if (line.rfind("@done ", 0) == 0) {
+        done_line = true;
+      } else if (!line.empty() && line[0] != '@') {
+        std::printf("%s\n", line.c_str());
+        std::fflush(stdout);
+        last_print = SDL_GetTicks();
+      }
+    }
+    if (!any && builder_runner::finished(exit_code)) break;   /* every line read first */
+    if (SDL_GetTicks() - last_print > 120000) show(true);
+    if (!any) SDL_Delay(100);
+  }
+  builder_runner::close();
+  if (exit_code == 0 && !done_line) exit_code = 1;
+  if (exit_code != 0) {
+    std::printf("The build stopped (code %d)%s%s\n", exit_code, fail_text.empty() ? "." : ": ", fail_text.c_str());
+    std::fflush(stdout);
+  }
+  return exit_code;
 }
 
 /* ---- the self-updater (pso_ep3_updater_plan.md) ---- */

@@ -43,6 +43,8 @@ Need help with the game? Or looking for a place to share your Caelum modding pro
    bundled compiler and runs a short self-check. This takes a few minutes and happens once; after an update only the
    changed parts are rebuilt. Then the game starts.
 
+Or install it from [RecompLauncher](https://recomplauncher.com), which sets it up from your disc.
+
 The disc is remembered. To use another one, press **Change Disc Image** in the launcher; the built game plays all three
 regions, so switching discs needs no rebuild. What the region changes:
 
@@ -97,13 +99,13 @@ Caelum is portable: it writes nothing outside of its own folder.
 
 ### Linux
 
-There are two Linux downloads: `caelum-<version>-linux-x86_64.zip` for ordinary PCs and
-`caelum-<version>-linux-arm64.zip` for 64-bit ARM machines. Both need glibc 2.35 or newer (Ubuntu 22.04, Debian 12,
+There are two Linux downloads: `caelum-<version>-linux-x86_64.tar.xz` for ordinary PCs and
+`caelum-<version>-linux-arm64.tar.xz` for 64-bit ARM machines. Both need glibc 2.35 or newer (Ubuntu 22.04, Debian 12,
 Fedora 36 or later) and a Vulkan driver (Mesa on most systems). Without a working GPU driver Caelum falls back to Mesa's
 software renderer (lavapipe), which runs, but slowly.
 
-1. Unzip into a folder on a Linux file system (ext4, btrfs, ...). Do not unzip onto a Windows/FAT/exFAT drive: the
-   bundled compiler has file names that differ only in upper/lower case.
+1. Unpack into a folder on a Linux file system (ext4, btrfs, ...), for example with `tar -xf <file>.tar.xz`. Do not
+   unpack onto a Windows/FAT/exFAT drive: the bundled compiler has file names that differ only in upper/lower case.
 2. Run `./Caelum`. The first start builds the game from your disc with the bundled compiler: a few minutes on a
    desktop PC, much longer on a small ARM board. Later starts and updates are quick.
 

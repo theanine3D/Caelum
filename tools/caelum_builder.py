@@ -74,6 +74,8 @@ def main():
     # portable (user rule 2026-11-23): nothing outside the install folder - every temporary file of the builder and of
     # its children (GCC's intermediate files, Python's tempfile, the self-check's private folder) goes to <work>/tmp
     tmp = work / 'tmp'
+    if tmp.is_dir() and tmp.parent == work:
+        shutil.rmtree(tmp, ignore_errors=True)   # what a cancelled run left (RecompLauncher ends the whole tree)
     tmp.mkdir(exist_ok=True)
     for k in ('TMP', 'TEMP', 'TMPDIR'):
         os.environ[k] = str(tmp)

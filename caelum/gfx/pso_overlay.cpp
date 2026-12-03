@@ -1346,7 +1346,7 @@ void fingerprint_set(bool on) {
     const time_t t = time(nullptr);
     char name[64];
     strftime(name, sizeof name, "tex_fingerprints_%Y%m%d_%H%M%S.txt", localtime(&t));
-    const char* base = SDL_GetBasePath();
+    const char* base = pso_gfx_data_dir();
     g_fpFile = std::string(base ? base : "") + name;
     aurora_pso_tex_log(g_fpFile.c_str());
   } else {
@@ -2064,6 +2064,7 @@ LocalTime local_time_now() {
 }
 std::filesystem::path light_tool_dir() {
   if (const char* e = std::getenv("PSO_LIGHT_DUMP_DIR"); e && e[0]) return std::filesystem::path(e);
+  if (const char* d = std::getenv("CAELUM_DATA_DIR"); d && d[0]) return std::filesystem::u8path(d);
   return exe_folder();
 }
 /* the area on screen is the sub-scene word (0 city, 1 battle stage, 15 lobbies); 0x8057CC28 stayed 0 through debug

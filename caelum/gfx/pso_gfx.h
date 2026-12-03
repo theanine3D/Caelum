@@ -100,6 +100,12 @@ PSO_GFX_API void pso_launcher_hide(void);
 /* The build page: runs `command` (the builder with --progress) in `cwd` and shows its progress. 1 = built, 0 = back to
  * the launcher (cancelled, or failed and Back), 2 = Retry, -1 = the window was closed. */
 PSO_GFX_API int pso_launcher_build(const char* launcher_dir, const char* ini_path, const char* command, const char* cwd);
+/* The same build without a window (Caelum --prepare): "progress <0..1> <text>" lines on stdout. Returns the builder's
+ * exit code (0 = built). */
+PSO_GFX_API int pso_launcher_build_cli(const char* command, const char* cwd);
+/* The folder Caelum writes to (UTF-8, ends with a separator): CAELUM_DATA_DIR when the launcher set one (--data,
+ * RecompLauncher), else the exe folder. */
+PSO_GFX_API const char* pso_gfx_data_dir(void);
 PSO_GFX_API void pso_launcher_show(void);
 /* The self-updater (pso_ep3_updater_plan.md): the launcher exe hands over the check command (tools/caelum_update.py
  * check, run once per process in the background while the main page shows; a newer release shows a banner whose Update

@@ -5,7 +5,7 @@ from the player's own disc (pso_ep3_launcher_builder_plan.md step 4). No recompi
 
 --version  the release's version, = its GitHub tag (builder/release.json "version"; the updater compares it with the
            newest release's tag). Without it the folder is a 'dev' build that never looks for updates.
---zip      also write caelum-<version>-winx64.zip beside the folder (one top folder 'Caelum'), the release asset the
+--zip      also write caelum-<version>-windows-x64.zip beside the folder (one top folder 'Caelum'), the release asset the
            updater looks for (pso_ep3_updater_plan.md).
 
 <out>/
@@ -27,6 +27,7 @@ from the player's own disc (pso_ep3_launcher_builder_plan.md step 4). No recompi
     release.json            the release id: a digest of everything above in builder/ (the launcher rebuilds the game
                             when its build stamp carries another id)
   COPYING.txt               Caelum's licence (GPL v3)
+  README.md, recomplauncher.json   the main README; the RecompLauncher manifest
   licenses/                 every shipped component's licence text + THIRD_PARTY_NOTICES.md (tools/make_licenses.py)
 Refuses to write into an existing folder.
 """
@@ -170,10 +171,13 @@ def main():
     # the main README (work folder caelum/README.md; the repository keeps it at its root)
     readme = R / 'caelum' / 'README.md'
     copy(readme if readme.is_file() else R / 'README.md', out / 'README.md')
+    # the RecompLauncher manifest (work folder caelum/recomplauncher.json; the repository keeps it at its root)
+    man = R / 'caelum' / 'recomplauncher.json'
+    copy(man if man.is_file() else R / 'recomplauncher.json', out / 'recomplauncher.json')
     size = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
     print(f'stage_release: {out} - {size / 1e6:.0f} MB, {sum(1 for p in out.rglob("*") if p.is_file())} files')
     if '--zip' in sys.argv:
-        zp = out.parent / f'caelum-{version}-winx64.zip'
+        zp = out.parent / f'caelum-{version}-windows-x64.zip'
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for p in sorted(out.rglob('*')):
                 if p.is_file():

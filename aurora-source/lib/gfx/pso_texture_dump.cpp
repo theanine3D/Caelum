@@ -10,6 +10,7 @@
 #include <atomic>
 #include <bit>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <string>
 #include <unordered_set>
@@ -75,7 +76,9 @@ void loaded(const GXTexObj_& obj, const GXTlutObj_* tlut) {
   const auto name=fmt::format("tex1_{}x{}{}_{:016x}{}_{}",w,h,obj.has_mips()?"_m":"",XXH64(data,baseBytes,0),paletteHash,format);
   if(dumped.contains(name))return;
   const unsigned mips=std::min(obj.mip_count(),unsigned(std::bit_width(std::max(w,h))));
-  const char* base=SDL_GetBasePath();if(!base)return;
+  // the exe folder, or Caelum's data folder (CAELUM_DATA_DIR: --data / RecompLauncher)
+  const char* dataDir=std::getenv("CAELUM_DATA_DIR");
+  const char* base=dataDir&&dataDir[0]?dataDir:SDL_GetBasePath();if(!base)return;
   const auto dir=std::filesystem::u8path(base)/"dump";
   std::error_code ec;std::filesystem::create_directories(dir,ec);if(ec)return;
   size_t offset=0;bool ok=true;

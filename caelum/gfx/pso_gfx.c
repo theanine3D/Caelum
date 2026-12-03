@@ -237,8 +237,33 @@ static void mouse_motion_gate(void) {
  * cache to <exe folder>/cache (PSO_GPU_CACHE_DIR still overrides it for test runs) - instead of SDL_GetPrefPath, which
  * is %APPDATA%\Caelum on Windows and ~/.local/share/Caelum on Linux. Caelum.exe and CaelumGame.exe share both. */
 static char s_user_dir[1024], s_cache_dir[1024];
+/* With a data folder (CAELUM_DATA_DIR, set by the launcher exe from --data or RecompLauncher's RECOMPLAUNCHER_DATA;
+ * pso_ep3_recomplauncher_plan.md) everything Caelum writes goes there instead of next to the exe. */
+static char s_data_dir[1100];
+PSO_GFX_API const char* pso_gfx_data_dir(void) {
+  if (!s_data_dir[0]) {
+    const char* d = getenv("CAELUM_DATA_DIR");
+    if (d && d[0]) {
+      const size_t n = strlen(d);
+#ifdef _WIN32
+      const char* sep = "\\";
+#else
+      const char* sep = "/";
+#endif
+      snprintf(s_data_dir, sizeof s_data_dir, "%s%s", d, (d[n - 1] == '/' || d[n - 1] == '\\') ? "" : sep);
+    } else {
+      const char* base = SDL_GetBasePath();      /* UTF-8, ends with the separator; owned by SDL */
+      snprintf(s_data_dir, sizeof s_data_dir, "%s", base ? base : "");
+    }
+  }
+  return s_data_dir;
+}
+static int data_dir_given(void) {
+  const char* d = getenv("CAELUM_DATA_DIR");
+  return d && d[0];
+}
 static void portable_dirs(void) {
-  const char* base = SDL_GetBasePath();          /* UTF-8, ends with the separator; owned by SDL */
+  const char* base = pso_gfx_data_dir();
   if (!base || !base[0]) return;
   snprintf(s_user_dir, sizeof s_user_dir, "%suser", base);
   snprintf(s_cache_dir, sizeof s_cache_dir, "%scache", base);
@@ -293,7 +318,7 @@ int pso_gfx_open_window(const char* title) {
   if (s_open) return 1;
   pso_install_crash_hooks();
   portable_dirs();
-  migrate_pref_dir();
+  if (!data_dir_given()) migrate_pref_dir();   /* never copies into a data folder (RecompLauncher's rules) */
   /* window/taskbar icon: icon resource 1 of the exe (caelum/res/caelum.rc) */
   SDL_SetHint(SDL_HINT_WINDOWS_INTRESOURCE_ICON, "1");
   SDL_SetHint(SDL_HINT_WINDOWS_INTRESOURCE_ICON_SMALL, "1");

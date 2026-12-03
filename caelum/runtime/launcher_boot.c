@@ -49,11 +49,118 @@ static char s_ini[1100];
 static char s_disc[1024];
 static char s_dll[1100];
 static int (*s_disc_probe)(const char*, char*, int, char*, int, char*, int);
+/* Where Caelum writes (pso_ep3_recomplauncher_plan.md): the exe folder, or one data folder given with --data
+ * (CAELUM_DATA_DIR) or by RecompLauncher (RECOMPLAUNCHER_DATA). With a data folder, the player's settings are
+ * <data>/caelum.ini and the release's own caelum.ini next to the exe only supplies [builder] command. */
+static char s_data_dir[1024];
+static char s_release_ini[1100];
+static int s_data_mode;
+static int s_exit_code;
+
+int launcher_exit_code(void) { return s_exit_code; }
+
+/* RecompLauncher started this process (it sets RECOMPLAUNCHER=1 for the game and its setup step) */
+static int under_recomplauncher(void) {
+    const char* v = getenv("RECOMPLAUNCHER");
+    return v && v[0] && strcmp(v, "0") != 0;
+}
+
+/* s_exe_dir, s_data_dir, s_ini and s_release_ini */
+static void resolve_dirs(void) {
+    char* slash;
+    const char* data = getenv("CAELUM_DATA_DIR");
+    los_exe_path(s_exe_dir, sizeof s_exe_dir);
+    slash = strrchr(s_exe_dir, LOS_SEP);
+    if (slash) *slash = 0;
+    if (!data || !data[0]) data = getenv("RECOMPLAUNCHER_DATA");
+    snprintf(s_data_dir, sizeof s_data_dir, "%s", (data && data[0]) ? data : s_exe_dir);
+    {   /* no trailing separator */
+        size_t n = strlen(s_data_dir);
+        while (n > 1 && (s_data_dir[n - 1] == '/' || s_data_dir[n - 1] == '\\')) s_data_dir[--n] = 0;
+    }
+    s_data_mode = !path_equal(s_data_dir, s_exe_dir);
+    snprintf(s_release_ini, sizeof s_release_ini, "%s%ccaelum.ini", s_exe_dir, LOS_SEP);
+    snprintf(s_ini, sizeof s_ini, "%s%ccaelum.ini", s_data_dir, LOS_SEP);
+    if (s_data_mode) {
+        char mods[1200];
+        los_make_dir(s_data_dir);
+        /* the renderer DLL and CaelumGame read the same folder (pso_gfx.c pso_gfx_data_dir) */
+        los_setenv("CAELUM_DATA_DIR", s_data_dir);
+        snprintf(mods, sizeof mods, "%s%cmods", s_data_dir, LOS_SEP);
+        if (!getenv("PSO_MODS")) los_setenv("PSO_MODS", mods);   /* mods/ is relative to the working folder otherwise */
+        /* the builder's Python keeps its compiled-module cache there too, not in the release's builder/ folder (the
+         * Linux Python wrote __pycache__ next to the release's scripts) */
+        if (!getenv("PYTHONPYCACHEPREFIX")) {
+            char pyc[1200];
+            snprintf(pyc, sizeof pyc, "%s%ccache%cpycache", s_data_dir, LOS_SEP, LOS_SEP);
+            los_setenv("PYTHONPYCACHEPREFIX", pyc);
+        }
+    } else {   /* the settings file was pso_recomp.ini before 2026-11-29: an existing one becomes caelum.ini (once) */
+        char legacy[1100];
+        snprintf(legacy, sizeof legacy, "%s%cpso_recomp.ini", s_exe_dir, LOS_SEP);
+        if (!los_file_exists(s_ini) && los_file_exists(legacy) && !los_rename(legacy, s_ini))
+            snprintf(s_ini, sizeof s_ini, "%s", legacy);   /* cannot rename (read-only folder): keep using the old file */
+    }
+}
 
 /* The launcher can open Aurora before the game-side hostgfx is initialized. */
 static void close_launcher(void* dll) {
     void (*shutdown)(void) = (void (*)(void))los_dlsym(dll, "pso_gfx_shutdown");
     if (shutdown) shutdown();
+}
+
+/* pso_gfx (the renderer, launcher UI and libnod bridge): next to the exe or PSO_GFX; binds the disc and mod exports.
+ * NULL (after a message box, or a stdout line when quiet) when it cannot be used. */
+static int (*s_run)(const char*, const char*, const char*);
+static void* load_renderer(int quiet) {
+    const char* env_dll = getenv("PSO_GFX");
+    int (*probe)(const char*, char*, int, char*, int, char*, int);
+    void* dll;
+    snprintf(s_dll, sizeof s_dll, "%s", (env_dll && env_dll[0]) ? env_dll : "");
+    if (!s_dll[0]) {
+        /* next to the exe (the staged player folder), else where the build trees keep it: this exe may be the one in
+         * caelum\build_o1s, with the renderer built in caelum\build_aurora\extra */
+#define S LOS_SEP_STR
+        static const char* const where[] = {"%s" S LOS_GFX_LIB, "%s" S ".." S "build_aurora" S "extra" S LOS_GFX_LIB,
+                                            "%s" S ".." S ".." S "build_aurora" S "extra" S LOS_GFX_LIB,
+                                            "%s" S ".." S "caelum" S "build_aurora" S "extra" S LOS_GFX_LIB};
+#undef S
+        size_t i;
+        for (i = 0; i < sizeof where / sizeof where[0]; i++) {
+            snprintf(s_dll, sizeof s_dll, where[i], s_exe_dir);
+            if (los_file_exists(s_dll)) break;
+            s_dll[0] = 0;
+        }
+        if (!s_dll[0]) snprintf(s_dll, sizeof s_dll, "%s%c" LOS_GFX_LIB, s_exe_dir, LOS_SEP);
+    }
+
+    {
+        char why[600];
+        dll = los_dlopen(s_dll, why, sizeof why);
+        if (!dll) {
+            char text[2000];
+            snprintf(text, sizeof text,
+                     LOS_GFX_LIB " (the renderer and launcher) could not be loaded.\n\nTried: %s\n%s\n\n"
+                     "Keep the Caelum program together with the other files of its folder.", s_dll, why);
+            if (quiet) printf("%s\n", text); else los_msg(text);
+            return NULL;
+        }
+    }
+    probe = (int (*)(const char*, char*, int, char*, int, char*, int))los_dlsym(dll, "pso_disc_probe");
+    s_disc_probe = probe;
+    bind_mods(dll);
+    s_run = (int (*)(const char*, const char*, const char*))los_dlsym(dll, "pso_launcher_run");
+    g_pso_disc_api.open = (void* (*)(const char*))los_dlsym(dll, "pso_disc_open");
+    g_pso_disc_api.read = (int (*)(void*, unsigned long long, void*, unsigned))los_dlsym(dll, "pso_disc_read");
+    g_pso_disc_api.size = (unsigned long long (*)(void*))los_dlsym(dll, "pso_disc_size");
+    g_pso_disc_api.close = (void (*)(void*))los_dlsym(dll, "pso_disc_close");
+    if (!probe || !s_run || !g_pso_disc_api.open || !g_pso_disc_api.read) {
+        if (quiet) printf(LOS_GFX_LIB " is from an older build (no launcher / disc functions).\n");
+        else los_msg(LOS_GFX_LIB " is from an older build (no launcher / disc functions).");
+        return NULL;
+    }
+    return dll;
+
 }
 
 /* Mod Testing mode (ini [mods] testing=1, launcher Mods > Testing...): the game gets a throwaway copy of a memory card
@@ -79,9 +186,9 @@ static void card_copy_file(const char* name, int is_dir, void* ctx) {
 static int testing_card_copy(const char* real, const char* slot, char* out, size_t n) {
     static const char marker[] = LOS_SEP_STR "saves" LOS_SEP_STR "mod_testing" LOS_SEP_STR;
     CardCopy c;
-    snprintf(out, n, "%s%csaves%cmod_testing", s_exe_dir, LOS_SEP, LOS_SEP);
+    snprintf(out, n, "%s%csaves%cmod_testing", s_data_dir, LOS_SEP, LOS_SEP);
     los_make_dir(out);
-    snprintf(out, n, "%s%csaves%cmod_testing%c%s", s_exe_dir, LOS_SEP, LOS_SEP, LOS_SEP, slot);
+    snprintf(out, n, "%s%csaves%cmod_testing%c%s", s_data_dir, LOS_SEP, LOS_SEP, LOS_SEP, slot);
     los_make_dir(out);
     if (!strlen(out) || !strstr(out, marker)) return 0;   /* the copy folder and nothing else */
     if (path_equal(real, out)) return 1;                   /* already the copy: keep it */
@@ -147,7 +254,7 @@ static void convert_save_dir(const char* name, int is_dir, void* ctx) {
 static void convert_old_saves(const char* disc_id) {
     char root[1200];
     SaveConvert c;
-    snprintf(root, sizeof root, "%s%csaves", s_exe_dir, LOS_SEP);
+    snprintf(root, sizeof root, "%s%csaves", s_data_dir, LOS_SEP);
     c.root = root; c.disc_id = disc_id; c.total = host_card_convert_legacy(root, disc_id);
     los_list_dir(root, convert_save_dir, &c);
     if (c.total) printf("pso_recomp: %d memory card file(s) converted to .gci\n", c.total);
@@ -155,15 +262,34 @@ static void convert_old_saves(const char* disc_id) {
 #endif
 
 #ifdef CAELUM_LAUNCHER
+/* the builder's work folder: <exe>/build, or <data>/cache/build with a data folder (RecompLauncher's backups leave
+ * cache/ out) */
+static void build_work_dir(char* out, size_t cap) {
+    if (s_data_mode) {
+        snprintf(out, cap, "%s%ccache", s_data_dir, LOS_SEP);
+        los_make_dir(out);
+        snprintf(out, cap, "%s%ccache%cbuild", s_data_dir, LOS_SEP, LOS_SEP);
+    } else {
+        snprintf(out, cap, "%s%cbuild", s_exe_dir, LOS_SEP);
+    }
+}
+
 /* The launcher exe (no game code; pso_ep3_launcher_builder_plan.md): the launcher window until Quit; Play checks the
  * disc, hides the window, starts CaelumGame.exe next to this exe with PSO_FROM_LAUNCHER=1 (it skips the launcher UI
  * and reads the same caelum.ini), waits for it and shows the launcher again. */
 /* [builder] command from caelum.ini with {disc}, {work} and {dir} replaced (the release's embedded Python and
  * scripts; development: the repository's tools). 0 when it is not set. */
 static int builder_command(char* out, size_t cap, const char* work) {
-    const char* t = pso_cfg_get("builder.command", "");
+    char tmpl[4096];
+    const char* t;
     size_t n = 0;
-    if (!t || !t[0]) return 0;
+    /* with a data folder the command comes from the release's own caelum.ini next to the exe (an update replaces that
+     * file; the player's settings are in <data>/caelum.ini); the player's settings are loaded again afterwards */
+    if (s_data_mode) pso_cfg_load(s_release_ini);
+    snprintf(tmpl, sizeof tmpl, "%s", pso_cfg_get("builder.command", ""));
+    if (s_data_mode) pso_cfg_load(s_ini);
+    t = tmpl;
+    if (!t[0]) return 0;
     while (*t && n + 1 < cap) {
         const char* rep = NULL;
         size_t skip = 0;
@@ -217,6 +343,8 @@ static void python_path(char* out, size_t cap, const char* base) {
 static int update_command(char* out, size_t cap, const char* verb) {
     char base[1100], py[1200], script[1200];
     const char* api;
+    /* RecompLauncher installs and updates Caelum itself: no update check, download or self-replacement under it */
+    if (under_recomplauncher()) return 0;
     snprintf(base, sizeof base, "%s%cbuilder", s_exe_dir, LOS_SEP);
     python_path(py, sizeof py, base);
     snprintf(script, sizeof script, "%s%ctools%ccaelum_update.py", base, LOS_SEP, LOS_SEP);
@@ -262,12 +390,17 @@ static int launcher_play_loop(void* dll, int (*run)(const char*, const char*, co
     void (*set_update)(const char*, const char*) =
         (void (*)(const char*, const char*))los_dlsym(dll, "pso_launcher_set_update");
     char id[8], title[96], err[256];
+    /* Under RecompLauncher, Play goes straight into the game and Caelum ends with it (its own launcher window only with
+     * --launcher, CAELUM_SHOW_LAUNCHER=1); the build page still shows if the game has to be built first */
+    const char* show_launcher = getenv("CAELUM_SHOW_LAUNCHER");
+    const int direct = under_recomplauncher() && !(show_launcher && show_launcher[0] == '1');
     {
         char check8[4096];
         if (set_update && update_command(check8, sizeof check8, "check")) set_update(check8, s_exe_dir);
     }
-    for (;;) {
-        int choice = run(ldir, s_ini, s_disc);
+    for (int round = 0;; round++) {
+        if (direct && round > 0) break;                /* the game was played: back to RecompLauncher */
+        int choice = direct ? 1 : run(ldir, s_ini, s_disc);
         if (choice == 3) {                             /* Update on the banner */
             if (launcher_update_flow(dll, ldir)) break;
             continue;
@@ -304,7 +437,7 @@ static int launcher_play_loop(void* dll, int (*run)(const char*, const char*, co
                 (int (*)(const char*, const char*, const char*, const char*))los_dlsym(dll, "pso_launcher_build");
             char cmd8[4096], work8[1200];
             int r = 0;
-            snprintf(work8, sizeof work8, "%s%cbuild", s_exe_dir, LOS_SEP);
+            build_work_dir(work8, sizeof work8);
             if (!build || !builder_command(cmd8, sizeof cmd8, work8)) {
                 if (missing) {
                     los_msg("The game has not been built from your disc yet, and the builder is not set up in this folder "
@@ -359,6 +492,7 @@ static int launcher_play_loop(void* dll, int (*run)(const char*, const char*, co
             }
         }
         los_setenv("PSO_FROM_LAUNCHER", "");
+        if (direct) continue;                          /* straight back to RecompLauncher */
         if (show) show();
         printf("launcher: shown again\n");
         fflush(stdout);
@@ -366,28 +500,115 @@ static int launcher_play_loop(void* dll, int (*run)(const char*, const char*, co
     close_launcher(dll);
     return 0;
 }
+
+/* One line for RecompLauncher's setup screen: no line breaks */
+static void print_one_line(const char* prefix, const char* text) {
+    printf("%s", prefix);
+    for (const char* c = text; *c; c++) putchar(*c == '\n' || *c == '\r' ? ' ' : *c);
+    putchar('\n');
+    fflush(stdout);
+}
+
+/* Caelum --prepare --game=<image> (pso_ep3_recomplauncher_plan.md): RecompLauncher's setup step. No window, no
+ * question: builds CaelumGame from the disc with the release's builder command, exactly as Start Game does, and copies
+ * it next to the exe. A build that is current prints "progress 1 Already built" without needing the disc. */
+int launcher_prepare(void) {
+    char game[1200], rj[1300], sj[1300], want[96], have[96], work8[1200], cmd8[4096];
+    int (*build_cli)(const char*, const char*);
+    const char* given = getenv("CAELUM_DISC");
+    void* dll;
+    int rebuild, r;
+    resolve_dirs();                                    /* stdout stays the setup step's output: no log file */
+    printf("progress 0 Checking the game files\n");
+    fflush(stdout);
+    dll = load_renderer(1);
+    if (!dll) return 1;
+    build_cli = (int (*)(const char*, const char*))los_dlsym(dll, "pso_launcher_build_cli");
+    if (!build_cli) {
+        printf(LOS_GFX_LIB " is from an older build (no pso_launcher_build_cli).\n");
+        return 1;
+    }
+    pso_cfg_load(s_ini);
+    rebuild = pso_cfg_get_int("builder.rebuild", 0) != 0;
+    snprintf(game, sizeof game, "%s%cCaelumGame" LOS_EXE, s_exe_dir, LOS_SEP);
+    snprintf(rj, sizeof rj, "%s%cbuilder%crelease.json", s_exe_dir, LOS_SEP, LOS_SEP);
+    snprintf(sj, sizeof sj, "%s%cCaelumGame.build.json", s_exe_dir, LOS_SEP);
+    if (!rebuild && los_file_exists(game) && json_string(rj, "release_id", want, sizeof want) &&
+        json_string(sj, "release_id", have, sizeof have) && strcmp(want, have) == 0) {
+        printf("progress 1 Already built\n");
+        fflush(stdout);
+        return 0;
+    }
+    if (!given || !given[0]) {
+        printf("wrong-input game Choose your disc image of Phantasy Star Online Episode III.\n");
+        fflush(stdout);
+        return 2;
+    }
+    {   /* the same checks as the disc dialog, with the reason in the player's words */
+        PsoDiscInfo info;
+        char reason[512];
+        if (pso_disc_identify(&g_pso_disc_api, given, &info, NULL, NULL) != PSO_DISC_OK) {
+            pso_disc_describe(&info, reason, sizeof reason);
+            print_one_line("wrong-input game ",
+                           reason[0] ? reason : "This is not a disc image of Phantasy Star Online Episode III.");
+            return 2;
+        }
+    }
+    snprintf(s_disc, sizeof s_disc, "%s", given);
+    build_work_dir(work8, sizeof work8);
+    if (!builder_command(cmd8, sizeof cmd8, work8)) {
+        printf("The builder is not set up in this folder ([builder] command in %s).\n", s_release_ini);
+        return 1;
+    }
+    los_make_dir(work8);
+    {   /* no self-check here (user decision 2026-12-03): it plays the new game in a window for 600 frames, and the setup
+         * step must not open one. Start Game in Caelum's own launcher still runs it. */
+        char* c = strstr(cmd8, " --check");
+        while (c && c[8] != 0 && c[8] != ' ') c = strstr(c + 8, " --check");
+        if (c) memmove(c, c + 8, strlen(c + 8) + 1);
+    }
+    if (rebuild && strlen(cmd8) + 9 < sizeof cmd8) strcat(cmd8, " --fresh");
+    los_delete_file(sj);                               /* a build cut short never looks finished */
+    printf("launcher: build: %s\n", cmd8);
+    fflush(stdout);
+    r = build_cli(cmd8, work8);
+    if (r != 0) return r;
+    {
+        char from[1300];
+        printf("progress 0.999 Installing the game\n");
+        fflush(stdout);
+        snprintf(from, sizeof from, "%s%cCaelumGame" LOS_EXE, work8, LOS_SEP);
+        if (!los_copy_file(from, game)) {
+            printf("The game was built, but CaelumGame could not be copied next to Caelum (error %lu).\n",
+                   los_last_error());
+            return 1;
+        }
+        snprintf(from, sizeof from, "%s%cCaelumGame.build.json", work8, LOS_SEP);
+        if (!los_copy_file(from, sj)) {                /* the stamp last: written only once the game is in place */
+            printf("The game was built, but its build stamp could not be written (error %lu).\n", los_last_error());
+            return 1;
+        }
+    }
+    if (rebuild) {
+        pso_cfg_load(s_ini);
+        pso_cfg_set("builder.rebuild", "0");
+        pso_cfg_save();
+    }
+    printf("progress 1 Built\n");
+    fflush(stdout);
+    return 0;
+}
 #endif
 
 int launcher_boot(void) {
-    char* slash;
     int (*probe)(const char*, char*, int, char*, int, char*, int);
     int (*run)(const char*, const char*, const char*);
     void* dll;
     char id[8], title[96], err[256];
-    const char* env_dll = getenv("PSO_GFX");
 
     /* a player does not want a console behind the launcher (PSO_CONSOLE=1 keeps it for bug reports) */
     if (!getenv("PSO_CONSOLE")) los_hide_console();
-    los_exe_path(s_exe_dir, sizeof s_exe_dir);
-    slash = strrchr(s_exe_dir, LOS_SEP);
-    if (slash) *slash = 0;
-    snprintf(s_ini, sizeof s_ini, "%s%ccaelum.ini", s_exe_dir, LOS_SEP);
-    {   /* the settings file was pso_recomp.ini before 2026-11-29: an existing one becomes caelum.ini (once) */
-        char legacy[1100];
-        snprintf(legacy, sizeof legacy, "%s%cpso_recomp.ini", s_exe_dir, LOS_SEP);
-        if (!los_file_exists(s_ini) && los_file_exists(legacy) && !los_rename(legacy, s_ini))
-            snprintf(s_ini, sizeof s_ini, "%s", legacy);   /* cannot rename (read-only folder): keep using the old file */
-    }
+    resolve_dirs();
     if (!getenv("PSO_CONSOLE")) {
         /* no console: keep the run's messages (and any crash trace) in caelum.log next to the exe */
         char logp[1200];
@@ -398,12 +619,12 @@ int launcher_boot(void) {
             for (const char* q = cd; *q && n + 1 < sizeof tag; q++)
                 tag[n++] = (*q == '\\' || *q == '/' || *q == ':') ? '_' : *q;
             tag[n] = 0;
-            snprintf(logp, sizeof logp, "%s%ccaelum_%s.log", s_exe_dir, LOS_SEP, tag);
+            snprintf(logp, sizeof logp, "%s%ccaelum_%s.log", s_data_dir, LOS_SEP, tag);
         } else {
 #ifdef CAELUM_LAUNCHER
-            snprintf(logp, sizeof logp, "%s%ccaelum_launcher.log", s_exe_dir, LOS_SEP);
+            snprintf(logp, sizeof logp, "%s%ccaelum_launcher.log", s_data_dir, LOS_SEP);
 #else
-            snprintf(logp, sizeof logp, "%s%ccaelum.log", s_exe_dir, LOS_SEP);
+            snprintf(logp, sizeof logp, "%s%ccaelum.log", s_data_dir, LOS_SEP);
 #endif
         }
         /* truncate once, then append-only for both streams: each write lands at the current end of the file, so
@@ -413,51 +634,31 @@ int launcher_boot(void) {
          * and a failed freopen closes stdout - every later printf then crashed the program (found 2026-11-23) */
         los_redirect_log(logp);
     }
-    snprintf(s_dll, sizeof s_dll, "%s", (env_dll && env_dll[0]) ? env_dll : "");
-    if (!s_dll[0]) {
-        /* next to the exe (the staged player folder), else where the build trees keep it: this exe may be the one in
-         * caelum\build_o1s, with the renderer built in caelum\build_aurora\extra */
-#define S LOS_SEP_STR
-        static const char* const where[] = {"%s" S LOS_GFX_LIB, "%s" S ".." S "build_aurora" S "extra" S LOS_GFX_LIB,
-                                            "%s" S ".." S ".." S "build_aurora" S "extra" S LOS_GFX_LIB,
-                                            "%s" S ".." S "caelum" S "build_aurora" S "extra" S LOS_GFX_LIB};
-#undef S
-        size_t i;
-        for (i = 0; i < sizeof where / sizeof where[0]; i++) {
-            snprintf(s_dll, sizeof s_dll, where[i], s_exe_dir);
-            if (los_file_exists(s_dll)) break;
-            s_dll[0] = 0;
-        }
-        if (!s_dll[0]) snprintf(s_dll, sizeof s_dll, "%s%c" LOS_GFX_LIB, s_exe_dir, LOS_SEP);
-    }
-
-    {
-        char why[600];
-        dll = los_dlopen(s_dll, why, sizeof why);
-        if (!dll) {
-            char text[2000];
-            snprintf(text, sizeof text,
-                     LOS_GFX_LIB " (the renderer and launcher) could not be loaded.\n\nTried: %s\n%s\n\n"
-                     "Keep the Caelum program together with the other files of its folder.", s_dll, why);
-            los_msg(text);
-            return 0;
-        }
-    }
-    probe = (int (*)(const char*, char*, int, char*, int, char*, int))los_dlsym(dll, "pso_disc_probe");
-    s_disc_probe = probe;
-    bind_mods(dll);
-    run = (int (*)(const char*, const char*, const char*))los_dlsym(dll, "pso_launcher_run");
-    g_pso_disc_api.open = (void* (*)(const char*))los_dlsym(dll, "pso_disc_open");
-    g_pso_disc_api.read = (int (*)(void*, unsigned long long, void*, unsigned))los_dlsym(dll, "pso_disc_read");
-    g_pso_disc_api.size = (unsigned long long (*)(void*))los_dlsym(dll, "pso_disc_size");
-    g_pso_disc_api.close = (void (*)(void*))los_dlsym(dll, "pso_disc_close");
-    if (!probe || !run || !g_pso_disc_api.open || !g_pso_disc_api.read) {
-        los_msg(LOS_GFX_LIB " is from an older build (no launcher / disc functions).");
-        return 0;
-    }
+    dll = load_renderer(0);
+    if (!dll) return 0;
+    probe = s_disc_probe;
+    run = s_run;
 
     pso_cfg_load(s_ini);
     snprintf(s_disc, sizeof s_disc, "%s", pso_cfg_get("general.disc", ""));
+
+    {   /* --game=<image> (CAELUM_DISC; RecompLauncher passes the player's disc): this run only, no dialog, not saved.
+         * The game exe started from here inherits the variable and so reads the same image. */
+        const char* given = getenv("CAELUM_DISC");
+        if (given && given[0]) {
+            snprintf(s_disc, sizeof s_disc, "%s", given);
+            if (!probe(s_disc, id, sizeof id, title, sizeof title, err, sizeof err) || !is_pso_ep3(id)) {
+                PsoDiscInfo why;
+                char reason[512];
+                pso_disc_identify(&g_pso_disc_api, s_disc, &why, NULL, NULL);
+                pso_disc_describe(&why, reason, sizeof reason);
+                fprintf(stderr, "launcher: --game %s: %s\n", s_disc, reason);
+                los_msg(reason[0] ? reason : "The disc image given with --game is not Phantasy Star Online Episode III.");
+                s_exit_code = 2;
+                return 0;
+            }
+        }
+    }
 
     /* a saved disc that is gone or no longer opens is treated like a first launch */
     if (!s_disc[0] || !los_file_exists(s_disc) || !probe(s_disc, id, sizeof id, title, sizeof title, err, sizeof err)) {
@@ -580,16 +781,16 @@ int launcher_boot(void) {
          * Explicit private replay folders remain logical-slot overrides. */
         const int swap = pso_cfg_get_int("misc.swap_memory_cards", 0) != 0;
         char p[1200];
-        snprintf(p, sizeof p, "%s%csaves", s_exe_dir, LOS_SEP);
+        snprintf(p, sizeof p, "%s%csaves", s_data_dir, LOS_SEP);
         los_make_dir(p);
         const char* cd = getenv("PSO_CARD_DIR");        /* --card-dir <folder> (main.c) */
         if (swap && cd && (!strcmp(cd, "card_a") || !strcmp(cd, "card_b"))) cd = NULL;
         if (cd && cd[0]) {
             const int absolute = cd[1] == ':' || cd[0] == '\\' || cd[0] == '/';
             if (absolute) snprintf(p, sizeof p, "%s", cd);
-            else snprintf(p, sizeof p, "%s%csaves%c%s", s_exe_dir, LOS_SEP, LOS_SEP, cd);
+            else snprintf(p, sizeof p, "%s%csaves%c%s", s_data_dir, LOS_SEP, LOS_SEP, cd);
         } else {
-            snprintf(p, sizeof p, "%s%csaves%c%s", s_exe_dir, LOS_SEP, LOS_SEP, swap ? "card_b" : "card_a");
+            snprintf(p, sizeof p, "%s%csaves%c%s", s_data_dir, LOS_SEP, LOS_SEP, swap ? "card_b" : "card_a");
         }
         los_make_dir(p);
         const int testing = pso_cfg_get_int("mods.testing", 0) != 0;   /* Mod Testing mode (testing_card_copy) */
@@ -604,7 +805,7 @@ int launcher_boot(void) {
             char b[1200];
             const char* replay_b=getenv("PSO_CARD_B_DIR");
             if(replay_b && replay_b[0]) snprintf(b,sizeof b,"%s",replay_b);
-            else snprintf(b, sizeof b, "%s%csaves%c%s", s_exe_dir, LOS_SEP, LOS_SEP, swap ? "card_a" : "card_b");
+            else snprintf(b, sizeof b, "%s%csaves%c%s", s_data_dir, LOS_SEP, LOS_SEP, swap ? "card_a" : "card_b");
             los_make_dir(b);
             if (testing) {
                 char copy[1200];
