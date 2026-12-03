@@ -10,6 +10,8 @@ Rendering goes through a patched copy of [Aurora](https://github.com/encounter/a
 
 **No game files are included. You need your own disc image of the game.** All 3 regional versions (PAL, USA, Japan) of the game will work.
 
+To create your own mods for Caelum, check out the [Caelum Modkit](https://github.com/theanine3D/Caelum-Modkit)
+.
 Need help with the game? Or looking for a place to share your Caelum modding projects? Join the Caelum community on [Discord](https://discord.gg/j58wXpf2Ru)!
 
 ## Features
@@ -115,7 +117,7 @@ your device keeps up. Reports from real devices are welcome.
 ## Mods
 
 Caelum loads modpacks: single ZIP files that replace game files, add textures or change card data. Creating them is
-easiest with the **Caelum Modkit** (a separate application for Windows and Linux): open your own disc, make your
+easiest with the **[Caelum Modkit](https://github.com/theanine3D/Caelum-Modkit)** (a separate application for Windows and Linux): open your own disc, make your
 changes (models, scenes, textures, audio, text, cards, quests) and press **Build Modpack**.
 
 ### Mod installation
