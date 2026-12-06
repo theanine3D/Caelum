@@ -15,7 +15,7 @@ To create your own mods for Caelum, check out the [Caelum Modkit](https://github
 Need help with the game? Or looking for a place to share your Caelum modding projects? Join the Caelum community on [Discord](https://discord.gg/j58wXpf2Ru)!
 
 ## Features
-
+You can watch the [release trailer](https://www.youtube.com/watch?v=a3FmbNO5Uq8) to see some of these features in action:
 - Plays all three releases of the game from the player's own disc, built once on the player's PC
 - Widescreen with per-element UI anchoring, or the original 4:3
 - Framerate unlock (60, 120, 144 fps or unlimited) with frame interpolation (the game itself runs at 30 ticks per second)
