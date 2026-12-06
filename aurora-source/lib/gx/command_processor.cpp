@@ -1225,8 +1225,12 @@ static void push_gx_draw(GXPrimitive prim, GXVtxFmt fmt, u16 vtxCount, gfx::Rang
     const auto& v = state.renderViewport;
     gfx::pso_post_aa::note_depth_draw(pso_light_debug::g_scope == 1, vtxCount);
     if (tw > 0 && th > 0 && v.width > 0.f && v.height > 0.f) {
-      gfx::pso_post_aa::note_world_proj(state.proj.m0.x() * pso_wide_factor(), state.proj.m1.y(), state.proj.m2.z(),
-                                        state.proj.m2.w(), v.left / tw, v.top / th, (v.left + v.width) / tw,
+      // The projection the depth was drawn with: under frame interpolation the zoom is blended (shader_info.cpp).
+      // This tick's projection rebuilt the blended depth at the wrong field of view, and the false occlusion it
+      // found darkened additive glows on every blended present (city door lights flickering in the talk camera).
+      const auto proj = pso_interp::projection(state.proj);
+      gfx::pso_post_aa::note_world_proj(proj.m0.x() * pso_wide_factor(), proj.m1.y(), proj.m2.z(),
+                                        proj.m2.w(), v.left / tw, v.top / th, (v.left + v.width) / tw,
                                         (v.top + v.height) / th);
       // contact shadows: the scene light, from the game's light state (GAME_LIGHT_PARAMS 0x8049AAC0: the three
       // floats at +0xC are the scene light's direction in view space, pointing away from the light; GX light 0 of an

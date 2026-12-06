@@ -1,25 +1,41 @@
-// caelum.rc - Windows resources of the player executable (Caelum.exe): icon and version info.
-// Icon id 1 is also the window icon (pso_gfx.c sets SDL_HINT_WINDOWS_INTRESOURCE_ICON).
+// caelum.rc - Windows resources of the player executables (Caelum.exe and CaelumGame.exe): icon, version info and
+// application manifest. Icon id 1 is also the window icon (pso_gfx.c sets SDL_HINT_WINDOWS_INTRESOURCE_ICON).
+// The version comes from caelum_version.h (tools/caelum_release/release.py writes it from the release version).
 #include <winver.h>
+#include "caelum_version.h"
 
 1 ICON "caelum.ico"
 
+1 24 "caelum.manifest"   // RT_MANIFEST, CREATEPROCESS_MANIFEST_RESOURCE_ID
+
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION CAELUM_VER_RC
+PRODUCTVERSION CAELUM_VER_RC
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "FileDescription", "Caelum"
-      VALUE "ProductName", "Caelum"
+      VALUE "CompanyName", "Theanine3D"
+#ifdef CAELUM_LAUNCHER_RES
+      VALUE "FileDescription", "Caelum launcher"
       VALUE "InternalName", "Caelum"
       VALUE "OriginalFilename", "Caelum.exe"
-      VALUE "FileVersion", "1.0.0.0"
-      VALUE "ProductVersion", "1.0.0.0"
+#else
+      VALUE "FileDescription", "Caelum game"
+      VALUE "InternalName", "CaelumGame"
+      VALUE "OriginalFilename", "CaelumGame.exe"
+#endif
+      VALUE "ProductName", "Caelum"
+      VALUE "LegalCopyright", "Theanine3D. Licensed under the GNU GPL v3."
+      VALUE "Comments", "Free, open-source software. Source code: see README.md."
+      VALUE "FileVersion", CAELUM_VER_STR
+      VALUE "ProductVersion", CAELUM_VER_STR
     END
   END
   BLOCK "VarFileInfo"

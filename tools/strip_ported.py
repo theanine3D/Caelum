@@ -149,7 +149,7 @@ def main():
     chunks, out, stamp = a[0:3]
     os.makedirs(out, exist_ok=True)
 
-    files = sorted(glob.glob(os.path.join(chunks, 'chunk_*.c')))
+    files = sorted(glob.glob(os.path.join(glob.escape(chunks), 'chunk_*.c')))   # escape: a "[" in the install path
     texts, succ, refs = {}, {}, {}   # succ: within the function; refs: everything the instruction can lead to
     for path in files:
         s = open(path, encoding='utf-8', newline='').read().replace('\r\n', '\n')

@@ -5,7 +5,8 @@
     python caelum_update.py apply    --dir <install> --wait-pid N [--relaunch]
 
 check     asks the GitHub API for the newest release (GET <api>, default the Caelum repository's releases/latest) and
-          compares its tag with the installed version (builder/release.json "version"). Also tidies what an earlier
+          compares its tag with the installed version (builder/release.json "version"); only a newer version (by its
+          major.minor.patch numbers) is offered, never an older one, and download refuses one too. Also tidies what an earlier
           update left in <install>/update and reports its result. Prints:
             @last ok <version> | @last failed <text>      (once, after an update)
             @current <version>
@@ -79,6 +80,23 @@ def installed_version(d):
         return json.loads((d / 'builder' / 'release.json').read_text(encoding='utf-8')).get('version', 'dev')
     except (OSError, ValueError):
         return 'dev'
+
+
+def version_key(v):
+    """(major, minor, patch) of a release tag or version such as v1.0.2 / 1.0.2; None when it is not one"""
+    import re
+    m = re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)', (v or '').strip())
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def is_newer(tag, cur):
+    """whether release tag is newer than the installed version. Only a newer release is offered: a build ahead of the
+    published release (a test build, a release not uploaded yet) must not be "updated" back to the older one. Tags
+    that are not plain versions fall back to "different means newer"."""
+    t, c = version_key(tag), version_key(cur)
+    if t is None or c is None:
+        return bool(tag) and tag != cur
+    return t > c
 
 
 def arch_tokens():
@@ -164,6 +182,8 @@ def check(d, api):
     a = pick_asset(rel.get('assets', []))
     if not tag or tag == cur:
         out('update', 'none', 'up to date')
+    elif not is_newer(tag, cur):
+        out('update', 'none', 'installed version is newer than ' + tag)
     elif not a:
         out('update', 'none', 'no download for this platform in ' + tag)
     else:
@@ -226,6 +246,9 @@ def download(d, api):
     if not rel:
         return fail('download', 'no release published')
     tag, a = rel.get('tag_name', ''), pick_asset(rel.get('assets', []))
+    cur = installed_version(d)
+    if cur != 'dev' and not is_newer(tag, cur):
+        return fail('download', f'the installed version {cur} is not older than the release {tag}')
     if not a:
         return fail('download', 'the release has no download for this platform')
     size = int(a.get('size', 0))

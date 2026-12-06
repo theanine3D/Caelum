@@ -471,6 +471,34 @@ AuroraWindowSize get_window_size() {
       fb_h = fitH;
     }
   }
+  if (g_frameBufferScale > 0.f) {
+    // PSO recomp patch (Caelum issue #1): a high internal resolution in a wide window (10x at 16:9 is 8533x4800)
+    // went past the adapter's largest 2D texture, and creating the render targets crashed the game at once - and on
+    // every launch after, as the setting is saved. Shrink to the largest size that fits, keeping the aspect.
+    uint32_t maxDim = 8192;   // WebGPU's guaranteed minimum, until the device exists
+    if (webgpu::g_device) {
+      wgpu::Limits limits{};
+      webgpu::g_device.GetLimits(&limits);
+      if (limits.maxTextureDimension2D >= 2048 &&
+          limits.maxTextureDimension2D != WGPU_LIMIT_U32_UNDEFINED)
+        maxDim = limits.maxTextureDimension2D;
+    }
+    const int biggest = std::max(fb_w, fb_h);
+    if (biggest > static_cast<int>(maxDim)) {
+      const double k = static_cast<double>(maxDim) / static_cast<double>(biggest);
+      const int w = std::clamp(static_cast<int>(fb_w * k), 1, static_cast<int>(maxDim));
+      const int h = std::clamp(static_cast<int>(fb_h * k), 1, static_cast<int>(maxDim));
+      static int lastW = 0, lastH = 0;
+      if (w != lastW || h != lastH) {
+        lastW = w;
+        lastH = h;
+        Log.warn("Internal resolution {}x{} exceeds the GPU's texture limit ({}); using {}x{}", fb_w, fb_h, maxDim, w,
+                 h);
+      }
+      fb_w = w;
+      fb_h = h;
+    }
+  }
 
   const float scale = SDL_GetWindowDisplayScale(g_window);
   return {

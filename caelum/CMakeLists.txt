@@ -199,11 +199,22 @@ if(WIN32)
     else()
         find_program(PSO_WINDRES NAMES windres REQUIRED)
     endif()
+    # icon, version info (res/caelum_version.h) and manifest. Two objects from one caelum.rc: caelum_res.o for the game
+    # exe (a release ships it to the builder, which links CaelumGame.exe) and caelum_launcher_res.o for Caelum.exe, so
+    # each exe's OriginalFilename / description match its own file
+    set(PSO_RES_DEPS "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum.rc" "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum.ico"
+        "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum_version.h" "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum.manifest")
     set(PSO_RES_OBJ "${CMAKE_CURRENT_BINARY_DIR}/caelum_res.o")
     add_custom_command(OUTPUT "${PSO_RES_OBJ}"
         COMMAND "${PSO_WINDRES}" -O coff -i caelum.rc -o "${PSO_RES_OBJ}"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/res"
-        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum.rc" "${CMAKE_CURRENT_SOURCE_DIR}/res/caelum.ico"
+        DEPENDS ${PSO_RES_DEPS}
+        VERBATIM)
+    set(PSO_LAUNCHER_RES_OBJ "${CMAKE_CURRENT_BINARY_DIR}/caelum_launcher_res.o")
+    add_custom_command(OUTPUT "${PSO_LAUNCHER_RES_OBJ}"
+        COMMAND "${PSO_WINDRES}" -O coff -DCAELUM_LAUNCHER_RES -i caelum.rc -o "${PSO_LAUNCHER_RES_OBJ}"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/res"
+        DEPENDS ${PSO_RES_DEPS}
         VERBATIM)
     target_sources(caelum_game PRIVATE "${PSO_RES_OBJ}")
 endif()
@@ -222,7 +233,12 @@ target_include_directories(caelum_launcher PRIVATE "${PSO_SRC}/runtime" "${PSO_S
 set_target_properties(caelum_launcher PROPERTIES OUTPUT_NAME CaelumLauncher)
 if(WIN32)
     target_link_libraries(caelum_launcher PRIVATE comdlg32 shell32)
-    target_sources(caelum_launcher PRIVATE "${PSO_RES_OBJ}")
+    target_sources(caelum_launcher PRIVATE "${PSO_LAUNCHER_RES_OBJ}")
+    # no symbol table / debug sections in the shipped launcher: an unstripped MinGW exe carries them as an "overlay"
+    # and odd section names, which antivirus heuristics read as packing (Evo-gen false positives, 2026-12-05)
+    if(NOT MSVC)
+        target_link_options(caelum_launcher PRIVATE -s)
+    endif()
 endif()
 
 if(WIN32)

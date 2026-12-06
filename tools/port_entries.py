@@ -45,7 +45,7 @@ if os.path.exists(_extra):
             addrs.append(int(_ln[0], 16))
 
 files = {}
-for path in glob.glob(os.path.join(CHUNKS, 'chunk_*.c')):
+for path in glob.glob(os.path.join(glob.escape(CHUNKS), 'chunk_*.c')):   # escape: a "[" in the install path
     m = re.search(r'_([0-9A-Fa-f]{8})\.c$', path)
     files[int(m.group(1), 16)] = path
 starts = sorted(files)

@@ -65,7 +65,7 @@ Tabs Video / Audio / Network / Misc; the list of a tab scrolls (mouse wheel). Ro
 | Video | Window size (windowed) | video.width / video.height | live |
 | Video | Unlock framerate (Off (30 fps) / Unlimited (default) / 60 / 120 / 144 fps) | video.unlock_fps | interpolated presentation; the simulation stays at 30 Hz |
 | Video | Show FPS (title bar; off = just "ReRoll") | video.show_stats | next frame |
-| Video | Internal resolution (Auto, 1x..12x of the GameCube frame buffer) | video.internal_scale | live (`VISetFrameBufferScale`) |
+| Video | Internal resolution (Auto, 1x..12x of the GameCube frame buffer; shrunk to the GPU's largest texture size when a wide window would exceed it) | video.internal_scale | live (`VISetFrameBufferScale`) |
 | Video | Post-processing: Bloom, Bloom brightness, Depth of field | video.bloom / .bloom_brightness / .dof | placeholders |
 | Audio | Master volume (0..100 %) | audio.master_volume | game start (PSO_AUDIO_VOL) |
 | Audio | Mute audio when in background | audio.mute_in_background | game start |
