@@ -759,6 +759,95 @@ inline bool objects_enabled() {
   return on;
 }
 inline bool g_lastLooseReject = false;   // object_vertices: this piece's loose partner had another shape
+// Shape check with rotation (2026-12-06, recording playerstutter): the shape check compares each vertex's offset from
+// the piece's centre with its partner's. A character turning round (walking left, then right) rotates every piece of
+// its body 30-90 degrees in one tick, so the offsets differed by half the piece size or more and nearly every piece
+// of the player failed the check: each was drawn as it is, and the per-character fallback drew the whole player at
+// the tick's pose - a visible jump at every turn, start and stop. A piece that only rotated is the same piece: its
+// shape error is now what is left after the best rotation (Horn's quaternion method, 4x4 Jacobi), for rotations up to
+// 120 degrees (a mirrored twin - hair strips - is a 180-degree flip at most and stays apart). A blink deforms the
+// eyelid and still fails. Add the offsets of each vertex pair (current piece, last tick's partner) with add(), then
+// rms_after_rotation(). PSO_INTERP_SHAPE_ROTATE=0: offsets only (the old check).
+struct RigidFit {
+  double s[3][3] = {};    // sum of prev offset (row) x current offset (column)
+  double cc = 0, pp = 0;  // sums of squared offset lengths
+  void add(const double c[3], const double p[3]) {
+    for (int a = 0; a < 3; a++)
+      for (int b = 0; b < 3; b++) s[a][b] += p[a] * c[b];
+    cc += c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
+    pp += p[0] * p[0] + p[1] * p[1] + p[2] * p[2];
+  }
+  // RMS distance left after rotating last tick's offsets onto the current ones; a negative value when the best
+  // rotation turns more than maxDegrees.
+  float rms_after_rotation(size_t count, float maxDegrees, float* degreesOut = nullptr) const {
+    if (!count) return 0.f;
+    const double sxx = s[0][0], sxy = s[0][1], sxz = s[0][2], syx = s[1][0], syy = s[1][1], syz = s[1][2],
+                 szx = s[2][0], szy = s[2][1], szz = s[2][2];
+    double n[4][4] = {{sxx + syy + szz, syz - szy, szx - sxz, sxy - syx},
+                      {syz - szy, sxx - syy - szz, sxy + syx, szx + sxz},
+                      {szx - sxz, sxy + syx, -sxx + syy - szz, syz + szy},
+                      {sxy - syx, szx + sxz, syz + szy, -sxx - syy + szz}};
+    double v[4][4] = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
+    for (int sweep = 0; sweep < 24; sweep++) {   // cyclic Jacobi: n becomes diagonal, v holds the eigenvectors
+      double off = 0, diag = 0;
+      for (int a = 0; a < 4; a++) {
+        diag += n[a][a] * n[a][a];
+        for (int b = a + 1; b < 4; b++) off += n[a][b] * n[a][b];
+      }
+      if (off <= 1e-24 * (diag + 1e-30)) break;
+      for (int p = 0; p < 3; p++)
+        for (int q = p + 1; q < 4; q++) {
+          if (std::fabs(n[p][q]) < 1e-300) continue;
+          const double theta = (n[q][q] - n[p][p]) / (2.0 * n[p][q]);
+          const double t = (theta >= 0 ? 1.0 : -1.0) / (std::fabs(theta) + std::sqrt(theta * theta + 1.0));
+          const double c = 1.0 / std::sqrt(t * t + 1.0), sn = t * c;
+          for (int k = 0; k < 4; k++) {
+            const double kp = n[k][p], kq = n[k][q];
+            n[k][p] = c * kp - sn * kq; n[k][q] = sn * kp + c * kq;
+          }
+          for (int k = 0; k < 4; k++) {
+            const double pk = n[p][k], qk = n[q][k];
+            n[p][k] = c * pk - sn * qk; n[q][k] = sn * pk + c * qk;
+          }
+          for (int k = 0; k < 4; k++) {
+            const double kp = v[k][p], kq = v[k][q];
+            v[k][p] = c * kp - sn * kq; v[k][q] = sn * kp + c * kq;
+          }
+        }
+    }
+    int top = 0;
+    for (int a = 1; a < 4; a++) if (n[a][a] > n[top][top]) top = a;
+    const double qn = std::sqrt(v[0][top] * v[0][top] + v[1][top] * v[1][top] + v[2][top] * v[2][top] + v[3][top] * v[3][top]);
+    const double w = qn > 0 ? std::fabs(v[0][top]) / qn : 1.0;
+    const double degrees = 2.0 * std::acos(std::min(1.0, w)) * (180.0 / 3.14159265358979323846);
+    if (degreesOut) *degreesOut = float(degrees);
+    if (degrees > maxDegrees) return -1.f;
+    return float(std::sqrt(std::max(0.0, cc + pp - 2.0 * n[top][top]) / double(count)));
+  }
+};
+// Unique exact partner (2026-12-06, recording playerstutter): with rotation allowed, the player's hip and coat pieces
+// still failed the shape check on most ticks (they deform every tick, best rotation 40-160 degrees and still off),
+// and each failure drew the whole player at the tick's pose. The check exists to refuse a wrong partner (a mirrored
+// twin with the same texture coordinates). When the piece has exactly one exact partner (same texture coordinates,
+// texture and render pass) within reach and none of them was taken by another piece, there is no other piece it can
+// be: it is blended whatever its shape. Loose partners (texture coordinates changed) keep the check.
+// PSO_INTERP_SHAPE_UNIQUE=0: the check for every pair (as before).
+inline bool unique_exact_partner(bool exact, uint32_t candidates, uint32_t takenByOthers) {
+  static const bool off = std::getenv("PSO_INTERP_SHAPE_UNIQUE") && std::getenv("PSO_INTERP_SHAPE_UNIQUE")[0] == '0';
+  return !off && exact && candidates == 1 && takenByOthers == 0;
+}
+// test aid (PSO_INTERP_CHAR_TRACE): the last rotation_tolerant_shape call's plain error, rotation and rotated error
+inline float g_lastShapePlain = 0.f, g_lastShapeDegrees = -1.f, g_lastShapeRotated = -1.f;
+// The shape error of a pair: the plain offset difference, or - when that fails the check (more than a third of the
+// piece size + 0.3) - the error left after the best rotation of up to 120 degrees, if smaller.
+inline float rotation_tolerant_shape(float plain, float size, const RigidFit& fit, size_t count) {
+  static const bool rotateOff = std::getenv("PSO_INTERP_SHAPE_ROTATE") && std::getenv("PSO_INTERP_SHAPE_ROTATE")[0] == '0';
+  g_lastShapePlain = plain; g_lastShapeDegrees = -1.f; g_lastShapeRotated = -1.f;
+  if (rotateOff || plain <= size / 3.f + 0.3f) return plain;
+  const float rotated = fit.rms_after_rotation(count, 120.f, &g_lastShapeDegrees);
+  g_lastShapeRotated = rotated;
+  return rotated >= 0.f && rotated < plain ? rotated : plain;
+}
 // Per-character fallback (2026-11-26, recording faceflicker): the CPU-animated pieces of a character whose face
 // changes shape this tick (a blink), found before the tick is drawn (aurora_pso_interp_prescan, command_processor.cpp)
 // and keyed by a hash of their vertex bytes. They are drawn at this tick's pose, all of the character together, so no
@@ -983,6 +1072,7 @@ inline bool object_vertices(uint32_t fmt, uint32_t prim, uint32_t vtxCount, uint
     const bool view = (p.cx - cur.cx) * (p.cx - cur.cx) + (p.cy - cur.cy) * (p.cy - cur.cy) + (p.cz - cur.cz) * (p.cz - cur.cz) <
                       dx * dx + dy * dy + dz * dz;   // the closer reading of where it was, as dist()
     double sum = 0, shape = 0, ext = 0;
+    RigidFit fit;
     const size_t count = std::min(p.pos.size(), cur.pos.size()) / 3;
     for (size_t v = 0; v < count; v++) {
       const float* q = &p.pos[v * 3];
@@ -994,15 +1084,19 @@ inline bool object_vertices(uint32_t fmt, uint32_t prim, uint32_t vtxCount, uint
         centre[r] = view ? pc[r] : moved(p.cx, p.cy, p.cz, r);
       }
       const float cc[3] = {cur.cx, cur.cy, cur.cz};
+      double co[3], po[3];
       for (int r = 0; r < 3; r++) {
         const double d = c[r] - from[r];
-        const double s = (c[r] - cc[r]) - (from[r] - centre[r]);
-        sum += d * d; shape += s * s; ext += (c[r] - cc[r]) * (c[r] - cc[r]);
+        co[r] = double(c[r]) - cc[r];
+        po[r] = double(from[r]) - centre[r];
+        const double s = co[r] - po[r];
+        sum += d * d; shape += s * s; ext += co[r] * co[r];
       }
+      fit.add(co, po);
     }
     const double nv = count ? double(count) : 1.0;
-    *shapeErr = float(std::sqrt(shape / nv));
     *size = float(std::sqrt(ext / nv));
+    *shapeErr = rotation_tolerant_shape(float(std::sqrt(shape / nv)), *size, fit, count);
     return float(sum / nv);
   };
   Piece* best = nullptr;
@@ -1017,16 +1111,19 @@ inline bool object_vertices(uint32_t fmt, uint32_t prim, uint32_t vtxCount, uint
     } else {
       float bestCost = 1e30f, bestShape = 0.f, bestSize = 0.f, centreBest = 1e30f;
       Piece* byCentre = nullptr;
+      uint32_t candidates = 0, taken = 0;
       for (auto& p : it->second) {
-        if (p.usedIn == g_presentId || p.pos.size() != cur.pos.size()) continue;
+        if (p.pos.size() != cur.pos.size()) continue;
         const float d = dist(p);
         if (d >= bestD) continue;
+        if (p.usedIn == g_presentId) { taken++; continue; }   // taken by another piece within reach
+        candidates++;
         if (d < centreBest) { centreBest = d; byCentre = &p; }
         float shape = 0.f, size = 0.f;
         const float cost = vertexCost(p, &shape, &size);
         if (cost < bestCost) { bestCost = cost; best = &p; bestShape = shape; bestSize = size; }
       }
-      if (best && bestShape > bestSize / 3.f + 0.3f) {
+      if (best && bestShape > bestSize / 3.f + 0.3f && !unique_exact_partner(true, candidates, taken)) {
         if (shapeTrace) std::fprintf(stdout, "  [interp-shape] present %u piece %u vertices at (%.1f %.1f %.1f): no partner (shape off by %.2f, size %.2f)\n",
                                      g_presentId, unsigned(cur.pos.size() / 3), cur.cx, cur.cy, cur.cz, bestShape, bestSize);
         ++g_statObjMiss;

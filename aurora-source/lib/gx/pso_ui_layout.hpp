@@ -2115,6 +2115,11 @@ inline void anchor_announcement_text(const std::vector<Element>& items,Result& r
     }
     for(size_t k:line)done[k]=1;
     if(!alone||line.size()<2)continue;
+    // A chat balloon's text and name tag (drawn under TChatBalloon_Render) keep the anchor anchor_chat_bubbles gave them
+    // (2026-12-06, recording nametagoffset: in the lobby the C-stick turned a balloon into the left margin; its name tag
+    // started at x 49 and went Left here, away from the Center balloon - the "near a bubble" test below only knew
+    // balloons by their texcoords, and none of this balloon's tiles matched them).
+    if(std::any_of(line.begin(),line.end(),[&](size_t k){return chat_balloon_piece(items[k]);}))continue;
     bool oneLine=true;   // every glyph on the first one's row
     float x0=g.box.x0;
     for(size_t k:line){if(std::fabs(items[k].box.y0-g.box.y0)>.75f||std::fabs(items[k].box.y1-g.box.y1)>.75f)oneLine=false;
@@ -2145,7 +2150,8 @@ inline void anchor_announcement_text(const std::vector<Element>& items,Result& r
       // stays with its bubble (anchor_chat_bubbles)
       Rect box=items[line[0]].box;for(size_t k:line)box=combine(box,items[k].box);
       const Rect near{box.x0-8,box.y0-8,box.x1+8,box.y1+8};
-      if(std::any_of(items.begin(),items.end(),[&](const Element& b){return b.chatBubble&&b.context==g.context&&overlap_area(near,b.box)>0;}))
+      if(std::any_of(items.begin(),items.end(),[&](const Element& b){
+           return (b.chatBubble||chat_balloon_piece(b))&&b.context==g.context&&overlap_area(near,b.box)>0;}))
         continue;
       for(size_t k:line)result.anchors[k]=Left;
     }else for(size_t k:line)result.anchors[k]=Center;

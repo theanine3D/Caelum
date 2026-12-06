@@ -2897,9 +2897,10 @@ extern "C" void aurora_pso_interp_profile_end(){aurora::gx::pso_interp_profile::
 // among blended hair and head they came apart (streaks, a dark mark at the eye) for one frame. Found here first, the
 // whole character - the run of pieces around them in draw order, near them in space - is drawn at this tick's pose
 // in every present of the tick (pso_interp::g_nativePieces). The matching follows object_vertices (draw order, one
-// partner each, identity = texture coordinates + texture + render pass): a piece is drawn unblended when its partner's
-// shape differs, and - what a blink actually does - when the same piece was drawn last tick in another render pass
-// (BP 0x40 Z mode / 0x41 blend): object_vertices has no partner for it then. PSO_INTERP_CHAR_NATIVE=0: off;
+// partner each, identity = texture coordinates + texture + render pass): the character is marked when one of its
+// pieces was drawn last tick in another render pass (BP 0x40 Z mode / 0x41 blend) - what a blink actually does;
+// object_vertices has no partner for it then. A partner whose shape differs no longer marks it (2026-12-06, see the
+// shape check below). PSO_INTERP_CHAR_NATIVE=0: off;
 // PSO_INTERP_CHAR_TRACE=1: each character found, the scan's decisions and the pieces the draw rejects.
 namespace {
 // 2026-11-26 (city inner view, ~3.8 ms per tick before): positions live in one flat buffer per tick (posAt: offset,
@@ -3148,12 +3149,13 @@ extern "C" void aurora_pso_interp_prescan(const void* fifo, unsigned size, const
     std::sort(loose.begin(), loose.end());
     loose.erase(std::unique(loose.begin(), loose.end()), loose.end());
   };
-  std::vector<uint32_t> changed;
+  std::vector<uint32_t> changed, looseFails;
   std::vector<uint8_t> used(sPsoPrescanPrev.size(), 0);   // one partner per piece, as usedIn in object_vertices
   // closest-vertex cost of a pair, with the shape disagreement and the piece's size (as vertexCost)
   const auto pairCost = [&](const PsoPrescanPiece& c, const PsoPrescanPiece& p, float dm, float dv, float* shapeOut, float* sizeOut) {
     const bool view = dv < dm;
     double sum = 0, shape = 0, ext = 0;
+    pso_interp::RigidFit fit;   // a piece that only rotated (a turning body) keeps its partner, as in object_vertices
     const size_t count = c.count;
     const float* cpos = curPos + c.posAt;
     const float pcen[3] = {view ? p.cx : moved(p.cx, p.cy, p.cz, 0), view ? p.cy : moved(p.cx, p.cy, p.cz, 1),
@@ -3161,15 +3163,19 @@ extern "C" void aurora_pso_interp_prescan(const void* fifo, unsigned size, const
     const float ccen[3] = {c.cx, c.cy, c.cz};
     for (size_t v = 0; v < count; v++) {
       const float* q = prevPos + p.posAt + v * 3;
+      double co[3], po[3];
       for (int r = 0; r < 3; r++) {
         const float from = view ? q[r] : moved(q[0], q[1], q[2], r);
         const double dd = cpos[v * 3 + r] - from;
-        const double s = (cpos[v * 3 + r] - ccen[r]) - (from - pcen[r]);
-        sum += dd * dd; shape += s * s; ext += double(cpos[v * 3 + r] - ccen[r]) * (cpos[v * 3 + r] - ccen[r]);
+        co[r] = double(cpos[v * 3 + r]) - ccen[r];
+        po[r] = double(from) - pcen[r];
+        const double s = co[r] - po[r];
+        sum += dd * dd; shape += s * s; ext += co[r] * co[r];
       }
+      fit.add(co, po);
     }
-    *shapeOut = float(std::sqrt(shape / count));
     *sizeOut = float(std::sqrt(ext / count));
+    *shapeOut = pso_interp::rotation_tolerant_shape(float(std::sqrt(shape / count)), *sizeOut, fit, count);
     return float(sum / count);
   };
   for (uint32_t i = 0; i < cur.size(); i++) {
@@ -3181,23 +3187,28 @@ extern "C" void aurora_pso_interp_prescan(const void* fifo, unsigned size, const
     bool decided = false;
     for (int pass = 0; pass < 2 && !decided; pass++) {
       int best = -1;
-      float bestCost = 1e30f, bestShape = 0, bestSize = 0;
+      float bestCost = 1e30f, bestShape = 0, bestSize = 0, bestPlain = 0, bestDeg = -1, bestRot = -1;
+      uint32_t cands = 0, usedSkipped = 0;
       if (pass == 1) looseCandidates(c);
       int32_t chain = pass == 0 ? byIdent.first(c.ident) : -1;
       for (size_t q = 0;; q++) {
         uint32_t j;
         if (pass == 0) { if (chain < 0) break; j = uint32_t(chain); chain = byIdent.next[chain]; }
         else { if (q >= loose.size()) break; j = loose[q]; }
-        if (used[j]) continue;
         const auto& p = sPsoPrescanPrev[j];
         if (p.group != c.group || (pass == 0 && p.ident != c.ident)) continue;
         const float mx = prevMoved[j * 3], my = prevMoved[j * 3 + 1], mz = prevMoved[j * 3 + 2];
         const float dm = (mx - c.cx) * (mx - c.cx) + (my - c.cy) * (my - c.cy) + (mz - c.cz) * (mz - c.cz);
         const float dv = (p.cx - c.cx) * (p.cx - c.cx) + (p.cy - c.cy) * (p.cy - c.cy) + (p.cz - c.cz) * (p.cz - c.cz);
         if (std::min(dm, dv) >= (pass == 0 ? 64.f : 16.f)) continue;
+        if (used[j]) { usedSkipped++; continue; }   // taken by another piece within reach
         float shape = 0, size = 0;
         const float cost = pairCost(c, p, dm, dv, &shape, &size);
-        if (cost < bestCost) { bestCost = cost; best = int(j); bestShape = shape; bestSize = size; }
+        cands++;
+        if (cost < bestCost) {
+          bestCost = cost; best = int(j); bestShape = shape; bestSize = size;
+          bestPlain = pso_interp::g_lastShapePlain; bestDeg = pso_interp::g_lastShapeDegrees; bestRot = pso_interp::g_lastShapeRotated;
+        }
       }
       if (best < 0) {
         // no exact partner: the same piece drawn in another render pass last tick (a blink draws the eye pieces with
@@ -3213,12 +3224,38 @@ extern "C" void aurora_pso_interp_prescan(const void* fifo, unsigned size, const
             const float dm = (mx - c.cx) * (mx - c.cx) + (my - c.cy) * (my - c.cy) + (mz - c.cz) * (mz - c.cz);
             if (std::min(dm, dv) < 64.f) { passChanged = true; break; }
           }
-          if (passChanged) { changed.push_back(i); why(6); decided = true; break; }
+          if (passChanged) {
+            if (trace) {
+              static unsigned shownPass = 0;
+              if (shownPass++ < 400)
+                std::fprintf(stdout, "  [interp-char] present %u: piece #%u (%u vertices at %.1f %.1f %.1f) render pass changed\n",
+                             pso_interp::g_presentId, i, c.count, c.cx, c.cy, c.cz);
+            }
+            changed.push_back(i); why(6); decided = true; break;
+          }
         }
         continue;   // no partner of this kind: the next pass
       }
       decided = true;
-      if (bestShape > bestSize / 3.f + 0.3f) { changed.push_back(i); why(pass == 0 ? 5 : 3); }   // drawn unblended
+      if (bestShape > bestSize / 3.f + 0.3f && !pso_interp::unique_exact_partner(pass == 0, cands, usedSkipped)) {   // drawn unblended
+        if (trace) {
+          static unsigned shownShape = 0;
+          if (shownShape++ < 400)
+            std::fprintf(stdout, "  [interp-char] present %u: piece #%u (%u vertices at %.1f %.1f %.1f) pass %d shape %.2f size %.2f (plain %.2f, rotation %.0f deg leaves %.2f); %u candidates, %u used\n",
+                         pso_interp::g_presentId, i, c.count, c.cx, c.cy, c.cz, pass, bestShape, bestSize, bestPlain, bestDeg, bestRot, cands, usedSkipped);
+        }
+        // 2026-12-06 (recording playerstutter): a shape failure no longer draws the whole character at the tick's pose -
+        // only this piece is drawn as it is (object_vertices). Walking and turning characters failed the check every few
+        // ticks (deforming hip and coat pieces, tiny pieces with identical twins close by, footstep triangles) and each
+        // failure made the whole body jump. A blink changes the render pass (why 6), which still marks the character.
+        // PSO_INTERP_CHAR_SHAPE=1: shape failures mark the character too (as before).
+        // A face expression changes several pieces' texture coordinates at once (playerstutter present 34: 17 head
+        // pieces, loose partners only): loose failures still mark the character when 3 or more lie together (below).
+        static const bool shapeNative = std::getenv("PSO_INTERP_CHAR_SHAPE") && std::getenv("PSO_INTERP_CHAR_SHAPE")[0] == '1';
+        if (shapeNative) changed.push_back(i);
+        else if (pass == 1) looseFails.push_back(i);
+        why(pass == 0 ? 5 : 3);
+      }
       else { used[best] = 1; why(pass == 0 ? 1 : 2); }
     }
     if (!decided) why(4);
@@ -3227,6 +3264,16 @@ extern "C" void aurora_pso_interp_prescan(const void* fifo, unsigned size, const
   // such as a foot, may lie between)
   constexpr float Radius = 15.f;
   constexpr int MaxMisses = 6;
+  // loose shape failures: only a group of 3 or more within 4 units of each other (a face changing expression) marks
+  // the character; a lone one (a footstep triangle) is just drawn as it is
+  for (const uint32_t k : looseFails) {
+    int near = 0;
+    for (const uint32_t j : looseFails) {
+      const float dx = cur[j].cx - cur[k].cx, dy = cur[j].cy - cur[k].cy, dz = cur[j].cz - cur[k].cz;
+      if (dx * dx + dy * dy + dz * dz < 16.f) near++;
+    }
+    if (near >= 3) changed.push_back(k);
+  }
   std::vector<uint8_t> mark(cur.size(), 0);
   for (const uint32_t k : changed) {
     if (mark[k]) continue;
