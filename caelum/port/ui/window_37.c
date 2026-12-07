@@ -267,11 +267,12 @@ enum {
     ANONWIN_WINDOW = 0x1C,   /* owned scroll menu window (39 entries) */
 };
 
-/** 8030C36C PSO3_TWindow_BuildScrollMenuWithScrollBottom (46 instructions). 39-entry menu. */
+/** 8030C36C PSO3_TWindow_BuildScrollMenuWithScrollBottom (46 instructions). The lobby sound-chat menu: 39 entries, plus a pack's extra sounds. */
 void port_TWindow_BuildScrollMenuWithScrollBottom(CPUState* ctx){
     u32 self=ctx->gpr[3];guest_call(ctx,PSO3_TObject_Ctor_80134A60);g_w32(ctx,self+WINDOW_VTABLE,0x80489FC8u);
-    g_w32(ctx,self+ANONWIN_WINDOW,guest_call(ctx,PSO3_TWindowMenu_Create4,G_SCROLLMENU_BOTTOM_WINDOW_VEC2,0x27));guest_call(ctx,PSO3_Object_Set74Bit100,g_u32(ctx,self+ANONWIN_WINDOW));
-    for(u32 i=0;i<0x27;++i){u32 t=guest_call(ctx,PSO3_Text_GetGroup2ViaThunk,i);guest_call(ctx,PSO3_TWindow_AddItem,g_u32(ctx,self+ANONWIN_WINDOW),t,0x66,i);}
+    const u32 rows=0x27+(u32)game_rules_sound_count();   /* + a pack's extra sound-chat sounds (game rules chat_sound) */
+    g_w32(ctx,self+ANONWIN_WINDOW,guest_call(ctx,PSO3_TWindowMenu_Create4,G_SCROLLMENU_BOTTOM_WINDOW_VEC2,rows));guest_call(ctx,PSO3_Object_Set74Bit100,g_u32(ctx,self+ANONWIN_WINDOW));
+    for(u32 i=0;i<rows;++i){u32 t=i<0x27?guest_call(ctx,PSO3_Text_GetGroup2ViaThunk,i):game_rules_sound_label(ctx,(int)i-0x27);guest_call(ctx,PSO3_TWindow_AddItem,g_u32(ctx,self+ANONWIN_WINDOW),t,0x66,i);}
     guest_call(ctx,PSO3_TWindowBase_SetFlag10,g_u32(ctx,self+ANONWIN_WINDOW));set_fpr(ctx,1,g_f32(ctx,GUEST_R2-0x2C68));set_fpr(ctx,2,g_f32(ctx,GUEST_R2-0x2C64));
     guest_call(ctx,PSO3_TWindow_SetScrollBottom,g_u32(ctx,self+ANONWIN_WINDOW));guest_call(ctx,PSO3_TWindow_LayoutEntriesScroll,g_u32(ctx,self+ANONWIN_WINDOW));
     set_fpr(ctx,1,g_f32(ctx,GUEST_R2-0x2C60));guest_call(ctx,PSO3_TWindowBase_SetPriorityAndReinsert,g_u32(ctx,self+ANONWIN_WINDOW));guest_call(ctx,PSO3_Object_Set74Bit2000,g_u32(ctx,self+ANONWIN_WINDOW));ctx->gpr[3]=self;

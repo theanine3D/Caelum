@@ -1,0 +1,3 @@
+{ 0x802C2B3Cu, port_TCCGetCardCtrl_State0_RollRewards, "PSO3_TCCGetCardCtrl_State0_RollRewards", 0 },
+{ 0x80280E10u, port_CardList_BuildSortKeys, "PSO3_CardList_BuildSortKeys", 0 },
+{ 0x8030C1E8u, port_SE_Play_Thunk8, "PSO3_SE_Play_Thunk8", 0 },

@@ -1312,18 +1312,39 @@ TEST(PsoShadowCaptureTest, ReplacesLitBlackCastersWithLightsEnabled){
   EXPECT_TRUE(hide_capture_draw(s,true,true,true));EXPECT_FALSE(hide_capture_draw(s,true,true,false));
   s.colorChannelState[0].matColor.y()=.2f;EXPECT_FALSE(hide_capture_draw(s,true,true,true));   // not black: kept
 }
-TEST(PsoShadowCaptureTest, NeverHidesOrdinaryWeaponOrDisabledReplacement){
+TEST(PsoShadowCaptureTest, NeverHidesOutsideTheCaptureOrWithoutReplacement){
   auto s=item_capture_state();EXPECT_FALSE(hide_capture_draw(s,false,true,true));
-  EXPECT_FALSE(hide_capture_draw(s,true,false,true));EXPECT_FALSE(hide_capture_draw(s,true,true,false));
+  EXPECT_FALSE(hide_capture_draw(s,false,false,true));EXPECT_FALSE(hide_capture_draw(s,true,true,false));
+  EXPECT_FALSE(hide_capture_draw(s,true,false,false));
 }
-TEST(PsoShadowCaptureTest, KeepsNonCasterMaterialsAndDepthStates){
+TEST(PsoShadowCaptureTest, KeepsNonCasterMaterials){
   auto s=item_capture_state();s.colorChannelState[0].matColor.x()=.5f;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
-  s=item_capture_state();s.colorChannelState[0].lightMask.set(0);EXPECT_FALSE(hide_capture_draw(s,true,true,true));
   s=item_capture_state();s.colorChannelConfig[0].matSrc=GX_SRC_VTX;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
-  s=item_capture_state();s.depthUpdate=false;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
-  s=item_capture_state();s.depthCompare=false;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
-  s=item_capture_state();s.depthFunc=GX_LEQUAL;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
   s=item_capture_state();s.projType=GX_ORTHOGRAPHIC;EXPECT_FALSE(hide_capture_draw(s,true,true,true));
+}
+TEST(PsoShadowCaptureTest, ReplacesEveryOffscreenBlackCasterWhateverLightsAndDepth){
+  // 2026-12-07 (play_1207_161712.q1): the Chain Sawd's parts in battle - unlit black, alpha-blended, textured, LEQUAL
+  // without depth writes, lights 1-3 enabled (mask 14; an unlit draw ignores the mask). Any opaque depth state counts too.
+  auto s=item_capture_state();s.blendMode=GX_BM_BLEND;s.blendFacSrc=GX_BL_SRCALPHA;s.blendFacDst=GX_BL_INVSRCALPHA;
+  s.depthFunc=GX_LEQUAL;s.depthUpdate=false;s.numTexGens=1;s.colorChannelState[0].matColor.w()=1.f;
+  s.colorChannelState[0].lightMask.set(1);s.colorChannelState[0].lightMask.set(2);s.colorChannelState[0].lightMask.set(3);
+  EXPECT_TRUE(hide_capture_draw(s,true,true,true));EXPECT_TRUE(hide_capture_draw(s,true,false,true));
+  EXPECT_FALSE(hide_capture_draw(s,true,true,false));
+  s.blendFacSrc=GX_BL_ONE;s.blendFacDst=GX_BL_INVSRCALPHA;EXPECT_TRUE(hide_capture_draw(s,true,true,true));
+  EXPECT_TRUE(hide_capture_draw(s,true,false,true));
+  s=item_capture_state();s.colorChannelState[0].lightMask.set(0);EXPECT_TRUE(hide_capture_draw(s,true,true,true));
+  s=item_capture_state();s.depthUpdate=false;EXPECT_TRUE(hide_capture_draw(s,true,true,true));
+  s=item_capture_state();s.depthCompare=false;EXPECT_TRUE(hide_capture_draw(s,true,true,true));
+  s=item_capture_state();s.depthFunc=GX_LEQUAL;EXPECT_TRUE(hide_capture_draw(s,true,true,true));
+  EXPECT_TRUE(hide_capture_draw(s,true,false,true));
+}
+TEST(PsoShadowCaptureTest, ReplacesFrameBufferCaptureLikeOffscreen){
+  // 2026-12-07 (play_1207_161712.q1, Drop Shadow Quality Default): the capture goes to the frame buffer; the Chain
+  // Sawd's silhouette (texture 826343E0, 5 vertices) is unlit black, opaque, LESS with depth writes, alpha .73
+  auto s=item_capture_state();s.numTexGens=1;EXPECT_TRUE(hide_capture_draw(s,true,false,true));
+  s.blendMode=GX_BM_BLEND;s.numTexGens=0;EXPECT_FALSE(hide_capture_draw(s,true,false,true));   // ground marker
+  s=item_capture_state();s.projType=GX_ORTHOGRAPHIC;EXPECT_FALSE(hide_capture_draw(s,true,false,true));
+  s=item_capture_state();s.colorChannelConfig[0].matSrc=GX_SRC_VTX;EXPECT_FALSE(hide_capture_draw(s,true,false,true));
 }
 TEST(PsoShadowCaptureTest, PreservesCharacterCasterReplacement){
   auto s=item_capture_state();s.colorChannelConfig[0].lightingEnabled=true;s.blendMode=GX_BM_BLEND;

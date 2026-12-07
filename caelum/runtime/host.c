@@ -2488,6 +2488,7 @@ u32 host_guest_call_original(CPUState* ctx, u32 addr, int nargs, const u32* args
 #include "city_ext.h"      /* caelum_cities.txt: a chapter's offline city from new scene files */
 #include "music_ext.h"     /* caelum_music.txt: jukebox price and songs, new music tracks (pso_ep3_caelum_jukebox.md) */
 #include "com_deck_ext.h"  /* caelum_com_decks.txt: COM decks changed, hidden and added (pso_ep3_caelum_com_decks_plan.md) */
+#include "game_rules_ext.h" /* caelum_game_rules.txt: pack sizes, starter cards, deck checks, card order, chat sounds (Plus) */
 #include "card_merge.h"    /* caelum_cards.bin: new cards, stock card fields and card text merged into any region's files */
 #include "sc_weapons.h"    /* caelum_sc_weapons.txt: Story Characters' default weapons (pso_ep3_caelum_sc_weapons.md) */
 #include "lobby_light.h"   /* caelum_lobby_lights.bin: a lobby's own light and fog (pso_ep3_caelum_modkit_lighting.md) */

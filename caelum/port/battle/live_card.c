@@ -267,6 +267,9 @@ void port_CardCount_Add(CPUState* ctx){
 /** 802A182C PSO3_CardCollection_Validate (63 instructions).
  * Validate/scramble inventory r3, trimming excess, disabled and special cards; return1 if no corrections were needed. */
 void port_CardCollection_Validate(CPUState* ctx){
+    /* game rules 'collection_check off' (Episode III Plus patches the function to a bare blr: r3, the inventory, is
+     * returned untouched and non-zero, "nothing corrected") */
+    if(!game_rules_collection_check())return;
     /* Unscramble, then for every known card: trim above the rank cap, remove disabled and special-kind cards. */
     u32 inventory=ctx->gpr[3];int unchanged=1;guest_call(ctx,PSO3_BattleStats_Unscramble,inventory);
     for(u32 id=1;id<0x2F0;id++){

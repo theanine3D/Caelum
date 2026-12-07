@@ -9715,3 +9715,6 @@
     { 0x803A31C4u, port_Ave_BuildProviderList, "Ave_BuildProviderList", 0 },
     { 0x803A5AECu, port_Ave_GetProfileString_E3C, "Ave_GetProfileString_E3C", 0 },
     { 0x803E0C54u, port_MZ_SetDiscErrorMessages, "MZ_SetDiscErrorMessages", 0 },
+    { 0x802C2B3Cu, port_TCCGetCardCtrl_State0_RollRewards, "PSO3_TCCGetCardCtrl_State0_RollRewards", 0 },
+    { 0x80280E10u, port_CardList_BuildSortKeys, "PSO3_CardList_BuildSortKeys", 0 },
+    { 0x8030C1E8u, port_SE_Play_Thunk8, "PSO3_SE_Play_Thunk8", 0 },

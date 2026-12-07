@@ -9718,4 +9718,7 @@ void port_ntInf_Crc32(CPUState* ctx);
 void port_Ave_BuildProviderList(CPUState* ctx);
 void port_Ave_GetProfileString_E3C(CPUState* ctx);
 void port_MZ_SetDiscErrorMessages(CPUState* ctx);
+void port_TCCGetCardCtrl_State0_RollRewards(CPUState* ctx);
+void port_CardList_BuildSortKeys(CPUState* ctx);
+void port_SE_Play_Thunk8(CPUState* ctx);
 #endif

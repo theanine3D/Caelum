@@ -340,3 +340,4 @@ sys/ccauction_act
 sys/ccwindow_sel_sort_base_ccae_tournament_result
 sys/nt_inf
 sys/ave
+ui/game_rules

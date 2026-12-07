@@ -2835,6 +2835,8 @@ void port_CardCount_AddAndDateTime(CPUState* ctx) {
         do {
             ctx->gpr[3] = ctx->gpr[27] + ctx->gpr[29];
             ctx->gpr[4] = (u32)(s32)g_s16(ctx, ctx->gpr[3] + CARDSAVE_COUNTS);
+            const int starter = game_rules_starter((int)ctx->gpr[28]);   /* a pack's game rules: starter_cards */
+            if (starter >= 0) ctx->gpr[4] = (u32)starter;
             if ((s32)ctx->gpr[4] >= 1) {
                 ctx->gpr[3] = block;
                 ctx->gpr[3] = guest_call(ctx, PSO3_CardCount_Add, block, ctx->gpr[4]);

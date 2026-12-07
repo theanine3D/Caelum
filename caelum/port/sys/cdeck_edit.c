@@ -2140,6 +2140,7 @@ enum {
 
 /** 8030B420 PSO3_Deck_Validate (216 instructions). Validates a deck of card ids (count per card, character/arkz rules, rule menu checks); returns an error bitmask (DECKERR_*) and optionally removes invalid entries. */
 void port_Deck_Validate(CPUState* ctx) {
+    if (!game_rules_deck_check()) { ctx->gpr[3] = 0; return; }   /* game rules 'deck_check off' (Episode III Plus) */
     const u32 player = ctx->gpr[3], ignoreOwned = ctx->gpr[4], ids = ctx->gpr[5];
     s32 n = (s32)ctx->gpr[6];                                                /* r21 */
     const u32 outList = ctx->gpr[7], outCount = ctx->gpr[8], dropInvalid = ctx->gpr[9];
