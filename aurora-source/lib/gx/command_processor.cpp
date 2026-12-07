@@ -1939,12 +1939,16 @@ static void draw_prim(GXPrimitive prim, GXVtxFmt fmt, u16 vtxCount, ByteReader& 
         } else if (m.x0 <= lw * 0.025f && m.x1 >= lw * 0.975f && pso_samples_wide_copy_direct()) {
           anchor = PsoAnchorStretch;   // whole-screen copy drawn back (blur): over the whole window
           pso_interp::g_screenCopySeen = true;
+          if(static FILE* audit=std::getenv("PSO_SCREEN_COPY_LOG")?std::fopen(std::getenv("PSO_SCREEN_COPY_LOG"),"w"):nullptr;audit){
+            std::fprintf(audit,"copy-back tex %08X %ux%u rect %.3f %.3f %.3f %.3f uv %.6f %.6f %.6f %.6f lw %.1f vtx %u vp %.2f %.2f %.2f %.2f sc %d %d %d %d\n",
+              m.tex[0],m.texW[0],m.texH[0],m.x0,m.y0,m.x1,m.y1,m.u0,m.v0,m.u1,m.v1,lw,m.vtxCount,
+              g_gxState.logicalViewport.left,g_gxState.logicalViewport.top,g_gxState.logicalViewport.width,
+              g_gxState.logicalViewport.height,g_gxState.logicalScissor.x,g_gxState.logicalScissor.y,
+              g_gxState.logicalScissor.width,g_gxState.logicalScissor.height);std::fflush(audit);
+          }
         } else if (pso_samples_wide_copy_in_place(m, lw, static_cast<float>(logical_fb_size().y))) {
           anchor = PsoAnchorStretch;   // the same, as a grid of distorted tiles
           pso_interp::g_screenCopySeen = true;
-          // the grid is drawn 2 units right of what it samples (u = (x - 2) / 640: its base quad spans 2..642),
-          // which left a 2-unit black strip at the left edge (at the 4:3 edge while centred); line it up instead
-          offPct = -2.f / 640.f * 100.f;
         } else if(pso_manga_overlay()&&!pso_manga_rule_exception(m,manual)) {
           // Every strict2D illustration overlay shares the original 4:3 layout,
           // including panels and later-pass text. Solid screen effects above

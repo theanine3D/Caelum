@@ -985,9 +985,13 @@ void xf_load_viewport(const u8* data) noexcept {
   f32 oz = read_bits<f32>(data + 20);
   f32 width = sx * 2.0f;
   f32 height = -sy * 2.0f;
+  // PSO recomp patch: the hardware's XF viewport origin bias is 342 (the game's GX SDK, GXSetViewportJitter, writes
+  // left + wd / 2 + 342; the scissor registers above use the same 342). Upstream subtracted 340, which put every game
+  // draw 2 pixels right and down of its scissor: a black 2-pixel strip at the left and top edge, smeared across the
+  // screen by the battle phase-change blur, which redraws the frame copy over itself (play_1207_094032.q1).
   set_logical_viewport({
-      .left = ox - 340.0f - width / 2.0f,
-      .top = oy - 340.0f - height / 2.0f,
+      .left = ox - 342.0f - width / 2.0f,
+      .top = oy - 342.0f - height / 2.0f,
       .width = width,
       .height = height,
       .znear = (oz - sz) / 1.6777215e7f,

@@ -611,7 +611,16 @@ inline std::vector<VirtualContainer> keyboard_panel_containers(const std::vector
 // -440..1020 and flatten to 2 units - so the scrollbar / row / tab test fails for a few passes and the generic layout
 // split it Left / Center / Right. While no widget is recognised, the remembered skin's draws in that context are the
 // widget again, for 90 calls after the last recognised one.
-struct WordSelectMemory { uint32_t texture = 0; uint64_t context = 0, clip = 0; unsigned misses = 0; };
+// The memory holds only Word Select's own windows (2026-12-07, play_1207_110112.q1 + X: X switches Word Select to the
+// Symbol Chat, whose orange highlight bar is drawn with the same skin texture in the same context; it went Center for
+// the 90 calls, ~40 frames, then Left). A window is told by its render function: the call under the window screen's
+// render list (TWindowCtrlScreen_Render 8015726C -> Obj_RenderChildren 80134750 -> the window's render function).
+// A draw whose chain shows no window function is still taken (no owner tags).
+inline uint32_t screen_window_fn(const Element& e){
+  for(size_t k=2;k<e.chain.size();k++)if(e.chain[k]==0x8015726Cu&&e.chain[k-1]==0x80134750u)return e.chain[k-2];
+  return 0;
+}
+struct WordSelectMemory { uint32_t texture = 0; uint64_t context = 0, clip = 0; unsigned misses = 0; std::vector<uint32_t> windows; };
 inline WordSelectMemory g_wordSelectMemory;
 inline std::vector<VirtualContainer> word_select_containers(const std::vector<Element>& items){
   std::vector<VirtualContainer> result;if(items.size()>20000)return result;
@@ -648,7 +657,14 @@ inline std::vector<VirtualContainer> word_select_containers(const std::vector<El
       if(panel.texture!=scroll.texture||panel.context!=scroll.context||panel.clip!=scroll.clip||area(panel.box)<=0)continue;
       result.push_back({panel.box,panel.context,panel.clip,0,Center,0.75f,first,true});
     }
-    g_wordSelectMemory={scroll.texture,scroll.context,scroll.clip,0};
+    g_wordSelectMemory={scroll.texture,scroll.context,scroll.clip,0,{}};
+    for(const auto& v:result){   // the widget's windows, by the panels' render functions
+      for(size_t j=v.firstItem;j<items.size();j++){const auto& e=items[j];
+        if(e.texture!=scroll.texture||e.context!=scroll.context)continue;
+        const uint32_t w=screen_window_fn(e);auto& ws=g_wordSelectMemory.windows;
+        if(w&&ws.size()<16&&std::find(ws.begin(),ws.end(),w)==ws.end())ws.push_back(w);}
+      break;
+    }
     break;
   }
   auto& memory=g_wordSelectMemory;
@@ -657,12 +673,15 @@ inline std::vector<VirtualContainer> word_select_containers(const std::vector<El
     // (the header and tab windows apart from the list): every draw of the skin in the context is the widget, for 90
     // calls after the last recognised one - a few passes
     if(++memory.misses>90){memory=WordSelectMemory{};return result;}
+    auto widget=[&](const Element& e){
+      if(e.texture!=memory.texture||e.context!=memory.context||area(e.box)<=0)return false;
+      const uint32_t w=screen_window_fn(e);
+      return !w||memory.windows.empty()||std::find(memory.windows.begin(),memory.windows.end(),w)!=memory.windows.end();
+    };
     size_t first=items.size();
-    for(size_t j=0;j<items.size();j++){const auto& e=items[j];
-      if(e.texture==memory.texture&&e.context==memory.context&&area(e.box)>0){first=j;break;}}
+    for(size_t j=0;j<items.size();j++)if(widget(items[j])){first=j;break;}
     for(size_t j=first;j<items.size();j++){const auto& e=items[j];
-      if(e.texture==memory.texture&&e.context==memory.context&&area(e.box)>0)
-        result.push_back({e.box,e.context,e.clip,0,Center,0.75f,first,true});}
+      if(widget(e))result.push_back({e.box,e.context,e.clip,0,Center,0.75f,first,true});}
   }
   return result;
 }
