@@ -56,6 +56,11 @@ def boot(exe, disc, frames, player_dir, keep):
             if not cfg.has_section(sec):
                 cfg.add_section(sec)
         cfg['general']['disc'] = str(disc)
+        # The reference tables are English. The launcher writes [general] language from the OS language on first run,
+        # and on the multilingual PAL disc a German, French or Spanish game differs from frame 1 on (two players'
+        # first PAL builds failed this way; USA and Japan ignore a language their disc lacks). The check always runs
+        # in English; the player's own setting is untouched.
+        cfg['general']['language'] = 'en'
         cfg['network'] = {'dns': '127.0.0.1', 'server': ''}
         for k, v in {'fullscreen': '0', 'width': '1280', 'height': '720', 'backend': '1', 'widescreen': '0',
                      'show_stats': '0'}.items():
