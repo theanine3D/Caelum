@@ -31,6 +31,8 @@ int main(int argc,char** argv) {
     c.packs[0]->session=true;check(c.active(*c.packs[0]),"session override inactive");
     c.packs[0]->session=false;c.online=false;check(c.active(*c.packs[0]),"offline preference lost");
     check(c.set_enabled(0,false,error),error.c_str());c.scan();check(!c.packs[0]->enabled,"disable not persisted");
+    {auto ep12=Pack::open(root/"ep12game.zip");check(!ep12->valid()&&ep12->error.find("Episode I&II")!=std::string::npos,"Episode I&II pack accepted");
+     auto ep3=Pack::open(root/"ep3game.zip");check(ep3->valid(),"game=ep3 pack refused");}
     auto regional=Pack::open(root/"region.zip");check(regional->valid(),"region pack invalid");
     check(!c.compatible(*regional),"wrong region accepted");c.region="japan";check(c.compatible(*regional),"matching region rejected");
     // conflicts: a pack replacing a file an ENABLED pack replaces installs disabled and cannot be enabled before the

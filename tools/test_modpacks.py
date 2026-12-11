@@ -21,6 +21,9 @@ pack('duplicate.zip',[('mod.txt',metadata),('X',b'a'),('x',b'b')])
 pack('badmeta.zip',[('mod.txt','name=Incomplete')])
 pack('badregion.zip',[('mod.txt',metadata+'region=garbage')])
 pack('region.zip',[('mod.txt',metadata+'region=japan')])
+# game= (the Modkit's Episode I&II packs say game=ep12 / ep12plus; Caelum runs Episode III packs only)
+pack('ep12game.zip',[('mod.txt',metadata+'game=ep12plus'),('map_ancient03.gvm',b'abc')])
+pack('ep3game.zip',[('mod.txt',metadata+'game=EP3'),('x.gvm',b'abc')])
 # conflicts (Catalog::conflicts): two packs replacing a file of the same name (any folder, any case); mod.txt never counts
 def meta(name):return f'name={name}\nauthor=Test author\nversion=1\n'
 pack('first.zip',[('mod.txt',meta('First Pack')),('Scenario/break01_E.bin',b'one'),('only_first.gvm',b'a')])

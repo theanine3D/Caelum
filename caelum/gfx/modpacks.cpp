@@ -183,6 +183,10 @@ std::shared_ptr<Pack> Pack::open(const std::filesystem::path& file) {
       p->name=fields["name"]; p->author=fields["author"]; p->version=fields["version"]; p->website=fields["website"];
       if(!fields["region"].empty())p->region=lower(fields["region"]);
       require(p->region=="any"||p->region=="pal"||p->region=="usa"||p->region=="japan","region must be any, pal, usa or japan");
+      // game: the Modkit writes game=ep12 / ep12plus for Episode I&II packs (same ZIP format); Caelum runs Episode III.
+      { auto game=lower(fields["game"]);
+        require(game.empty()||game=="ep3",game.starts_with("ep12")?"This modpack is for Phantasy Star Online Episode I&II, not Episode III"
+                                                                  :"This modpack is for another game, not Episode III"); }
     }
     // Server modpack: keep the ZIP's own entries aside; the game sees only mod.txt until the server's key unlocks it.
     for(const auto& e:p->entries)
