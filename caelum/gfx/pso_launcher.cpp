@@ -167,11 +167,15 @@ const Input kInputs[] = {
                                           (open mic); read by pso_gfx.c for the voice engine (gfx/voice) */
     {"FPV", "1st Person View", 0, -1}, /* key (default Tab) or gamepad button (default the right stick pressed in):
                                           switches the first-person view on / off (pso_gfx.c fpv_poll, host.c fpv_*) */
+    {"MENU", "In-game Menu", 0, -1},    /* key (default Esc) or gamepad button (default Guide): opens / closes the in-game
+                                          overlay menu (pso_overlay.cpp watch). Remappable since 2026-12-15: under the
+                                          Steam overlay the Guide button opens Steam's overlay instead */
 };
 constexpr int kTypingInput = 20;             /* index of the entry above; the PC-only inputs start here */
 constexpr int kSnapshotInput = 21;           /* not a GameCube button: the renderer reads its key / button itself */
 constexpr int kVoiceInput = 22;              /* likewise (voice chat, player 1 only) */
 constexpr int kFpvInput = 23;                /* likewise (first-person view, player 1 only) */
+constexpr int kMenuInput = 24;               /* likewise (the in-game overlay menu; every gamepad, player 1's setting) */
 constexpr int kInputCount = static_cast<int>(sizeof kInputs / sizeof kInputs[0]);
 
 std::string input_prefix(int player) { return player ? "input2." : "input."; }
@@ -221,6 +225,18 @@ extern "C" int pso_launcher_fpv_scancode(void) {
 extern "C" int pso_launcher_fpv_button(void) {
   const int b = pso_cfg_get_int("input.pad.FPV", -1);
   return b == -1 ? static_cast<int>(SDL_GAMEPAD_BUTTON_RIGHT_STICK) : b;
+}
+/* The In-game Menu input: default Esc and the gamepad Guide button (nothing saved = the default; key 0 / button -2 =
+ * cleared by the player). With both cleared Esc still opens the menu: a player is never locked out of it. */
+extern "C" int pso_launcher_menu_scancode(void) {
+  const int sc = pso_cfg_get_int("input.key.MENU", -1);
+  const int b = pso_cfg_get_int("input.pad.MENU", -1);
+  if (sc == 0 && b == -2) return SDL_SCANCODE_ESCAPE;
+  return sc >= 0 && sc < SDL_SCANCODE_COUNT && !is_reserved_key(sc) ? sc : SDL_SCANCODE_ESCAPE;
+}
+extern "C" int pso_launcher_menu_button(void) {
+  const int b = pso_cfg_get_int("input.pad.MENU", -1);
+  return b == -1 ? static_cast<int>(SDL_GAMEPAD_BUTTON_GUIDE) : b;
 }
 extern "C" const char* pso_launcher_cfg_get(const char* key) { return pso_cfg_get(key, nullptr); }
 extern "C" void pso_launcher_cfg_set_save(const char* key, const char* value) {
@@ -428,7 +444,7 @@ static volatile int g_kb_dir=0;        /* arrow keys: 1 up, 2 down, 3 left, 4 ri
 static volatile bool g_pad_save_options=false;
 static bool capture_key_event(void*, SDL_Event* event) {
   if (!L.overlay && L.page==Page::Options && event->type==SDL_EVENT_GAMEPAD_BUTTON_DOWN &&
-      event->gbutton.button==SDL_GAMEPAD_BUTTON_GUIDE) g_pad_save_options=true;
+      event->gbutton.button==pso_launcher_menu_button()) g_pad_save_options=true;   /* the In-game Menu button */
   if(L.capture>=0 && event->type==SDL_EVENT_KEY_DOWN && !event->key.repeat) {
     const int sc=event->key.scancode;
     if(!((event->key.mod & SDL_KMOD_ALT) && (sc==SDL_SCANCODE_RETURN || sc==SDL_SCANCODE_KP_ENTER)))
@@ -1524,6 +1540,7 @@ int current_key(int i) {
   if (i == kSnapshotInput) return SDL_SCANCODE_F12;
   if (i == kVoiceInput) return SDL_SCANCODE_V;
   if (i == kFpvInput) return SDL_SCANCODE_TAB;
+  if (i == kMenuInput) return SDL_SCANCODE_ESCAPE;
   u32 n = 0;
   if (kInputs[i].axis < 0) {
     PADKeyButtonBinding* b = PADGetKeyButtonBindings(L.player, &n);
@@ -1539,9 +1556,11 @@ int current_key(int i) {
 
 std::string current_pad(int i) {
   if (i == kTypingInput) return "-";
-  if (i == kSnapshotInput || i == kVoiceInput || i == kFpvInput) {
-    /* own gamepad button (input.pad.SNAPSHOT / VOICE / FPV): none by default, except 1st Person View's right stick */
-    const int b = i == kFpvInput ? pso_launcher_fpv_button() : pso_cfg_get_int(pad_name(i, L.player).c_str(), -1);
+  if (i == kSnapshotInput || i == kVoiceInput || i == kFpvInput || i == kMenuInput) {
+    /* own gamepad button (input.pad.SNAPSHOT / VOICE / FPV / MENU): none by default, except 1st Person View's right
+     * stick and In-game Menu's Guide */
+    const int b = i == kFpvInput ? pso_launcher_fpv_button() : i == kMenuInput ? pso_launcher_menu_button()
+                : pso_cfg_get_int(pad_name(i, L.player).c_str(), -1);
     const char* n = b >= 0 ? PADGetNativeButtonName(static_cast<u32>(b)) : nullptr;
     return b >= 0 ? (n ? n : "?") : "-";
   }
@@ -1597,7 +1616,8 @@ void refresh_controls() {
     row->GetChild(2)->SetInnerRML(pad);
   }
   if (auto* hint = L.doc->GetElementById("controls-hint"))
-    hint->SetInnerRML(L.capture >= 0 ? "Press a key/button or move a stick. Esc cancels."
+    hint->SetInnerRML(L.capture == kMenuInput ? "Press a key or gamepad button. Esc sets Esc."
+                      : L.capture >= 0 ? "Press a key/button or move a stick. Esc cancels."
                                      : "Click an input to bind it. Clear removes this player's bindings.");
   for(int p=0;p<2;p++)
     if(auto* tab=L.doc->GetElementById(p ? "tab-player2" : "tab-player1")) tab->SetClass("sel",p==L.player);
@@ -2187,6 +2207,10 @@ void poll_capture() {
     if (!keys[SDL_SCANCODE_LCTRL] && !keys[SDL_SCANCODE_RCTRL] && !keys[SDL_SCANCODE_LSHIFT] && !keys[SDL_SCANCODE_RSHIFT])
       reserved_was_down = false;
     if (keys[SDL_SCANCODE_ESCAPE] || tapped==SDL_SCANCODE_ESCAPE) {
+      if (L.capture == kMenuInput) {         /* Esc is this input's own default: binding it is the only way back */
+        pso_cfg_set_int(key_name(L.capture,L.player).c_str(), SDL_SCANCODE_ESCAPE);
+        launcher_cfg_save();
+      }
       L.capture = -1;
       refresh_controls();
       return;
@@ -3165,7 +3189,9 @@ int overlay_options_frame(int back) {
     if(back==2 && L.page==Page::Options) {
       if(auto* save=L.doc->GetElementById("btn-options-back"))save->Click();
     }
-    else if(L.page==Page::Controls&&L.capture>=0){L.capture=-1;g_capture_key=-1;refresh_controls();}
+    /* capturing a binding: Esc and the In-game Menu button are read by poll_capture itself (Esc cancels, or binds Esc
+     * to In-game Menu; the menu button can be bound to an input), so the overlay's back does not cancel it here */
+    else if(L.page==Page::Controls&&L.capture>=0){}
     else nav_back();
   }
   if (!L.done) nav_update();

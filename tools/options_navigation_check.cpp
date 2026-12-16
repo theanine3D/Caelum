@@ -7,7 +7,12 @@ extern "C" void pso_mod_async(int on);
 extern "C" int pso_mod_manifest_poll(void);
 #include <set>
 #include <stdexcept>
+#ifndef _WIN32   /* Linux build of this check */
+#include <stdlib.h>
+static int _putenv_s(const char* k,const char* v){return setenv(k,v,1);}
+#endif
 extern "C" int pso_overlay_frame_begin(void);
+extern "C" int pso_overlay_captures_input(void);
 static unsigned checks;
 static void check(bool ok,const char* message) {
   ++checks; if(!ok)throw std::runtime_error(message);
@@ -55,11 +60,20 @@ int main(int argc,char** argv) {
     mouse_sensitivity_click("btn-mouse-more");check(mouse_sensitivity()==10,"mouse sensitivity can be reenabled");
     pso_cfg_set_int("input.mouse_sensitivity",400);check(mouse_sensitivity()==100,"legacy high sensitivity displays the supported maximum");
     pso_cfg_set_int("input.mouse_sensitivity",100);pso_gfx_set_mouse_sensitivity(100);
-    check(kInputs[kFpvInput].name==std::string("FPV")&&kFpvInput==kInputCount-1,"1st Person View is the last mappable input");
+    check(kInputs[kFpvInput].name==std::string("FPV")&&kMenuInput==kFpvInput+1&&kMenuInput==kInputCount-1&&
+          kInputs[kMenuInput].name==std::string("MENU"),"In-game Menu is the last mappable input, below 1st Person View");
     pso_cfg_set("input.key.FPV","");pso_cfg_set("input.pad.FPV","");
     check(pso_launcher_fpv_scancode()==SDL_SCANCODE_TAB&&pso_launcher_fpv_button()==SDL_GAMEPAD_BUTTON_RIGHT_STICK,"1st Person View defaults: Tab and the right stick pressed in");
     pso_cfg_set("input.pad.FPV","-2");check(pso_launcher_fpv_button()<0,"a cleared 1st Person View button stays cleared");
     pso_cfg_set("input.pad.FPV","");
+    pso_cfg_set("input.key.MENU","");pso_cfg_set("input.pad.MENU","");
+    check(pso_launcher_menu_scancode()==SDL_SCANCODE_ESCAPE&&pso_launcher_menu_button()==SDL_GAMEPAD_BUTTON_GUIDE,"In-game Menu defaults: Esc and the Guide button");
+    pso_cfg_set_int("input.key.MENU",SDL_SCANCODE_F10);pso_cfg_set_int("input.pad.MENU",SDL_GAMEPAD_BUTTON_BACK);
+    check(pso_launcher_menu_scancode()==SDL_SCANCODE_F10&&pso_launcher_menu_button()==SDL_GAMEPAD_BUTTON_BACK,"In-game Menu can be remapped");
+    pso_cfg_set("input.pad.MENU","-2");check(pso_launcher_menu_button()<0,"a cleared In-game Menu button stays cleared");
+    pso_cfg_set("input.key.MENU","0");check(pso_launcher_menu_scancode()==SDL_SCANCODE_ESCAPE,"In-game Menu with nothing bound still opens on Esc");
+    pso_cfg_set_int("input.key.MENU",SDL_SCANCODE_LCTRL);check(pso_launcher_menu_scancode()==SDL_SCANCODE_ESCAPE,"a reserved key is not used for In-game Menu");
+    pso_cfg_set("input.key.MENU","");pso_cfg_set("input.pad.MENU","");
   }
   g_favorites={{"192.0.2.1","Private layout check"}};refresh_favorites();
   for(const char* action:{"Use","Edit","Remove"})
@@ -272,6 +286,34 @@ int main(int argc,char** argv) {
     press(SDL_GAMEPAD_BUTTON_EAST);pso_overlay_frame_begin();
     check(pso_mod_manifest_poll()==0,"Cancel after the failure refuses");
     api.online(0);pso_mod_async(0);
+  }
+  {  // In-game Menu (user 2026-12-15): the overlay opens and closes with the remappable input (default Esc / Guide)
+    auto key=[&](SDL_Scancode sc){
+      for(bool down:{true,false}){SDL_Event e{};e.type=down?SDL_EVENT_KEY_DOWN:SDL_EVENT_KEY_UP;e.key.scancode=sc;
+        e.key.key=SDL_GetKeyFromScancode(sc,SDL_KMOD_NONE,false);e.key.down=down;SDL_PushEvent(&e);}
+      pso_overlay_frame_begin();pump();pso_overlay_frame_begin();};
+    // (SDL holds a quick Guide release back ~250 ms - SDL_MINIMUM_GUIDE_BUTTON_DELAY_MS - and drops a press inside it:
+    //  wait that out after every press, as a player's own presses do)
+    auto pad=[&](SDL_GamepadButton b){press(b);pso_overlay_frame_begin();pump();pso_overlay_frame_begin();
+      SDL_Delay(300);pump();pso_overlay_frame_begin();};
+    auto open=[&]{return pso_overlay_captures_input()!=0;};
+    for(int i=0;i<8&&open();++i)key(SDL_SCANCODE_ESCAPE);
+    check(!open(),"overlay closed before the In-game Menu checks");
+    pso_cfg_set_int("input.key.MENU",SDL_SCANCODE_F10);pso_cfg_set_int("input.pad.MENU",SDL_GAMEPAD_BUTTON_BACK);
+    key(SDL_SCANCODE_ESCAPE);check(!open(),"remapped In-game Menu: Esc no longer opens the menu");
+    pad(SDL_GAMEPAD_BUTTON_GUIDE);check(!open(),"remapped In-game Menu: Guide no longer opens the menu");
+    key(SDL_SCANCODE_F10);check(open(),"remapped In-game Menu key opens the menu");
+    key(SDL_SCANCODE_F10);check(!open(),"remapped In-game Menu key closes it again");
+    pad(SDL_GAMEPAD_BUTTON_BACK);check(open(),"remapped In-game Menu button opens the menu");
+    pad(SDL_GAMEPAD_BUTTON_BACK);check(!open(),"remapped In-game Menu button closes it again");
+    key(SDL_SCANCODE_F10);check(open(),"menu open again");
+    key(SDL_SCANCODE_ESCAPE);check(!open(),"Esc still backs out of the open menu");
+    pso_cfg_set("input.key.MENU","");pso_cfg_set("input.pad.MENU","");
+    key(SDL_SCANCODE_ESCAPE);check(open(),"default In-game Menu: Esc opens");
+    key(SDL_SCANCODE_ESCAPE);check(!open(),"default: Esc closes");
+    pad(SDL_GAMEPAD_BUTTON_GUIDE);check(open(),"default In-game Menu: Guide opens");
+    pad(SDL_GAMEPAD_BUTTON_GUIDE);check(!open(),"default: Guide closes");
+    key(SDL_SCANCODE_F10);check(!open(),"default: F10 does nothing");
   }
   SDL_CloseJoystick(joy);SDL_DetachVirtualJoystick(id);
   pso_gfx_shutdown();

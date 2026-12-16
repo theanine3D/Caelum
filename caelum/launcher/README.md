@@ -128,6 +128,12 @@ The last input, **1st Person View** (player 1 only; default Tab and the gamepad'
 between the usual camera and the character's own eyes wherever the C-stick camera works
 (`pso_ep3_first_person_view.md`). ini: `[input] key.FPV`, `pad.FPV`.
 
+Below it, **In-game Menu** (player 1's setting, any gamepad; default Esc and the Guide button) opens and closes the
+in-game overlay menu (`pso_overlay.cpp` watch). It can be remapped because the Steam overlay takes the Guide button.
+While the menu is open its navigation stays fixed: Esc / B back, Enter / A choose, arrows / D-pad move; the In-game
+Menu input closes it again. While binding it, Esc binds Esc (the only way back to the default key besides Reset);
+with both its key and button cleared Esc still opens the menu. ini: `[input] key.MENU`, `pad.MENU`.
+
 ## Saved input profiles
 
 Controller Setup has a **Saved Profiles...** button in its top-left corner. It opens a window
@@ -164,7 +170,7 @@ these multipliers apply to that existing physical size. GPU texture/memory limit
 can reduce the effective level, displayed as `(limited to ...)` beside the choice.
 Implementation and validation: `pso_ep3_shadow_quality_plan.md` in the project root.
 
-In both launcher and in-game Options, Guide/Home activates Save and Return.
+In both launcher and in-game Options, the In-game Menu gamepad button (default Guide/Home) activates Save and Return.
 Left/right shoulders or triggers cycle Enhance, Video, Audio and Misc; each press
 moves one tab and wraps at either end. Up/Down loops between the top and bottom
 of each tab, including Save and Return / Reset to Defaults / Cancel. Hidden or disabled controls are

@@ -2,6 +2,12 @@
 from the player's own disc (pso_ep3_launcher_builder_plan.md step 4). No recompiled game code goes in.
 
     python tools/stage_release.py <out dir> [--version v0.1.0] [--zip] [--python <python dir>] [--mingw <mingw64 dir>, default %CAELUM_MINGW%]
+        [--build-dir DIR] [--extra-dir DIR] [--gfx-dll FILE] [--dolrecomp FILE]
+
+--build-dir / --extra-dir / --gfx-dll / --dolrecomp  the build outputs, default the Windows build trees of the work
+           folder (caelum/build_release, caelum/build_aurora/extra[_release], DolRecomp/build); a Linux cross build
+           (caelum_release/release.py on Linux) passes its own ~/caelum/win_* trees. --python may be any folder holding
+           a python.org Windows Python (e.g. one installed under Wine); its version comes from its python3XX.dll.
 
 --version  the release's version, = its GitHub tag (builder/release.json "version"; the updater compares it with the
            newest release's tag). Without it the folder is a 'dev' build that never looks for updates.
@@ -55,7 +61,8 @@ def stage_python(src, out):
     """a private Python like the official 'embeddable package': exe + DLLs + zipped stdlib + a ._pth (no site, no
     registry or environment lookups)"""
     out.mkdir(parents=True)
-    ver = 'python%d%d' % sys.version_info[:2]
+    # the Windows Python's own version (python313.dll ...), not the version of the Python running this script
+    ver = next((p.stem for p in sorted(src.glob('python3?*.dll')) if p.stem != 'python3'), 'python%d%d' % sys.version_info[:2])
     for f in ('python.exe', 'python3.dll', f'{ver}.dll', 'vcruntime140.dll', 'vcruntime140_1.dll'):
         copy(src / f, out / f)
     for f in (src / 'DLLs').iterdir():
@@ -84,20 +91,22 @@ def main():
     if not mingw:
         print('stage_release: pass --mingw <mingw64 dir> or set CAELUM_MINGW')
         return 1
-    rel = R / 'caelum' / 'build_release'
+    rel = Path(arg('--build-dir', str(R / 'caelum' / 'build_release')))
+    extra = Path(arg('--extra-dir', str(R / 'caelum' / 'build_aurora' / 'extra')))
+    dolrecomp = Path(arg('--dolrecomp', str(R / 'DolRecomp/build/dolrecomp.exe')))
     player = R / 'caelum' / 'player'
     # the release renderer: pso_gfx.dll built with PSO_ENABLE_DEBUG=OFF (tools\build_gfx.bat pso_gfx OFF, copied to
     # build_aurora\extra_release; the development DLL in build_aurora\extra keeps the developer features)
     gfx = Path(arg('--gfx-dll', str(R / 'caelum/build_aurora/extra_release/pso_gfx.dll')))
-    for need in (rel / 'CaelumLauncher.exe', rel / 'libcaelum_core.a', rel / 'caelum_res.o', gfx,
-                 R / 'DolRecomp/build/dolrecomp.exe'):
+    for need in (rel / 'CaelumLauncher.exe', rel / 'libcaelum_core.a', rel / 'caelum_res.o', gfx, dolrecomp,
+                 py / 'python.exe'):
         if not need.exists():
             print('stage_release: missing', need)
             return 3
     out.mkdir(parents=True)
     # the player-facing part
     copy(rel / 'CaelumLauncher.exe', out / 'Caelum.exe')
-    for f in (R / 'caelum' / 'build_aurora' / 'extra').glob('*.dll'):   # gfx POST_BUILD puts them there
+    for f in extra.glob('*.dll'):   # gfx POST_BUILD puts them there
         copy(gfx if f.name == 'pso_gfx.dll' else f, out / f.name)
     for f in (R / 'caelum' / 'launcher').iterdir():
         if f.is_file() and '.bak' not in f.name:
@@ -130,7 +139,7 @@ def main():
         copy(f, B / 'caelum' / 'runtime' / f.name)
     for n in ('libcaelum_core.a', 'caelum_res.o'):
         copy(rel / n, B / 'caelum' / 'build_release' / n)
-    copy(R / 'DolRecomp/build/dolrecomp.exe', B / 'DolRecomp/build/dolrecomp.exe')
+    copy(dolrecomp, B / 'DolRecomp/build/dolrecomp.exe')
     for f in (R / 'DolRecomp/src/core').glob('*.h'):
         copy(f, B / 'DolRecomp/src/core' / f.name)
     for n in ('ApplyPsoEntryPoints.txt', 'ApplyPsoNames.txt'):
@@ -159,7 +168,8 @@ def main():
     # licences (pso_ep3_licensing.md): Caelum is GPL v3 (COPYING); every shipped component's licence text and
     # licenses/THIRD_PARTY_NOTICES.md, assembled by tools/make_licenses.py
     lic = R / 'caelum' / 'licenses'
-    r = subprocess.run([sys.executable, str(R / 'tools' / 'make_licenses.py')], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(R / 'tools' / 'make_licenses.py')], capture_output=True, text=True,
+                       env=dict(os.environ, CAELUM_WIN_PYTHON=str(py)))   # the shipped Python's LICENSE.txt
     print(r.stdout.strip())
     if r.returncode != 0:
         print(r.stderr[-400:])

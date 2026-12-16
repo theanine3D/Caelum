@@ -2,7 +2,7 @@
 <head>
     <title>Menu</title>
     <style>
-        /* overlay.rml - the in-game overlay menu (the game keeps running) (Esc / gamepad Guide). Same button graphics as the launcher.
+        /* overlay.rml - the in-game overlay menu (the game keeps running) (the In-game Menu input: default Esc / gamepad Guide). Same button graphics as the launcher.
            Sizes in vh (percent of the window height, 1080-pixel reference): the menu keeps its proportions on
            any screen; dp would grow with the Windows display scale. */
         body {

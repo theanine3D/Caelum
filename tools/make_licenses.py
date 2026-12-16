@@ -10,7 +10,7 @@ Sources: the licence files already in the repository / dependency trees (paths b
 once into caelum/licenses/_fetched (temp/lic/fetch.sh; user approved 2026-11-23). Re-run after a dependency
 update; --check only reports missing sources. tools/stage_release.py copies the folder into every release.
 """
-import shutil, sys
+import os, shutil, sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
@@ -93,7 +93,7 @@ C = [
       ('OFL-NotoSansJP.txt', R / 'caelum/launcher/OFL-NotoSansJP.txt')], 'https://github.com/notofonts'),
     ('Python (the builder\'s private copy, incl. OpenSSL, libffi, bzip2, xz, zlib, mpdecimal, VC++ runtime)',
      '3.13', 'PSF-2.0 and the bundled components\' licences (in the file)', 'builder/python',
-     [('Python-LICENSE.txt', Path(sys.base_prefix) / 'LICENSE.txt')], 'https://www.python.org'),
+     [('Python-LICENSE.txt', Path(os.environ.get('CAELUM_WIN_PYTHON') or sys.base_prefix) / 'LICENSE.txt')], 'https://www.python.org'),
     ('GCC (gcc, cc1, collect2, lto-wrapper, liblto_plugin, libgcc_s)', '14.1.0 (WinLibs r3)',
      'GPL-3.0-or-later; libgcc with the GCC Runtime Library Exception 3.1', 'builder/toolchain',
      [('GCC-COPYING3.txt', F / 'GCC-COPYING3.txt'), ('GCC-COPYING3.LIB.txt', F / 'GCC-COPYING3.LIB.txt'),

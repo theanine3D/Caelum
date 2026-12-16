@@ -1,6 +1,8 @@
 """stage_player.py - assemble a player folder (exe + renderer DLLs + launcher graphics), 2026-10-15.
 
     python tools/stage_player.py [<out dir>]        default: caelum/player
+    python3 tools/stage_player.py --linux [<out dir>]   the native Linux player, default caelum/player_linux
+                                                    (see tools/stage_player_linux.py)
 
 Copies Caelum.exe (build_o1s) and, when built, pso_recomp_ntsc.exe (build_ntsc_o1s), pso_gfx.dll and its runtime DLLs (build_aurora/extra) and the launcher folder.
 caelum.ini is NOT touched (it is created by the first launch). The folder is the "next to the executable"
@@ -11,6 +13,10 @@ and extra local files. Source-tree cached retail backgrounds are never distribut
 import os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if '--linux' in sys.argv[1:]:
+    sys.argv.remove('--linux')
+    import stage_player_linux
+    sys.exit(stage_player_linux.main(sys.argv[1] if len(sys.argv) > 1 else None))
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'caelum', 'player')
 os.makedirs(out, exist_ok=True)
 exe = os.path.join(ROOT, 'caelum', 'build_o1s', 'Caelum.exe')

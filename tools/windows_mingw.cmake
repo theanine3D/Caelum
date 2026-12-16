@@ -44,3 +44,9 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)   # Aurora's prebuilt packages are found by explicit PATHS
+# ... but never the build machine's own CMake packages: a distribution with absl / fmt / zstd installed (Arch) gave
+# find_package Linux .so targets, and the generate step failed ("IMPORTED_IMPLIB not set for imported target
+# absl::log_severity"). Ignoring the host prefixes makes Aurora fetch / build its own copies, as on Ubuntu.
+# (/ too: Arch's /lib is a link to /usr/lib, and CMake found them again as /lib/cmake/absl)
+set(CMAKE_SYSTEM_IGNORE_PREFIX_PATH / /usr /usr/local)
+set(CMAKE_IGNORE_PREFIX_PATH / /usr /usr/local)

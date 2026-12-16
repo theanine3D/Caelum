@@ -1,4 +1,7 @@
 // Successful saves cross from the PNG worker to the UI thread here. No state is persisted.
+// part of pso_gfx.dll (via caelum_snapshots): pso_gfx_data_dir is our own export, not an import. MSVC let the
+// dllimport through (LNK4217); MinGW ld does not ("undefined reference to __imp_pso_gfx_data_dir").
+#define PSO_GFX_BUILD
 #include "pso_snapshot_feedback.h"
 #include "pso_gfx.h"
 #include <SDL3/SDL.h>

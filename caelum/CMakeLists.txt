@@ -251,6 +251,7 @@ else()
         target_compile_options(${pso_tgt} PRIVATE
             "SHELL:-include ${PSO_SRC}/runtime/host_posix.h"
             "SHELL:-include ${PSO_SRC}/runtime/glibc_pin.h"   # the release builder links with a newer glibc sysroot
+            "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/core/glibc_pin_core.h" # glibc 2.38+ headers: keep strtol & co. at their old versions
             $<$<COMPILE_LANGUAGE:C>:-Werror=implicit-function-declaration>
             $<$<COMPILE_LANGUAGE:C>:-Werror=int-conversion>)
     endforeach()

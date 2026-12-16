@@ -158,14 +158,15 @@ target_link_libraries(pso_options_reset_check PRIVATE aurora::core aurora::gx au
 add_executable(pso_mouse_menu_check EXCLUDE_FROM_ALL ../../tools/mouse_menu_check.cpp ../../tools/mouse_menu_gfx.c pso_launcher.cpp pso_i18n.cpp builder_runner.cpp)
 target_link_libraries(pso_mouse_menu_check PRIVATE aurora::core aurora::gx aurora::vi aurora::pad aurora::dvd PNG::PNG caelum_modpacks)
 
-# Linux: Aurora's prebuilt Dawn needs four glibc 2.38 names; glibc_compat.c supplies them on older systems. Every
-# target here that links Dawn gets it.
+# Linux: glibc_compat.c keeps every target here that links Dawn at the glibc 2.35 baseline (the glibc 2.38+ names
+# prebuilt Dawn needs; on a newer build machine also the newer symbol versions everything else binds to).
 if(NOT WIN32)
   get_property(PSO_GFX_TARGETS DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
   foreach(t ${PSO_GFX_TARGETS})
     get_target_property(t_type ${t} TYPE)
     if(t_type STREQUAL "EXECUTABLE" OR t_type STREQUAL "SHARED_LIBRARY")
       target_sources(${t} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/glibc_compat.c)
+      set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/glibc_compat.c PROPERTIES COMPILE_OPTIONS -fno-builtin)
     endif()
   endforeach()
 endif()

@@ -59,6 +59,8 @@ extern "C" float pso_launcher_snapshot_gain(void);
 #include "../runtime/story_debug.h"
 
 extern "C" int pso_gfx_typing_on(void);
+extern "C" int pso_launcher_menu_scancode(void);   /* the "In-game Menu" input (Controller Setup): default Esc */
+extern "C" int pso_launcher_menu_button(void);     /* its gamepad button: default Guide, -2 none */
 extern "C" unsigned pso_gfx_guest_u32(unsigned addr);
 extern "C" const unsigned char* pso_gfx_guest_ptr(unsigned addr, unsigned len);
 
@@ -92,32 +94,45 @@ constexpr bool debug_enabled() { return true; }
 constexpr bool debug_enabled() { return false; }
 #endif
 
+/* The overlay opens with the "In-game Menu" input of Controller Setup (default Esc and the gamepad Guide button;
+ * remappable since 2026-12-15 - under the Steam overlay Guide opens Steam's own overlay). While the menu is open its
+ * navigation keeps fixed keys: Esc / B back, Enter / A choose, the arrows / D-pad move; the In-game Menu input
+ * (when it is not one of those) closes it again, as Guide always did (EV_GUIDE). Shift+Esc stays the debug window. */
 bool watch(void*, SDL_Event* e) {
   int ev = EV_NONE;
   if (e->type == SDL_EVENT_KEY_DOWN && !e->key.repeat) {
-    switch (e->key.scancode) {
-    case SDL_SCANCODE_ESCAPE:
-      if (e->key.mod & SDL_KMOD_SHIFT) {       /* Shift+Esc: the debug window, separate from the overlay */
-        if (debug_enabled()) g_debug_toggle = 1;
+    const int sc = e->key.scancode;
+    if (sc == SDL_SCANCODE_ESCAPE && (e->key.mod & SDL_KMOD_SHIFT)) {   /* the debug window, separate from the overlay */
+      if (debug_enabled()) g_debug_toggle = 1;
+    } else if (g_open) {
+      switch (sc) {
+      case SDL_SCANCODE_ESCAPE: ev = EV_BACK; break;
+      case SDL_SCANCODE_UP: ev = EV_UP; break;
+      case SDL_SCANCODE_DOWN: ev = EV_DOWN; break;
+      case SDL_SCANCODE_RETURN: case SDL_SCANCODE_KP_ENTER:   /* Alt+Enter is the fullscreen toggle (pso_gfx.c) */
+        ev = !(e->key.mod & SDL_KMOD_ALT) ? EV_OK : EV_NONE; break;
+      default:
+        if (sc == pso_launcher_menu_scancode()) ev = EV_GUIDE;
         break;
       }
-      ev = g_open ? EV_BACK : (pso_gfx_typing_on() ? EV_NONE : EV_OPEN);
-      break;
-    case SDL_SCANCODE_UP: ev = g_open ? EV_UP : EV_NONE; break;
-    case SDL_SCANCODE_DOWN: ev = g_open ? EV_DOWN : EV_NONE; break;
-    case SDL_SCANCODE_RETURN: case SDL_SCANCODE_KP_ENTER:   /* Alt+Enter is the fullscreen toggle (pso_gfx.c) */
-      ev = g_open && !(e->key.mod & SDL_KMOD_ALT) ? EV_OK : EV_NONE; break;
-    default: break;
+    } else if (sc == pso_launcher_menu_scancode() && !pso_gfx_typing_on()) {
+      ev = EV_OPEN;
     }
   } else if (e->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
     if (g_open) g_held++;
-    switch (e->gbutton.button) {
-    case SDL_GAMEPAD_BUTTON_GUIDE: ev = g_open ? EV_GUIDE : EV_OPEN; break;
-    case SDL_GAMEPAD_BUTTON_EAST: ev = g_open ? EV_PAD_BACK : EV_NONE; break;
-    case SDL_GAMEPAD_BUTTON_SOUTH: ev = g_open ? EV_OK : EV_NONE; break;
-    case SDL_GAMEPAD_BUTTON_DPAD_UP: ev = g_open ? EV_UP : EV_NONE; break;
-    case SDL_GAMEPAD_BUTTON_DPAD_DOWN: ev = g_open ? EV_DOWN : EV_NONE; break;
-    default: break;
+    const int b = e->gbutton.button;
+    if (g_open) {
+      switch (b) {
+      case SDL_GAMEPAD_BUTTON_EAST: ev = EV_PAD_BACK; break;
+      case SDL_GAMEPAD_BUTTON_SOUTH: ev = EV_OK; break;
+      case SDL_GAMEPAD_BUTTON_DPAD_UP: ev = EV_UP; break;
+      case SDL_GAMEPAD_BUTTON_DPAD_DOWN: ev = EV_DOWN; break;
+      default:
+        if (b == pso_launcher_menu_button()) ev = EV_GUIDE;
+        break;
+      }
+    } else if (b == pso_launcher_menu_button()) {
+      ev = EV_OPEN;
     }
   } else if (e->type == SDL_EVENT_GAMEPAD_BUTTON_UP) {
     if (g_held > 0) g_held--;
@@ -3374,7 +3389,8 @@ extern "C" int pso_overlay_mouse_navigation_blocked(void) {
 
 extern "C" int pso_overlay_captures_input(void) {
   if (g_releasing && !key_held(SDL_SCANCODE_ESCAPE) && !key_held(SDL_SCANCODE_RETURN) &&
-      !key_held(SDL_SCANCODE_KP_ENTER) && g_held == 0)
+      !key_held(SDL_SCANCODE_KP_ENTER) && !key_held(static_cast<SDL_Scancode>(pso_launcher_menu_scancode())) &&
+      g_held == 0)
     g_releasing = false;
   return g_open || g_releasing || (g_debug_open && (g_inspect || g_blockGame));   /* Inspect clicks must not reach the game */
 }

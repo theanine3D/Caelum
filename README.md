@@ -75,7 +75,7 @@ All regions play the same game rules and share online lobbies.
 
 | Key | What it does |
 |---|---|
-| Esc, or the gamepad Guide button | In-game menu (return to game, options, controls, reset, quit) |
+| Esc, or the gamepad Guide button | In-game menu (return to game, options, controls, reset, quit). Remappable: **In-game Menu** in Controller Setup (for example when Steam's overlay takes the Guide button) |
 | Alt+Enter | Switch between windowed and borderless fullscreen |
 
 ### Files next to the exe

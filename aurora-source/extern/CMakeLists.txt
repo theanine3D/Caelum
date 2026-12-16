@@ -20,7 +20,11 @@ endif ()
 
 # Abseil is needed for core libraries. It normally comes via Dawn's vendor build.
 # Otherwise prefer a system package and only fetch it as a last resort.
-if (NOT TARGET absl::flat_hash_map OR NOT TARGET absl::btree)
+# Caelum: AURORA_BUNDLE_DEPS=ON (portable Linux release builds, tools/linux_build_gfx.sh) never takes abseil, fmt,
+# sqlite3 or zstd from the build machine: a distribution's shared copies (Arch: libabsl_*.so.2608, libfmt.so.12) would
+# become run-time dependencies the release does not ship. They are fetched and linked statically instead.
+option(AURORA_BUNDLE_DEPS "Build abseil, fmt, sqlite3 and zstd from source instead of using system packages" OFF)
+if ((NOT TARGET absl::flat_hash_map OR NOT TARGET absl::btree) AND NOT AURORA_BUNDLE_DEPS)
   aurora_find_package_global(absl CONFIG QUIET GLOBAL)
 endif ()
 
@@ -92,7 +96,9 @@ else ()
 endif ()
 
 if (NOT TARGET fmt::fmt)
-  aurora_find_package_global(fmt 11 QUIET)
+  if (NOT AURORA_BUNDLE_DEPS)
+    aurora_find_package_global(fmt 11 QUIET)
+  endif ()
   if (NOT TARGET fmt::fmt)
     message(STATUS "aurora: Fetching fmt")
     FetchContent_Declare(fmt
@@ -266,8 +272,11 @@ if (AURORA_ENABLE_GX)
     target_link_libraries(imgui PRIVATE ${AURORA_SDL3_TARGET})
   endif ()
 
-  aurora_find_package_global(SQLite3)
-  if (TARGET SQLite3::SQLite3)
+  if (NOT AURORA_BUNDLE_DEPS)
+    aurora_find_package_global(SQLite3)
+  endif ()
+  if (AURORA_BUNDLE_DEPS)
+  elseif (TARGET SQLite3::SQLite3)
     message(STATUS "aurora: Using existing sqlite3")
     add_library(sqlite3 ALIAS SQLite3::SQLite3)
   elseif (TARGET SQLite::SQLite3) # CMake < 4.3
@@ -298,8 +307,10 @@ if (AURORA_ENABLE_GX)
   endif ()
 
   if (AURORA_CACHE_USE_ZSTD)
-    aurora_find_package_global(zstd CONFIG QUIET)
-    if (NOT TARGET zstd::libzstd)
+    if (NOT AURORA_BUNDLE_DEPS)
+      aurora_find_package_global(zstd CONFIG QUIET)
+    endif ()
+    if (NOT TARGET zstd::libzstd AND NOT AURORA_BUNDLE_DEPS)
       find_package(PkgConfig QUIET)
       if(PkgConfig_FOUND)
         pkg_check_modules(ZSTD libzstd IMPORTED_TARGET GLOBAL)

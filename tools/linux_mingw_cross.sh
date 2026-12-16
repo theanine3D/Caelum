@@ -15,6 +15,9 @@ T=x86_64-w64-mingw32
 W="$P.work"
 PKG="Caelum MinGW-W64 x86_64-ucrt-posix-seh cross, winlibs r3 sources"
 export PATH="$P/bin:$PATH"
+# the HOST compiler for binutils / GCC (never the Windows-side CRT or libraries): GCC 15+ defaults to C23, which
+# GMP 6.3's configure and parts of GCC 14.1 do not build with, so pin the older dialect (no effect on older hosts)
+HOSTCC=(CC="gcc -std=gnu17" CXX="g++ -std=gnu++17")
 mkdir -p "$W" "$P"
 cd "$W"
 log() { echo "== $* ($(date +%T))"; }
@@ -35,7 +38,7 @@ done
 if [ ! -f binutils.done ]; then
   log "binutils"
   rm -rf b-binutils && mkdir b-binutils && cd b-binutils
-  ../binutils/configure --target=$T --prefix="$P" --with-sysroot="$P" --disable-multilib --disable-nls --disable-werror \
+  env "${HOSTCC[@]}" ../binutils/configure --target=$T --prefix="$P" --with-sysroot="$P" --disable-multilib --disable-nls --disable-werror \
       > configure.log 2>&1 || fail binutils b-binutils/configure.log
   make -j"$J" > make.log 2>&1 || fail binutils b-binutils/make.log
   make install > install.log 2>&1 || fail binutils b-binutils/install.log
@@ -58,7 +61,7 @@ GCC_CONF=(--target=$T --prefix="$P" --with-sysroot="$P" --enable-languages=c,c++
 if [ ! -f gcc1.done ]; then
   log "gcc stage 1 (compiler only)"
   rm -rf b-gcc && mkdir b-gcc && cd b-gcc
-  ../gcc/configure "${GCC_CONF[@]}" > configure.log 2>&1 || fail gcc1 b-gcc/configure.log
+  env "${HOSTCC[@]}" ../gcc/configure "${GCC_CONF[@]}" > configure.log 2>&1 || fail gcc1 b-gcc/configure.log
   make -j"$J" all-gcc > make1.log 2>&1 || fail gcc1 b-gcc/make1.log
   make install-gcc > install1.log 2>&1 || fail gcc1 b-gcc/install1.log
   cd .. && touch gcc1.done
@@ -90,6 +93,17 @@ if [ ! -f gcc2.done ]; then
   make -j"$J" > make2.log 2>&1 || fail gcc2 b-gcc/make2.log
   make install > install2.log 2>&1 || fail gcc2 b-gcc/install2.log
   cd .. && touch gcc2.done
+fi
+
+if [ ! -f strip.done ]; then
+  # The target libraries (libgcc, libstdc++, winpthread, the CRT) carry debug info naming this build folder
+  # (/home/<user>/caelum/mingw.work/...). Statically linked into release programs it put local paths in them (the
+  # release checks refuse those), so drop it once; the Windows-built MinGW (Apps/mingw64) ships its libraries this way too.
+  log "strip debug info from the target libraries"
+  find "$P/$T/lib" "$P/lib/gcc/$T" \( -name '*.a' -o -name '*.o' \) -type f -print0 |
+      xargs -0 "$P/bin/$T-strip" --strip-debug 2> strip.log || fail strip strip.log
+  find "$P/$T/lib" "$P/$T/bin" -name '*.dll' -type f -print0 | xargs -0 -r "$P/bin/$T-strip" --strip-debug
+  touch strip.done
 fi
 
 log "done: $P/bin/$T-gcc"
